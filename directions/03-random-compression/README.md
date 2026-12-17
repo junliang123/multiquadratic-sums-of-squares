@@ -42,6 +42,18 @@ $$
 
 因此，如果两篇上界稿的推导都成立，要证一般二次界，只需对条目绝对值至多为阶数十一次幂的可表示正定整矩阵证明二次界。阶数依然可以任意大，**一般二次界仍待证明**。
 
+### 最新补记 · 近二次高度
+
+[中文证明](../../research/open-directions/gram-digit-reduction.md) · [English note](../../research/open-directions/gram-digits-en.md) · [分组保护行](../../research/open-directions/gram-reserve-sharing.md) · [两套复算及审读](../../audits/mq-gram-graded/digits.md)
+
+The digit lifting lemma reduces the required height further. Assuming the estimates above, fix any $\varepsilon>0$ and an integer $d>9/\varepsilon$. Set $n=21dm$. For all sufficiently large $m$,
+
+$$
+g_{\mathbb Z}(m)\le B(n,n^{2+\varepsilon})+O(m\log(2m)).
+$$
+
+对任意固定的 $\varepsilon>0$，只要处理最大对角元至多为 $n^{2+\varepsilon}$ 的可表示正定整数输入，就足以解决一般二次长度问题。维数增幅依赖于 $\varepsilon$。计数下界表明，若要求逐行还原原始矩阵，固定倍数扩维无法统一达到二次高度。允许换成同一 Gram 的其他表示时，端点仍然开放。
+
 | 进一步的问题 | 本轮得到的条件或限制 |
 | --- | --- |
 | [何时无需先给表示](../../research/open-directions/gram-graded-barrier.md) | 从第 2 列起，只要求第 $j$ 列的正交化平方长达到 $65536j\lceil\log_2(2m)\rceil$。 |
