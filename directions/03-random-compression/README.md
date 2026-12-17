@@ -6,6 +6,20 @@
 
 The current draft gives an argument for $g_{\mathbb Z}(m)=O(m^2\log(2m))$ for all representable integral Gram matrices. It uses dual lattice projections and a rounding construction with a variable number of digits. The sharper result for random signs assumes independent signs on prescribed supports. These claims await independent review.
 
+## 固定中心和精确半径
+
+[中文定理与证明](../../research/open-directions/gram-fixed-template.md) · [English proof](../../research/open-directions/gram-fixed-template-en.md) · [平衡版本](../../research/open-directions/gram-balanced-lift.md) · [审读与有限复算](../../audits/mq-gram-geometry/template.md)
+
+The new reduction concentrates the quadratic length question near one prescribed singular matrix in each dimension. The center has a linear-length representation. For the chosen even base $b$, center and recovery map, the universal entrywise radius $b^2/2$ is exact in the stated range. The argument relies on earlier upper-bound estimates. The general quadratic length bound remains open.
+
+固定 $\delta>0$，令 $b=2\lceil n^{\delta/3}/2\rceil$。只需考察一个固定奇异矩阵附近的可表示正定整数矩阵。中心由重复的三对角块组成，长度为 $(d-1)n$，扩维倍数 $d$ 依赖于 $\delta$。条目偏差至多 $b^2/2$，当 $0<\delta<3$ 时给定还原方式确实需要这个半径。取等的输入本身只需 $n$ 行。此处证明了归约的半径下界，一般二次长度上界仍然开放。
+
+| 允许更换表示后的问题 | 结论及适用范围 |
+| --- | --- |
+| [可原样保留多少行](../../research/open-directions/gram-row-retention.md) | 对均匀取自整数区间 $[-m,m]$ 的 $m^2$ 行、$m$ 列随机输入，允许扩到 $4m$ 列和二次高度，最优保留量以高概率为 $\Theta(m^{4/3})$。 |
+| [两行正交变换需要多少层](../../research/open-directions/gram-mixing-obstruction.md) | 同一随机模型下，允许任意配对、排列与变号，最少层数以高概率为 $\Theta(m)$。 |
+| [投影保留的代价](../../research/open-directions/gram-projection-density.md) | 构造一族有 $\Theta(m^2\log m)$ 行的表示，每个非零投影都要保留正比例原行，同一个 Gram 仍有线性行数的表示。 |
+
 ## 一般确定性上界
 
 [五页英文稿](../../papers/mq-gram-compression/mq-gram-compression.pdf) · [TeX](../../papers/mq-gram-compression/main.tex) · [中文证明](../../research/open-directions/gram-adaptive-upper.md) · [审读与五套复算](../../audits/mq-gram-compression/review.md)
@@ -42,7 +56,7 @@ $$
 
 因此，如果两篇上界稿的推导都成立，要证一般二次界，只需对条目绝对值至多为阶数十一次幂的可表示正定整矩阵证明二次界。阶数依然可以任意大，**一般二次界仍待证明**。
 
-### 最新补记 · 近二次高度
+### 按位拆列与近二次高度
 
 [中文证明](../../research/open-directions/gram-digit-reduction.md) · [English note](../../research/open-directions/gram-digits-en.md) · [分组保护行](../../research/open-directions/gram-reserve-sharing.md) · [两套复算及审读](../../audits/mq-gram-graded/digits.md)
 

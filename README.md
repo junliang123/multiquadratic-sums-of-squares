@@ -16,7 +16,7 @@ This collection brings together five paper projects, their working proofs, inter
 | [04　专化、次数极值与选域](directions/04-specialization/README.md) | 多少个域能达到同次数上界？给定无限域后还能选到哪些有限层？ | [专化 PDF](papers/mq-affine-shifts/mq-affine-shifts.pdf) · [选域 PDF](papers/mq-signed-descent/mq-signed-descent.pdf) |
 | [05　恢复密度与所有无限子域](directions/05-hereditary-towers/README.md) | 恢复失败有多常见？能否构造一座塔，使其每个无限子域都有长表示？ | [密度 PDF](papers/mq-density-blocks/mq-density-blocks.pdf) · [所有无限子域 PDF](papers/mq-hereditary/mq-hereditary.pdf) |
 
-每个方向均有英文摘要、中文导读和逐文件清单。第三篇现有一般单对数上界、[多项式高度归约补稿](papers/mq-gram-graded/mq-gram-graded.pdf)及[近二次高度的新归约](research/open-directions/gram-digit-reduction.md)（[English](research/open-directions/gram-digits-en.md)）。一般二次长度上界仍待证明。各方向共用原证明、审读与计算目录，以保留交叉引用。
+每个方向均有英文摘要、中文导读和逐文件清单。第三篇现有一般单对数上界、[多项式高度归约补稿](papers/mq-gram-graded/mq-gram-graded.pdf)及[近二次高度的新归约](research/open-directions/gram-digit-reduction.md)（[English](research/open-directions/gram-digits-en.md)）。[固定中心与精确半径](research/open-directions/gram-fixed-template.md)（[English](research/open-directions/gram-fixed-template-en.md)）进一步缩小了要研究的矩阵范围。一般二次长度上界仍待证明。各方向共用原证明、审读与计算目录，以保留交叉引用。
 
 ## 如何读这些材料
 
