@@ -25,7 +25,10 @@ $$
 | [逐行取整](../../audits/mq-gram-compression/adaptive.md) | 四维稠密例的三个尺度，逐步核对势、误差与原 Gram。 |
 | [初稿](../../research/open-directions/gram-polynomial-upper.md)与[复审](../../audits/mq-gram-compression/independent.md) | 保留按整块控制误差的双对数方案，可与新版逐行估计对照。 |
 | [单主元](../../audits/mq-gram-compression/obstruction.md)与[正交主元块](../../research/open-directions/gram-block-obstruction.md) | 固定原坐标时的取整代价下界。无法由此推出表示长度的相应下界。 |
+| [归一化损失](../../research/open-directions/gram-normalized-obstruction.md)与[审读](../../audits/mq-gram-compression/normalized.md) | 对所有逆序对偶逐投影最短基，连续多个主元的平均归一化误差迹有时至少为对数阶。例子本身有线性行数表示。 |
 | [线性码分组](../../research/open-directions/gram-coded-sparse.md)与[审读](../../audits/mq-gram-compression/codes.md) | 分块稀疏且系数多项式有界时，在固定块数和次线性块长条件下取得幂次节省。 |
+
+最新补注把主列之间允许的整幺模变换纳入证明。它解释了只用常数乘维数作正交化平方长门槛时，逐列常数迹预算的限制。单对数一般上界的证明不依赖补注。[Schur 补复算](../../verification/mq-gram-compression/schur.py) · [计算记录](../../verification/mq-gram-compression/schur.json)
 
 ## 随机赋号及其他特殊输入
 
