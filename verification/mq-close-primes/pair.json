@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "script_sha256": "13b53b0a28c7c82e898acfa58a367a8adc9d2dcae752f64447ab4724f80483d6",
+  "scope": "Finite coefficient grids, identities and parameter checks. No exhaustive search over competitors or coefficient fields.",
+  "grids": [
+    {
+      "p": 5,
+      "q": 13,
+      "grid": 4096,
+      "integral": 256,
+      "aligned": 64,
+      "half_integral_norms": 32,
+      "integral_norms": 32,
+      "inverse_shift_identities": 256
+    },
+    {
+      "p": 3,
+      "q": 7,
+      "grid": 4096,
+      "integral": 64,
+      "aligned": 32,
+      "half_integral_norms": 0,
+      "integral_norms": 32,
+      "inverse_shift_identities": 128
+    },
+    {
+      "p": 7,
+      "q": 19,
+      "grid": 4096,
+      "integral": 64,
+      "aligned": 32,
+      "half_integral_norms": 0,
+      "integral_norms": 32,
+      "inverse_shift_identities": 128
+    },
+    {
+      "p": 13,
+      "q": 17,
+      "grid": 4096,
+      "integral": 256,
+      "aligned": 64,
+      "half_integral_norms": 32,
+      "integral_norms": 32,
+      "inverse_shift_identities": 256
+    }
+  ],
+  "parameters": [
+    {
+      "N": 1,
+      "K": [
+        2,
+        5,
+        8
+      ],
+      "gap_over_four": 15,
+      "p": 2333,
+      "q": 2393,
+      "mixed_inputs": 75,
+      "formal_boundary": [
+        -2,
+        1,
+        -1,
+        0
+      ]
+    },
+    {
+      "N": 1,
+      "K": [
+        2,
+        5,
+        8
+      ],
+      "gap_over_four": 15,
+      "p": 2311,
+      "q": 2371,
+      "mixed_inputs": 75,
+      "formal_boundary": [
+        -2,
+        1,
+        -1,
+        0
+      ]
+    },
+    {
+      "N": 2,
+      "K": [
+        3,
+        8,
+        13
+      ],
+      "gap_over_four": 31,
+      "p": 16369,
+      "q": 16493,
+      "mixed_inputs": 243,
+      "formal_boundary": [
+        -4,
+        1,
+        -1,
+        0
+      ]
+    },
+    {
+      "N": 2,
+      "K": [
+        3,
+        8,
+        13
+      ],
+      "gap_over_four": 31,
+      "p": 16363,
+      "q": 16487,
+      "mixed_inputs": 243,
+      "formal_boundary": [
+        -4,
+        1,
+        -1,
+        0
+      ]
+    },
+    {
+      "N": 6,
+      "K": [
+        7,
+        20,
+        33
+      ],
+      "gap_over_four": 122,
+      "p": 584249,
+      "q": 584737,
+      "mixed_inputs": 1875,
+      "formal_boundary": [
+        -12,
+        1,
+        -1,
+        0
+      ]
+    },
+    {
+      "N": 6,
+      "K": [
+        7,
+        20,
+        33
+      ],
+      "gap_over_four": 122,
+      "p": 584099,
+      "q": 584587,
+      "mixed_inputs": 1875,
+      "formal_boundary": [
+        -12,
+        1,
+        -1,
+        0
+      ]
+    }
+  ]
+}

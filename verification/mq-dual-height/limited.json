@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "script_sha256": "79ce81d44fb46f848940ebac8b5850604ef4eac013bf8909ddbb1edb2dae2956",
+  "scope": "Exact finite checks for grouping with dummy slots, whole-column independence under one parity constraint, and moment transfer. Grouping sizes are hand-scaled. No test of asymptotic constants, large-m probability, or minimal Gram length.",
+  "grouping": {
+    "m": 8,
+    "blocks": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "segment_widths": [
+      4,
+      3,
+      2
+    ],
+    "effective_sets": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        1,
+        3,
+        5
+      ]
+    ],
+    "support_rows_after_padding": 18,
+    "permutations": 40320,
+    "segment_histogram_checks": 66,
+    "max_hits_counts": {
+      "1": 5664,
+      "2": 34656
+    },
+    "good_with_cross_block_group": 5376,
+    "one_good_order": [
+      0,
+      3,
+      4,
+      5,
+      1,
+      2,
+      6,
+      7
+    ],
+    "good_if_drop_before_cut": 0
+  },
+  "small_parity": {
+    "column_widths": [
+      2,
+      2,
+      2,
+      2,
+      4,
+      4
+    ],
+    "full_assignments": 65536,
+    "even_assignments": 32768,
+    "uniform_five_column_projections": 6,
+    "moments_1_to_4_full_even": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        40,
+        64
+      ]
+    ]
+  },
+  "fortieth_moment": {
+    "effective_sources": 82,
+    "active_columns": 84,
+    "independent_whole_columns": 83,
+    "matching_orders": [
+      0,
+      81
+    ],
+    "common_moment_40": "12244619326600720366187961128105858075807287499759588095295488",
+    "first_mismatch_order": 82,
+    "even_minus_full_at_mismatch": "475364333701284174842138206989404946643813294067993328617160934076743994734899148613007131808479167119360000000000000000000"
+  },
+  "conditional": {
+    "support_rows": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    "binary_top_weight": 4,
+    "target_choices": 1024,
+    "source_choices_per_target_full": 256,
+    "source_choices_per_target_even": 128,
+    "nonzero_conditional_means": 960,
+    "positive_conditional_variances": 960
+  }
+}

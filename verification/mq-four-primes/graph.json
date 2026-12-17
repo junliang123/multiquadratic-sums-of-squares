@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "script_sha256": "e915580c7ec54297565d969a774f0b6e01eca1ca839957952699715598a59db4",
+  "scope": "Finite combinatorics, congruences and algebra. No claim about actual representations.",
+  "graph": {
+    "counts": {
+      "total": 3355,
+      "too_few": 1615,
+      "adjacency": 1676,
+      "leading_coefficient": 58,
+      "covered_inactive": 4,
+      "small_product": 2
+    },
+    "survivors": []
+  },
+  "labels": {
+    "triples": 560,
+    "repetitions": 199,
+    "determinants": 120960,
+    "coprime": 230
+  },
+  "matrix": {
+    "residual": 5600,
+    "sign": 8200
+  },
+  "comparison": {
+    "source_sha256": "59a3c9fba804702ba72eb11e15f1fa2b999055f51e407568ef836f3d96fd1abe",
+    "cases": [
+      {
+        "primes": [
+          1033,
+          1049,
+          1061
+        ],
+        "new_floor": 251,
+        "old_reciprocal_floor": 4,
+        "gain": 1033
+      },
+      {
+        "primes": [
+          1048589,
+          1048601,
+          1048609
+        ],
+        "new_floor": 16383,
+        "old_reciprocal_floor": 64,
+        "gain": 1048589
+      },
+      {
+        "primes": [
+          60466181,
+          60466193,
+          60466261
+        ],
+        "new_floor": 186624,
+        "old_reciprocal_floor": 323,
+        "gain": 60466181
+      },
+      {
+        "primes": [
+          1073741833,
+          1073741857,
+          1073741909
+        ],
+        "new_floor": 13307903,
+        "old_reciprocal_floor": 80,
+        "gain": 1073741833
+      }
+    ]
+  }
+}

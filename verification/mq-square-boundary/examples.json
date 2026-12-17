@@ -1,0 +1,333 @@
+{
+  "status": "PASS",
+  "script_sha256": "28871dee637bb777405615205826532f2f4ffc8ea023db860f2567bbbcee46ef",
+  "scope": "Finite checks only. Four real prime blocks per example. The log-ratio bound uses only the indicated original rows. No asymptotic, infinite-tower or uniqueness conclusions are tested.",
+  "prefix_tests": 84,
+  "last_block_tests": 84,
+  "examples": [
+    {
+      "alpha": "1/2",
+      "rho": "1/7",
+      "lambda": "2/7",
+      "blocks": [
+        {
+          "block": 1,
+          "P_bits": 1288,
+          "Q_bits": 1288,
+          "word_bits": 1288
+        },
+        {
+          "block": 2,
+          "P_bits": 647,
+          "Q_bits": 1934,
+          "word_bits": 655
+        },
+        {
+          "block": 3,
+          "P_bits": 972,
+          "Q_bits": 2906,
+          "word_bits": 1077
+        },
+        {
+          "block": 4,
+          "P_bits": 1457,
+          "Q_bits": 4362,
+          "word_bits": 1708
+        }
+      ],
+      "prefix_checks_by_first_missing_block": [
+        0,
+        10,
+        3,
+        1
+      ],
+      "last_block_obstruction": [
+        {
+          "highest_block": 2,
+          "words": 2,
+          "max_log_ratio_upper_permille": 990
+        },
+        {
+          "highest_block": 3,
+          "words": 4,
+          "max_log_ratio_upper_permille": 904
+        },
+        {
+          "highest_block": 4,
+          "words": 8,
+          "max_log_ratio_upper_permille": 854
+        }
+      ]
+    },
+    {
+      "alpha": "3/2",
+      "rho": "3/13",
+      "lambda": "2/13",
+      "blocks": [
+        {
+          "block": 1,
+          "P_bits": 260,
+          "Q_bits": 260,
+          "word_bits": 260
+        },
+        {
+          "block": 2,
+          "P_bits": 393,
+          "Q_bits": 653,
+          "word_bits": 401
+        },
+        {
+          "block": 3,
+          "P_bits": 985,
+          "Q_bits": 1637,
+          "word_bits": 1088
+        },
+        {
+          "block": 4,
+          "P_bits": 2460,
+          "Q_bits": 4096,
+          "word_bits": 2797
+        }
+      ],
+      "prefix_checks_by_first_missing_block": [
+        0,
+        10,
+        3,
+        1
+      ],
+      "last_block_obstruction": [
+        {
+          "highest_block": 2,
+          "words": 2,
+          "max_log_ratio_upper_permille": 983
+        },
+        {
+          "highest_block": 3,
+          "words": 4,
+          "max_log_ratio_upper_permille": 907
+        },
+        {
+          "highest_block": 4,
+          "words": 8,
+          "max_log_ratio_upper_permille": 880
+        }
+      ]
+    },
+    {
+      "alpha": "31/20",
+      "rho": "31/133",
+      "lambda": "20/133",
+      "blocks": [
+        {
+          "block": 1,
+          "P_bits": 260,
+          "Q_bits": 260,
+          "word_bits": 260
+        },
+        {
+          "block": 2,
+          "P_bits": 407,
+          "Q_bits": 667,
+          "word_bits": 415
+        },
+        {
+          "block": 3,
+          "P_bits": 1037,
+          "Q_bits": 1703,
+          "word_bits": 1144
+        },
+        {
+          "block": 4,
+          "P_bits": 2645,
+          "Q_bits": 4347,
+          "word_bits": 3000
+        }
+      ],
+      "prefix_checks_by_first_missing_block": [
+        0,
+        10,
+        3,
+        1
+      ],
+      "last_block_obstruction": [
+        {
+          "highest_block": 2,
+          "words": 2,
+          "max_log_ratio_upper_permille": 984
+        },
+        {
+          "highest_block": 3,
+          "words": 4,
+          "max_log_ratio_upper_permille": 908
+        },
+        {
+          "highest_block": 4,
+          "words": 8,
+          "max_log_ratio_upper_permille": 882
+        }
+      ]
+    },
+    {
+      "alpha": "8/5",
+      "rho": "1/4",
+      "lambda": "5/32",
+      "blocks": [
+        {
+          "block": 1,
+          "P_bits": 260,
+          "Q_bits": 260,
+          "word_bits": 260
+        },
+        {
+          "block": 2,
+          "P_bits": 419,
+          "Q_bits": 679,
+          "word_bits": 427
+        },
+        {
+          "block": 3,
+          "P_bits": 1091,
+          "Q_bits": 1769,
+          "word_bits": 1208
+        },
+        {
+          "block": 4,
+          "P_bits": 2835,
+          "Q_bits": 4603,
+          "word_bits": 3231
+        }
+      ],
+      "prefix_checks_by_first_missing_block": [
+        0,
+        10,
+        3,
+        1
+      ],
+      "last_block_obstruction": [
+        {
+          "highest_block": 2,
+          "words": 2,
+          "max_log_ratio_upper_permille": 984
+        },
+        {
+          "highest_block": 3,
+          "words": 4,
+          "max_log_ratio_upper_permille": 904
+        },
+        {
+          "highest_block": 4,
+          "words": 8,
+          "max_log_ratio_upper_permille": 878
+        }
+      ]
+    },
+    {
+      "alpha": "9/5",
+      "rho": "1/4",
+      "lambda": "5/36",
+      "blocks": [
+        {
+          "block": 1,
+          "P_bits": 260,
+          "Q_bits": 260,
+          "word_bits": 260
+        },
+        {
+          "block": 2,
+          "P_bits": 471,
+          "Q_bits": 731,
+          "word_bits": 479
+        },
+        {
+          "block": 3,
+          "P_bits": 1319,
+          "Q_bits": 2049,
+          "word_bits": 1449
+        },
+        {
+          "block": 4,
+          "P_bits": 3694,
+          "Q_bits": 5742,
+          "word_bits": 4160
+        }
+      ],
+      "prefix_checks_by_first_missing_block": [
+        0,
+        10,
+        3,
+        1
+      ],
+      "last_block_obstruction": [
+        {
+          "highest_block": 2,
+          "words": 2,
+          "max_log_ratio_upper_permille": 986
+        },
+        {
+          "highest_block": 3,
+          "words": 4,
+          "max_log_ratio_upper_permille": 911
+        },
+        {
+          "highest_block": 4,
+          "words": 8,
+          "max_log_ratio_upper_permille": 889
+        }
+      ]
+    },
+    {
+      "alpha": "2",
+      "rho": "1/4",
+      "lambda": "1/8",
+      "blocks": [
+        {
+          "block": 1,
+          "P_bits": 260,
+          "Q_bits": 260,
+          "word_bits": 260
+        },
+        {
+          "block": 2,
+          "P_bits": 523,
+          "Q_bits": 782,
+          "word_bits": 531
+        },
+        {
+          "block": 3,
+          "P_bits": 1567,
+          "Q_bits": 2349,
+          "word_bits": 1710
+        },
+        {
+          "block": 4,
+          "P_bits": 4702,
+          "Q_bits": 7050,
+          "word_bits": 5243
+        }
+      ],
+      "prefix_checks_by_first_missing_block": [
+        0,
+        10,
+        3,
+        1
+      ],
+      "last_block_obstruction": [
+        {
+          "highest_block": 2,
+          "words": 2,
+          "max_log_ratio_upper_permille": 987
+        },
+        {
+          "highest_block": 3,
+          "words": 4,
+          "max_log_ratio_upper_permille": 917
+        },
+        {
+          "highest_block": 4,
+          "words": 8,
+          "max_log_ratio_upper_permille": 897
+        }
+      ]
+    }
+  ]
+}

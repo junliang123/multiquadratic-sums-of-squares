@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Private primes and uniform descent for long sums of squares}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\geo}{H_{\rm geo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.082}
+\raggedbottom
+\title[Private primes and long sums of squares]{Private primes and uniform descent\\ for long sums of squares}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. Neither the transfer nor its separate quantitative matrix input has received independent peer review or formal verification.}
+\begin{document}
+\begin{abstract}
+We give two sufficient conditions for almost quadratic lengths
+of uniquely represented integral sums of squares in subfields
+of an infinite real multiquadratic field. The first compares
+the private and shared prime factors of each individual generator.
+A maximal term in a radical expansion gives a uniform descent
+bound even when the permitted denominators vary. This lets us
+descend a column before recovering its squared norm. The second
+condition uses only a limit involving the primes that recur.
+A complementary argument with pairs of generators handles
+arbitrarily large oscillations of that ratio.
+\end{abstract}
+\maketitle
+
+\section{Two conditions}
+Write $K=\Q(\sqrt{w_i}:i\ge1)$, with $w_i$ positive squarefree
+integers, and assume $K$ infinite. Regard the integers as prime
+sets and denote symmetric difference by $\oplus$. Write $Q_0=C_0=1$,
+\[
+ P_i=w_i/\gcd(w_i,Q_{i-1}),\quad Q_i=Q_{i-1}P_i,\quad
+ H_i=\prod_{\substack{p\mid P_i\\p\mid w_j\text{ for some }j>i}}p,
+ \quad C_i=C_{i-1}H_i .
+\]
+A prime dividing just one word is private. The others in the
+support are shared. Thus $J_i=P_i/H_i$ is the private part of $w_i$,
+$A_i=w_i/J_i$ is its shared part, and $C_i$ is the product of
+all shared primes seen by time $i$, including those whose last
+occurrence has passed. Put $\Phi_i=P_i/C_i=J_i/C_{i-1}$.
+
+\begin{thm}\label{main}
+Assume either of the following limits:
+\begin{align}
+                      J_i/A_i&\longrightarrow\infty,\label{private}\\
+                        \Phi_i&\longrightarrow\infty.\label{reuse}
+\end{align}
+Let $K_*\subseteq K$ have finite index and $B$ be totally real
+algebraic with every finite subfield unramified at the odd primes
+of the words. For every sufficiently large power of two $D$ there
+are infinitely many distinct degree-$D$ fields $F\subseteq K_*$,
+each with $n\gg D^2/\log^2 D$ nonzero elements $y_j\in\OO_F$
+having the following properties.
+\begin{enumerate}
+\item For every subset $I$, every representation of
+$S_I=\sum_{j\in I}y_j^2$ by squares in $\OO_{BK}$ agrees with
+the displayed one up to permutation, signs and zero terms.
+\item The traces $\operatorname{Tr}_{F/\Q}(S_I)$ are pairwise
+distinct. Every nonempty product of differences $S_I-S_{I'}$
+with distinct subsets in each factor is completely normal over $\Q$.
+\end{enumerate}
+\end{thm}
+
+In particular the shortest lengths over both rings are $|I|$
+and the Pythagoras number of $\OO_F$ is at least $n$.
+Complete normality means that the relative conjugates over every
+intermediate field form a basis over that field.
+Under \eqref{reuse} neither monotonicity nor a separate bound on a
+pair of denominators is needed, extending \cite{split}.
+The fields $F$ are selected, with $B=\Q$ and $K_*=K$ allowed.
+
+\subsection*{Matrix input and preparations}
+We use the separate matrix assertion of \cite[\S1]{gram}. With
+$m=D/2$ it supplies
+\[
+             n=\lfloor e^{-10^7}m^2/(2\log^2m)\rfloor
+\]
+nonzero integer rows of width $m$. Their subset Gram matrices
+$G_I$ are pairwise distinct and uniquely represented over the
+rings of integers of all totally real fields, allowing any finite
+row count and the same equivalences. The transfer below can be
+read conditionally on this input. Make all entries of each
+$G_I-G_{I'}$ have the same strict sign by one unimodular change
+of columns. Indeed choose an integer vector $v$ with first coordinate
+one separating the finitely many forms $v^{\mathsf T}G_Iv$.
+The product of their differences is a nonzero homogeneous polynomial
+so remains nonzero upon setting the first variable to one. Use
+$v,Lv+e_2,\ldots,Lv+e_m$ for sufficiently large $L$.
+
+By multiplying radicals by products of earlier radicals we may
+assume that after a fixed prefix $r_0$ the words are odd, are
+one modulo four and have their radicals in $K_*$. First eliminate
+the even coordinate with the first even word if needed. On odd
+words, the residue modulo four and the radical character restricted
+to $\operatorname{Gal}(K/K_*)$ have finite joint image, realized on
+a finite prefix. Correct all later words using only that prefix.
+This preserves every prefix field and new prime product. Beyond
+the prefix $J_i,H_i$ are unchanged, $A_i$ varies by bounded factors
+and $C_i$ by a fixed factor. Both limits are preserved separately.
+
+Write $E_i=B(\sqrt{w_j}:j\le i)$ and enlarge $r_0$ so $J_i>1$
+thereafter. Private odd primes give independent sign changes over
+$E_{r_0}$. At any such prime belonging to $w_i$ the field generated
+by all other words over $B$ is unramified, since the other quadratic
+discriminants are prime to it. Computations take place in finite
+fields of definition. Use $v_p(p)=1$ at every place over $p$.
+Write $H$ for the maximum absolute conjugate and $\geo$ for the
+absolute norm raised to the reciprocal of the field degree.
+
+\section{Uniform descent from the entire compositum}
+Assume \eqref{private}. For any squarefree odd product $S$ of
+shared primes, an entry $x\in BK$ has type $S$ if $Sx^2$ is
+integral. These additive groups are invariant under the sign
+changes. On $E_r$ the condition uses only $\gcd(S,Q_r)$ by
+unramifiedness at the omitted primes.
+
+\begin{lemma}\label{cut}
+For every $M\ge1$ there is an $r$ such that all entries of
+all these types with $H(x)\le M$ belong to $E_r$.
+\end{lemma}
+\begin{proof}
+Expand $x=\sum_I b_I\sqrt{d_I}$ with $b_I\in E_{r_0}$ and
+$d_I=\bigoplus_{i\in I}w_i$, over finite subsets of the tail.
+For a nonzero term maximal under inclusion apply
+$\prod_{i\in I}(1-\tau_i)$, where $\tau_i$ flips the $i$th radical.
+This gives $2^{|I|}b_I\sqrt{d_I}$, still of type $S$, of height
+at most $2^{|I|}M$. Put $q_0=Q_{r_0}$. Then
+\[
+             2^{|I|}q_0\gcd(S,d_I)b_I
+\]
+is an algebraic integer. At odd primes of $Sd_I$ outside the prefix,
+the coefficient valuation is integral, with loss at most one
+and only at common primes. Prefix primes cost at most one
+each. Elsewhere $Sd_I$ is a unit. Taking norms, and using the private primes, gives
+\begin{equation}\label{fourier}
+ q_0^2 M^2\ \ge\ \frac{d_I}{4^{|I|}\gcd(S,d_I)^2}
+ \ \ge\ \prod_{i\in I}\frac{J_i}{4A_i}.
+\end{equation}
+The product of all factors below one in the last sequence is
+positive, with only finitely many such factors. Hence the indices
+in every maximal term are uniformly bounded. All other terms
+lie below maximal ones.
+\end{proof}
+
+\subsection*{Merging one level}
+Let $N\ge1$ bound the squared norms of all prescribed input
+columns at every embedding, for every row subset. All prescribed
+entries already lie in some prefix. Choose $r$ as in
+Lemma~\ref{cut} for $M=3\sqrt N$, containing that prefix, with
+$q=Q_r\ge\max(100D,N)$. Take an arbitrarily late $i>r$ with
+$\sqrt{J_i/A_i}>100q^{16}$. Pair columns $U,V$ of types
+$S,S\oplus A_i$, respectively. Define
+\[
+ f=\gcd(S,A_i),\qquad t=\sqrt{w_i}/f,\qquad
+ Y=U+(s+t/2)V .
+\]
+Here $t\ge\sqrt{J_i/A_i}$ in the positive embedding.
+Order the pairs by nonincreasing $t$. Choose $2s$ a positive odd
+multiple of the odd part of $q$ so that $e=s-t/2$ starts above
+$8Nq$ and increases in steps greater than $8Nq$, with $1+e\le T=q^6$.
+The rounding step is at most $q$ and there are at most $D$ pairs.
+At shared primes multiplication by $t$ changes the allowed
+valuations from $S\oplus A_i$ to $S$. At private primes of $w_i$
+it increases valuation by one half. The rational shift clears
+the odd denominators of $V$, and $s+t/2$ is integral at two by
+its trace and norm since $t^2\equiv1\bmod4$. Thus $Y$ has type $S$.
+
+For a competing output $Y'$ of this type anywhere in $BK$ put
+\[
+ V'=(Y'-\tau_iY')/t,\qquad U'=Y'-(s+t/2)V'.
+\]
+Both columns are fixed by $\tau_i$. At shared odd primes $V'$
+has the required type $S\oplus A_i$ by division. At private
+primes of $w_i$ division allows a loss of one half, but the
+valuation in the fixed field is integral. At two $t$ is a unit.
+For the two branches the prescribed and competing Euclidean
+norms are bounded by $\sqrt N\,T$ and $\sqrt N(t+T)$, respectively.
+Consequently every real image satisfies
+\[
+                   \|V'\|\le\sqrt N(1+2T/t)\le3\sqrt N.
+\]
+Lemma~\ref{cut} puts $V'$ in $E_r$ \emph{before} its squared
+norm has been identified. Write $\Delta=V'\cdot V'-V\cdot V$.
+Then $q\Delta$ is integral. On squaring the branch differences
+the same-branch terms cancel, giving
+\[
+       H(q\Delta)\le 4qNT(t+T)/t^2<1 .
+\]
+Thus $\Delta=0$. The shift now clears the odd denominators of
+$V'$, so $U'$ has type $S$. Comparing radical and constant
+coefficients recovers $U'\cdot V'=U\cdot V$ and
+$U'\cdot U'=U\cdot U$. Lemma~\ref{cut} puts $U'$ in $E_r$ as well.
+
+\subsection*{Mixed products and iteration}
+For two pairs $\nu<\mu$, let $\alpha,\beta,\gamma,\delta$ be
+the changes in the products of $(U_\nu,U_\mu),(V_\nu,U_\mu)$,
+$(U_\nu,V_\mu),(V_\nu,V_\mu)$. Their heights are at most $2N$,
+and multiplying by $q$ makes them integral. Put
+$z=t_\mu/t_\nu\in\Q$, $0<z\le1$. The radical coefficient gives
+\[
+             \beta+z\gamma+(s_\mu+zs_\nu)\delta=0.
+\]
+The coefficient of $\delta$ exceeds $8Nq$, so $H(q\delta)<1$,
+hence $\delta=0$. The constant coefficient now gives
+$\alpha+(s_\mu-zs_\nu)\gamma=0$. Since $s_\mu-zs_\nu=e_\mu-ze_\nu
+>8Nq$, we obtain $\gamma=\beta=\alpha=0$. This proves a bijection
+on representations of the prescribed Gram matrices for each row
+count. In the forward direction even a competing input lies in
+$E_r$ by the same lemma.
+
+Take $D=2^b$ and choose $b$ levels as above. At the first cutoff
+restrict the later words to an infinite class with the same
+projection of $A_i$ through $Q_r$. At each stage replace $N$ by
+$N(\sqrt{w_i}+T)^2$ before choosing the next cutoff. Choices of
+levels are therefore independent of the future types. After fixing
+the levels, label columns by subsets $L$ of remaining levels and
+give them type $\bigoplus_{j\in L} A_j$. Merge $L,L\cup\{i\}$
+in increasing order of $i$. At the leaves use the $m$ original
+columns on even subsets and copy them bijectively to odd subsets.
+All competing even columns are integral by the first cutoff and
+common projection. The paired copies agree because their difference
+has squared norm zero. This recovers precisely the input problem.
+The final type is empty. If all sufficiently late words already
+meet the initial corrections and every fixed prime occurs finitely
+often, one can use an empty common projection and $m=D$ without
+copies, taking the matrix input at that width.
+
+\section{The cumulative condition with no monotonicity}
+Assume \eqref{reuse}. Put
+\[
+    \Psi_i=J_i/C_i=\Phi_i/H_i,\qquad
+    \phi_l=\min_{v\ge l}\Phi_v .
+\]
+If $\Psi_i\to\infty$, use \eqref{private} since $A_i\mid C_i$.
+Otherwise there is an infinite set $\mathcal I$ on which
+$\Psi_i\le L$ for some $L\ge1$. On this set $H_i\to\infty$.
+We use both partners and main levels from $\mathcal I$, without
+requiring either to attain a suffix minimum.
+
+Here types are local as in \cite{paired,split}. At level $l$,
+type $S$ for any odd squarefree $S$ means $x\in E_l$ with
+$M_l(S)x^2$ integral, $M_l(S)=\gcd(S,Q_l)$. For every prescribed
+squared column norm $g$ maintain
+\begin{equation}\label{inv}
+ H(g)\le Q_l^3,\qquad 4M_l(S)\geo(g)< C_l\phi_l .
+\end{equation}
+To exclude a competing column first defined at $k>l$ it suffices
+that
+\begin{equation}\label{skip}
+     4M_l(S)\geo(g)\prod_{l<v\le k}\gcd(S,P_v)<P_k.
+\end{equation}
+Indeed let $X$ be that column, $\tau$ the last involution and
+$M=M_{k-1}(S)$. The prescribed old column makes $Mg$ integral.
+Writing $Z=X-\tau X$, $Z_+=X+\tau X$, the nonzero algebraic integer
+$MZ\cdot Z=4Mg-MZ_+\cdot Z_+$ is divisible by $P_k/\gcd(S,P_k)$:
+at these new primes nonzero entries of $Z$ have positive
+half-integral valuation. Taking norms contradicts \eqref{skip}.
+In particular \eqref{skip} follows from \eqref{inv} whenever
+each gap projection divides $H_v$, since $\phi_l C_k\le P_k$.
+
+\subsection*{Choosing pairs}
+Take $r$ so late that $Q_r\ge100D$ and \eqref{inv} holds for
+the original columns with empty initial type. Starting at $l=r$,
+choose $b-1$ main levels, each becoming the next $l$.
+For fixed $q=Q_l$ take an infinite class in $\mathcal I$
+agreeing through $Q_l$. Choose $s>l$ in this class with
+$\phi_s>Lq$, then $i>s$ in the same class, as late as needed.
+Put $d_i=w_s\oplus w_i$. The main words avoid the previous
+prefix, are pairwise coprime and contain their respective $J_s$.
+Use $\Lambda$ equal to the product of these $J_s$ and types
+\[
+             S(U)=\Lambda\oplus\bigoplus_{j\in U}d_j
+\]
+on subsets of remaining main levels. Use each input column once.
+At $r$ these are integral types. In the gap before $i$ the first
+input, indexed by $U$ above $i$, has only $J_s$.
+Before $s$ its projection is empty. At every $s\le k<i$,
+\[
+ 4M_l(S)\geo(g)J_s < P_l J_s\le qL C_s<\phi_s C_k\le P_k .
+\]
+The second input toggles $d_i$, removing $J_s$. It uses only
+shared primes in each gap block. Thus \eqref{skip} holds for both.
+
+\subsection*{The main estimate}
+Write $S=S(U)$, $Q=Q_{i-1}$, $P=P_i$, $W=d_i/P$,
+$a=M_{i-1}(S)$ and $c=M_{i-1}(S\oplus d_i)$. Here
+$\gcd(S,P)=1$, $a\le qJ_s$, $c\le q C_{i-1}$, hence
+\[
+            ac\le q^2 Q_s C_{i-1},\qquad a\le qQ_s.
+\]
+Use the local merge of \cite[\S2]{paired}, with $t=\sqrt{d_i}/
+\gcd(a,W)$, so $t^2=Pc/a$, $N=q^3$, $T=q^6$ and shifts as
+before. Its sufficient recovery inequality is
+\[
+               4q^9\big(\sqrt{ac/P}+q^6a/P\big)<1 .
+\]
+Indeed the recovered second column has type product $c$ at
+$i-1$. Comparing the squared differences of branches gives
+$H(c\Delta)\le4NTc(t+T)/t^2$, the left hand side above.
+The integral error vanishes. Descend that column by \eqref{skip},
+then clear the odd denominators with the shift. Recover and
+descend the first column and compare mixed products as before.
+The inequality holds for large $i$ since
+$P/C_{i-1}=\Phi_i H_i\to\infty$ with $q,Q_s$ fixed.
+
+The squared output norm $g'$ satisfies, by bounding the two
+branches separately and then pairing them,
+\begin{align*}
+ H(g')&\le 2q^3(q^{12}+PQ)\le Q_i^3,\\
+ \frac{4a\geo(g')}{C_i}
+ &\le4q^{15}\frac{a+\sqrt{Pac}}{C_i}
+ \le4q^{15}\big(qQ_s+q\sqrt{Q_s L}\big).
+\end{align*}
+The last inequality uses $PC_{i-1}/C_i^2=\Psi_i\le L$.
+Its right side is independent of $i$. We can require
+$Q\ge q^{1000}$ and $\phi_i$ larger than this bound.
+This gives \eqref{inv} and finishes the induction.
+
+\subsection*{One auxiliary word}
+At the last main level $l$ let $q=Q_l$. The remaining column
+$X$ has type $\Lambda\mid q$ and squared norm $g$ satisfying
+\eqref{inv}. Among the infinitely many $j$ with $\Phi_j=\phi_j$,
+choose $l<t<u$ agreeing through $Q_l$, fixing $t$ first and
+taking $u$ arbitrarily large. Put
+\[
+ P=P_u,\quad R=Q_t,\quad
+ PW=w_t\oplus w_u\oplus\bigoplus_{i\ {\rm main}}d_i .
+\]
+Then $\Lambda\mid W$, $W\le R C_{u-1}$ and we may require
+$\sqrt{P/W}>100q^4R$. Take $c\equiv\Lambda\bmod 2R$ nearest
+$\sqrt{PW}$, positive and odd. Then $|c^2-PW|\le3R\sqrt{PW}$.
+The column $Y=(c+\sqrt{PW})X/2$ is integral by its odd
+valuations and integrality of the multiplier at two. Its squared
+norm $G$ has
+\[
+                4\geo(G)=|c^2-PW|\geo(g)<P_u .
+\]
+Since $P_v\ge P_u$ for $v>u$, \eqref{skip} excludes higher layers.
+
+For a competing integral $Y'$ at $u$ let $Z=Y'+\tau Y'$ and
+$V=(Y'-\tau Y')/\sqrt{PW}$. Both lie at $u-1$, $Z$ is integral
+and $V$ has type $W$. The two coefficients give
+$Z\cdot V=cg$ and $Z\cdot Z+PW V\cdot V=(c^2+PW)g$.
+With $\Delta=V\cdot V-g$ the Gram determinant yields
+$\Delta((c^2-PW)g-PW\Delta)\ge0$ at each embedding. Hence
+$W\Delta$ is integral of height at most $3Rq^3\sqrt{W/P}<1$.
+Thus $\Delta=0$ and $Z=cV$. Now $V$ has type $\gcd(c,W)$, equal
+to $\Lambda$ through $Q_t$ and using only shared primes thereafter.
+Apply \eqref{skip} from $l$ with this type, recovering exactly
+type $\Lambda$ at $l$. This gives the final bijection.
+
+\section{End of the proof}
+In either construction the $b$ selected radicals are independent
+by their new primes and belong to $K_*$. They generate a field
+$F$ of degree $D$. The prescribed entries belong to $F$ because
+all shifts and scaling denominators are rational. They are integral
+by the final type. All operations and bounds work simultaneously
+for the row subsets. The inverse maps commute with row permutations,
+signs and insertion of zero rows. Matrix uniqueness now gives
+the representation assertion, including nonvanishing by singletons.
+
+In the radical monomial basis the paths of the merge tree have
+nonnegative rational coordinates. The path always taking the
+second input has positive coordinates everywhere, also after the
+auxiliary multiplication when present. The strict signs of the
+Gram differences therefore give one strict sign in all coordinates
+of each subset difference, preserved under products since basis
+monomials multiply up to positive rationals. The constant
+coordinate separates traces. For each subgroup of the Galois
+group, each of its characters occurs on some basis monomial.
+The corresponding projections are nonzero by rational independence,
+linearly independent over the fixed field and in the orbit span.
+This proves complete normality. Later choices give distinct fields
+by ramification beyond all previous levels.\hfill$\square$
+
+
+\section{Scope of the uniform bound}
+For private parts $J_i>1$ throughout the corrected tail,
+\eqref{private} is necessary for Lemma~\ref{cut} with all types.
+Indeed $x_i=\sqrt{w_i}/A_i$ has type $A_i$, squared height
+$J_i/A_i$ and cannot lie in a fixed prefix. This necessity for
+the proof method does not assert a converse to Theorem~\ref{main}.
+
+There is also a useful restriction of the types. Take an infinite
+set $\mathcal T$ of candidate indices. Let $B_i'$ be the product
+of primes of $A_i$ occurring in at least one $A_j$, $j\in\mathcal T$.
+If $J_i/B_i'\to\infty$ along \emph{all} indices, Theorem~\ref{main}
+still holds. Initial corrections change these quantities by bounded
+factors. Use only types supported on the indicated union and choose
+all main levels in $\mathcal T$. In \eqref{fourier} one has
+$\gcd(S,d_I)\le\prod_{i\in I} B_i'$ and
+$d_I/\gcd(S,d_I)\ge\prod_{i\in I}J_i$.
+On the chosen levels $B_i'=A_i$, so the lower bound for $t$ is
+unchanged. The restriction is stable under every toggle.
+
+\subsection*{A separation example}
+Let $U_j$ be the product of two same-residue primes modulo four
+from the primes numbered $3j-1,3j,3j+1$. Thus $U_j\equiv1\bmod4$
+and $j^2\ll U_j\ll j^2\log^2(j+1)$. The upper estimate follows
+from $4^h/(2h+1)\le\binom{2h}h\le(2h)^{\pi(2h)}$ by prime
+valuations, with $\pi$ the prime counting function. Put
+\[
+ a_n=U_{4n^5+2},\quad b_n=U_{4n^5+3},\quad c_n=U_{4n}.
+\]
+Use the words $3a_nc_n,3b_nc_n$. Then \eqref{private} holds,
+but every presentation of this field has $\liminf\Phi_i=0$.
+
+Indeed its square classes are precisely the binary span of these
+words by the radical character decomposition. Each $U_j$ stays
+indivisible. The three coordinates $a_n,b_n,c_n$ have even parity,
+so at least one per triple is shared in any presentation.
+Consequently $C_i\to\infty$. Infinitely many rows without private
+coordinates give the claim at once. Otherwise let their number
+be $e$. The first $N$ triples and $3$ support a space of dimension
+$2N$. To span it, at least $2N-e$ rows must have private coordinates
+all within this support and at least one such coordinate: outside
+private coordinates cannot cancel. There are at most $2N+1$
+available. At least $2N-2e-2$ rows thus have exactly one private
+coordinate in a triple and no other private coordinate. Before the
+last of these rows, at least $N-O(1)$ distinct triples have had
+a shared coordinate used, by parity. Their product grows at least
+factorially, whereas the last row's private part is
+$O(N^{10}\log^2(N+1))$. Since $\Phi_i=J_i/C_{i-1}$ this proves
+the claim. A version without a persistent prime is given in the
+companion examples.
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}},
+version \texttt{mq-exact-length-v1}, 2026.
+\bibitem{paired} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-balanced-gaps-v1/infinite-multiquadratic/papers/mq-balanced-gaps/mq-balanced-gaps.pdf}{\emph{Paired generators and a linear growth condition for long sums of squares}},
+version \texttt{mq-balanced-gaps-v1}, 2026.
+\bibitem{split} Project note,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-balanced-gaps-v1/infinite-multiquadratic/research/open-directions/mq-reuse-split.md}{\emph{Splitting reused primes with one auxiliary radical}},
+version \texttt{mq-balanced-gaps-v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

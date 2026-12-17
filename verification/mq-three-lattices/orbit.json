@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "script_sha256": "deb1c6ca283aed25cf0113b68c6c5ece79ed358c15cb80fa87c1558fad3ef629",
+  "scope": "Exact finite Q(sqrt(2)) checks of floors, evaluation spans, conjugate minors and shear polynomials. No verification of infinite orbit density, arbitrary colorings or representation transfer.",
+  "examples": [
+    {
+      "name": "rational",
+      "W": 5,
+      "samples": 48,
+      "basis_positions": [
+        5,
+        35,
+        65
+      ],
+      "total_monomials": 10,
+      "rank": 3,
+      "line_coefficient_reductions": 240,
+      "conjugate_span_rank": 2,
+      "minor_ratios_per_row_pair": 36,
+      "exact_matrix_checks": 126,
+      "changed_if_refloored_at_W": 48
+    },
+    {
+      "name": "irrational",
+      "W": 6,
+      "samples": 48,
+      "basis_positions": [
+        6,
+        18,
+        30,
+        204,
+        216,
+        414
+      ],
+      "total_monomials": 15,
+      "rank": 6,
+      "line_coefficient_reductions": 240,
+      "conjugate_span_rank": 2,
+      "minor_ratios_per_row_pair": 66,
+      "exact_matrix_checks": 156,
+      "changed_if_refloored_at_W": 48
+    },
+    {
+      "name": "mixed",
+      "W": 3,
+      "samples": 48,
+      "basis_positions": [
+        3,
+        6,
+        9,
+        15,
+        18,
+        27
+      ],
+      "total_monomials": 15,
+      "rank": 6,
+      "line_coefficient_reductions": 240,
+      "conjugate_span_rank": 2,
+      "minor_ratios_per_row_pair": 66,
+      "exact_matrix_checks": 156,
+      "changed_if_refloored_at_W": 48
+    }
+  ]
+}

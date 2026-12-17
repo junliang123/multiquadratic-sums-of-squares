@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "script_sha256": "c337377fdeba2ea12a05b437410db58bf29c9cb61eb752e183fb84a06702d77d",
+  "scope": "Finite integer log-weight profiles and separate exact prime-product cuts. No claim about asymptotic subsequences or number-field representations.",
+  "small_blocks": {
+    "partition_totals": [
+      1,
+      18
+    ],
+    "max_parts": 8,
+    "partitions": 1312,
+    "unmarked_subsets": 43124,
+    "strict_cuts": 208894,
+    "W_equals_T1": 41812,
+    "negative_control": "For weights (1,1), one atom available and T0=T1=1, neither allocation satisfies the two strict inequalities."
+  },
+  "critical": {
+    "n_range": [
+      2,
+      7
+    ],
+    "near_critical_rows": 18,
+    "all_subsets_checked": 32760,
+    "marked_on_chosen_heavy_side": 0,
+    "separate_unmarked_heavy_example": true
+  },
+  "prime_products": {
+    "blocks": 246,
+    "strict_cuts": 15334,
+    "equality_before_next_prime": 2395
+  },
+  "intervals": {
+    "log2_kappa": [
+      -6,
+      0,
+      3
+    ],
+    "partner_scale_factors": [
+      1,
+      2,
+      1000,
+      100000000
+    ],
+    "cases_by_criterion": {
+      "record": {
+        "cases": 12,
+        "naive_successor_split_failures": 6
+      },
+      "strict_gap": {
+        "cases": 12,
+        "naive_successor_split_failures": 6
+      },
+      "critical": {
+        "cases": 48,
+        "naive_successor_split_failures": 27
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "script_sha256": "778f3c5b933279924c17f9bd8c98bf544dc0ad294bce7e110a04b06114fe9d06",
+  "signed_cliques": {
+    "scope": "toy; relaxed missing-pair threshold",
+    "m": 18,
+    "k": 8,
+    "hole_limit": 2,
+    "tested_subsets": 43758,
+    "candidates": 3,
+    "canceled_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "reinforced_pair": [
+      8,
+      9
+    ],
+    "exclusive_edge_counts": [
+      26,
+      26,
+      26
+    ],
+    "reconstructed_rows": [
+      [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        1,
+        1
+      ]
+    ]
+  },
+  "interpolation": {
+    "dimension": 3,
+    "input_matrices": 729,
+    "distinct_grams": 105,
+    "tested_entries": 11025,
+    "max_degree_in_row_entries": 74,
+    "nonzero_diagonal": 105,
+    "evaluation_sha256": "88ceb4f901e10bc4b05335d0917eae94aee60e293b9733b9d3326592fa4a1b89"
+  },
+  "multisets": {
+    "columns": 3,
+    "max_rows": 3,
+    "cost_unit": "1/10",
+    "row_types": 63,
+    "types_by_cost": {
+      "10": 6,
+      "11": 3,
+      "20": 12,
+      "21": 12,
+      "22": 3,
+      "30": 8,
+      "31": 12,
+      "32": 6,
+      "33": 1
+    },
+    "enumerated_multisets": 45760,
+    "nonzero_coefficients": 84,
+    "counts_by_rows": [
+      1,
+      63,
+      2016,
+      43680
+    ]
+  },
+  "five_fourths_constants": {
+    "t": 1024,
+    "p": 2147483647,
+    "left": "9220838701936017410/13835058042397261827",
+    "right": "277053702015/2199023254528"
+  },
+  "finite_field_moments": {
+    "scope": "toy row with external errors; not a full competing matrix",
+    "p": 1031,
+    "errors": 1031,
+    "moments": 18,
+    "weighted_moments": 4,
+    "surviving_directions": [
+      1029,
+      1029
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "script_sha256": "ea505d489ad685e4a252fbce551fa5025193dcfae7cc19b9489766bb0783c4d3",
+  "scope": "Exact finite algebra and toy distributions only. No asymptotic test.",
+  "deletion": {
+    "toy_fee": "1/d",
+    "cutoff": "3/4",
+    "ordered_supports_4_by_3": 4096,
+    "removed_histogram": {
+      "0": 182,
+      "1": 364,
+      "2": 852,
+      "3": 1132,
+      "4": 1566
+    },
+    "two_row_cascade_zero_based": [
+      1,
+      0
+    ]
+  },
+  "dictionaries": {
+    "p": [
+      1,
+      2,
+      3
+    ],
+    "b": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "threshold": 2,
+    "tested_vectors": 620,
+    "chunks_for_5_at_b_2": [
+      2,
+      2,
+      1
+    ]
+  },
+  "binary": {
+    "all_bit_strings": 775,
+    "independent_pairs": 16709,
+    "u_range": [
+      0,
+      4
+    ],
+    "h_range": [
+      -12,
+      12
+    ],
+    "mean_at_h_k_1_a_2": {
+      "shared": "3/2",
+      "independent": "1/4"
+    }
+  },
+  "conditional_means": {
+    "target_assignments": 64,
+    "centered_moment_tests": 768,
+    "toy_scale": "10 (u + 2 + 2*support_size/4^u)"
+  },
+  "limited_independence": {
+    "full_arrays": 1024,
+    "four_wise_arrays": 256,
+    "conditional_second_moment_matches_per_codec": 16,
+    "low_third_moment_given_all_positive_targets": {
+      "full": "27/4",
+      "four_wise": "15/2"
+    }
+  },
+  "huge_degrees": {
+    "tested": 60,
+    "largest_source_coefficient_bits": 2043,
+    "largest_input_degree_bits": 4097
+  },
+  "assembled": {
+    "toy_block_widths": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "padded_degree": 256,
+    "input_rows": 2031,
+    "output_rows": 79,
+    "spent_before_within_block": [
+      55,
+      54,
+      28,
+      27,
+      11,
+      7,
+      6,
+      6
+    ],
+    "within_block_corrections": [
+      1,
+      -1,
+      -2,
+      -2
+    ],
+    "scaled_check": true
+  }
+}

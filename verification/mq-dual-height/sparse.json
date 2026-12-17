@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "script_sha256": "540267aba2ea0a1d9698bdd537fe1b58434837a69f0599fd530c483e60a1332c",
+  "scope": "Three exact finite probability spaces, two explicit integer trees, one multiplicity reduction and parameter samples. No general length search.",
+  "colorings": [
+    {
+      "sizes": [
+        2,
+        1,
+        2
+      ],
+      "row_supports": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "k": 1,
+      "h": 2,
+      "tau": "1",
+      "high_blocks": [],
+      "private_slots": 0,
+      "assignments_with_types": 16384,
+      "in_bucket_distinct_type_pairs": 27648,
+      "mean_D": "21",
+      "mean_U": "181/64",
+      "variance": "33/8",
+      "variance_bound": "8",
+      "two_type_discrepancy": null
+    },
+    {
+      "sizes": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "row_supports": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "k": 2,
+      "h": 1,
+      "tau": "1/2",
+      "high_blocks": [
+        0
+      ],
+      "private_slots": 3,
+      "assignments_with_types": 65536,
+      "in_bucket_distinct_type_pairs": 14336,
+      "mean_D": "139/4",
+      "mean_U": "31145/8192",
+      "variance": "65/16",
+      "variance_bound": "12",
+      "two_type_discrepancy": "33/8"
+    },
+    {
+      "sizes": [
+        1,
+        2
+      ],
+      "row_supports": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "k": 2,
+      "h": 2,
+      "tau": "1",
+      "high_blocks": [],
+      "private_slots": 0,
+      "assignments_with_types": 16384,
+      "in_bucket_distinct_type_pairs": 5760,
+      "mean_D": "143/16",
+      "mean_U": "2733/1024",
+      "variance": "3639/1024",
+      "variance_bound": "15/2",
+      "two_type_discrepancy": null
+    }
+  ],
+  "trees": [
+    {
+      "h": 2,
+      "input_rows": 19,
+      "final_rows": 7,
+      "allowed_positions": 248,
+      "layers": [
+        {
+          "pairs": 9,
+          "relations": 4,
+          "set_aside": 1,
+          "max_occupied_blocks": 4
+        },
+        {
+          "pairs": 5,
+          "relations": 2,
+          "set_aside": 1,
+          "max_occupied_blocks": 8
+        }
+      ]
+    },
+    {
+      "h": 3,
+      "input_rows": 64,
+      "final_rows": 8,
+      "allowed_positions": 1016,
+      "layers": [
+        {
+          "pairs": 32,
+          "relations": 1,
+          "set_aside": 0,
+          "max_occupied_blocks": 4
+        },
+        {
+          "pairs": 16,
+          "relations": 1,
+          "set_aside": 0,
+          "max_occupied_blocks": 8
+        },
+        {
+          "pairs": 8,
+          "relations": 1,
+          "set_aside": 0,
+          "max_occupied_blocks": 16
+        }
+      ]
+    }
+  ],
+  "weighted_reduction": {
+    "total_multiplicities": [
+      219,
+      254,
+      254
+    ],
+    "surviving_directions": 5,
+    "rows_after_squares": 14,
+    "gram": [
+      1823,
+      140,
+      140,
+      321
+    ]
+  },
+  "bounds": {
+    "one_round_cases": 240,
+    "tree_cases": 160
+  }
+}

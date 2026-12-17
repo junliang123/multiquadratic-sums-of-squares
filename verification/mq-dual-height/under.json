@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "script_sha256": "1ac6ad001d96aa6558d43c009b5d80139b1ac1ace2e939b00d6eda065d63a497",
+  "scope": "Finite normalized block profiles, rational and quadratic comparisons. No unrestricted tower or optional algorithm is checked.",
+  "endpoint": "rho^2+rho=3, rho>0",
+  "prefix": {
+    "common_split_tests": 63,
+    "moves": 969,
+    "negative_control": "For positive cost at beta=rho-cost/L, omitting the absolute deficits reverses both endpoint comparisons."
+  },
+  "estimates": {
+    "geometric_exponent_at_1.302": "3953/6906",
+    "common_deficit_lower_ratio": "24818524170644582932495342457/292968750000000000000000000",
+    "recovery_q_exponents": [
+      -8,
+      -35
+    ],
+    "auxiliary_q_exponent": -50
+  },
+  "steps": {
+    "general": {
+      "large_x": 108,
+      "low_union": 27,
+      "large_to_third": 51,
+      "large_to_small": 3,
+      "ordinary": 618,
+      "complement": 9,
+      "already_two": 27,
+      "flip": 219,
+      "transfer": 18
+    },
+    "terminal": {
+      "large_x": 54,
+      "low_union": 27,
+      "large_to_third": 51,
+      "large_to_small": 3,
+      "ordinary": 279,
+      "complement": 9,
+      "already_two": 27,
+      "flip": 72,
+      "transfer": 18,
+      "terminal_to_two": 180,
+      "terminal_above_two": 360
+    },
+    "flipped_atoms": 672,
+    "updated_max_at_least_0.65": 18
+  }
+}

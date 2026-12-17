@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "script_sha256": "dbd2993d0463f5221a8d3769dc52263bb16031f950de19c2293a13fdca1b6225",
+  "explicit_primes": [
+    29,
+    89,
+    269,
+    821,
+    2473,
+    7433,
+    22349,
+    67021
+  ],
+  "four_times_normalized_traces": [
+    34,
+    128,
+    402,
+    1228,
+    3706,
+    11144,
+    33498,
+    100524
+  ],
+  "relative_equation_and_discriminant_cases_by_anchor": {
+    "3": 86,
+    "5": 79
+  },
+  "scope": "Exact witness identities, integral-basis polynomial and discriminant identities on finite examples. Length minimality in the full infinite ring uses the proofs."
+}

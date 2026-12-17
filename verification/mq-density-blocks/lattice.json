@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "script_sha256": "f9d0497076dbb20f0008320e796fe001ff820c3fc265d8e8dd41447f4d7456bb",
+  "scope": "Exact finite lattice and competitor tests, not a density calculation.",
+  "survey": {
+    "range_inclusive": [
+      5,
+      4097
+    ],
+    "extra": [
+      {
+        "a": 1009,
+        "b": 1013,
+        "C": 4036,
+        "pair_inverse_rho": 16,
+        "block_inverse_rho": 16
+      },
+      {
+        "a": 65537,
+        "b": 65541,
+        "C": 262148,
+        "pair_inverse_rho": 128,
+        "block_inverse_rho": 128
+      },
+      {
+        "a": 1000001,
+        "b": 1000005,
+        "C": 4000004,
+        "pair_inverse_rho": 512,
+        "block_inverse_rho": 512
+      }
+    ],
+    "blocks": 832,
+    "positive_A_pairs": 928,
+    "block_inverse_rho_histogram": {
+      "4": 823,
+      "8": 6,
+      "16": 1,
+      "128": 1,
+      "512": 1
+    },
+    "max_C": 4000004,
+    "max_form_trace": 640004200009,
+    "max_inverse_rho": 512,
+    "basis_sha256": "51d9ab4a3fe465617eb509711997ace36cfadb572fd0f42bdd4b88c3f76b86d6"
+  },
+  "orbit_primes": [
+    5,
+    13,
+    17,
+    29,
+    37,
+    41,
+    53,
+    61,
+    73,
+    89
+  ],
+  "negative_A_orbits": [
+    {
+      "t": 1,
+      "w": 5,
+      "N": 3,
+      "nontrivial_pairs": 0,
+      "inverse_rho": 4,
+      "radical_row_denominator": 2,
+      "coordinate_trace_times_denominator": 0
+    },
+    {
+      "t": 2,
+      "w": 65,
+      "N": 21,
+      "nontrivial_pairs": 1,
+      "inverse_rho": 4,
+      "radical_row_denominator": 4,
+      "coordinate_trace_times_denominator": 18
+    },
+    {
+      "t": 3,
+      "w": 1105,
+      "N": 189,
+      "nontrivial_pairs": 3,
+      "inverse_rho": 4,
+      "radical_row_denominator": 8,
+      "coordinate_trace_times_denominator": 619
+    },
+    {
+      "t": 5,
+      "w": 1185665,
+      "N": 53865,
+      "nontrivial_pairs": 15,
+      "inverse_rho": 4,
+      "radical_row_denominator": 32,
+      "coordinate_trace_times_denominator": 861038
+    },
+    {
+      "t": 8,
+      "w": 157163452745,
+      "N": 946785105,
+      "nontrivial_pairs": 127,
+      "inverse_rho": 64,
+      "radical_row_denominator": 256,
+      "coordinate_trace_times_denominator": 305193983914
+    },
+    {
+      "t": 10,
+      "w": 1021090952484265,
+      "N": 1576397199825,
+      "nontrivial_pairs": 511,
+      "inverse_rho": 16,
+      "radical_row_denominator": 1024,
+      "coordinate_trace_times_denominator": 871209026118198
+    }
+  ],
+  "grid": {
+    "w": 1105,
+    "inverse_rho": 4,
+    "zero_B_old_square": 81,
+    "negative_B_point": [
+      0,
+      -2,
+      292
+    ],
+    "unnormalized_trace": 289,
+    "mesh_denominator": 1099511627776,
+    "tolerance_denominator": 884000,
+    "max_coordinate_error": "494780232498975/349379561868627831490084864",
+    "strip_direction": [
+      "970157318625/1099511627776",
+      "-64677154575/137438953472"
+    ]
+  }
+}

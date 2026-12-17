@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "script_sha256": "bbb011dd817a8548f2ad1f82d5a2e03b9f89d0bc7696fedddd7fc184092c91de",
+  "scope": "Finite arithmetic checks only. The toy prime tower tests support and does not satisfy the growth assumption. Comparison scales are not asserted to be squarefree or realizable by a prime tower.",
+  "jump": {
+    "cases": 1596,
+    "first_jumps": 84,
+    "max_depth": 19,
+    "largest_ratio": "1/4",
+    "quarter_endpoint_cases": 609
+  },
+  "bounds": {
+    "main_bounds": 1152,
+    "auxiliary_bounds": 144,
+    "prefix_bounds": 36,
+    "minimum_spacing_exponent": 100,
+    "largest_kappa_cost_bits": 1000
+  },
+  "rational_endpoints": 10,
+  "toy": {
+    "levels": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "leaves": 16,
+    "pairs": 15,
+    "child_block_checks": 60,
+    "nontrivial_divisors": 2
+  },
+  "quadratic_checks": 810,
+  "limits": {
+    "kappa": "1/16",
+    "q": 4096,
+    "first_omitted_lower": 1024,
+    "unscaled_upper": 1024,
+    "scaled_upper": 256,
+    "scope": "Sharpness of the estimates only, not failure of uniqueness."
+  }
+}

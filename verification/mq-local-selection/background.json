@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "script_sha256": "e0986b816b026669c015718936d683a242d201a0531303af46c44d94ed7ee901",
+  "scope": "Finite masks and local conditions, top recovery in an integer box, and signs of radical coordinates. Only the top block is grown to Q^256. No infinite families or unrestricted representations are tested.",
+  "prefix_Q": 390,
+  "main_words": [
+    8114669529071167465,
+    1168838840297244326399734604657039177,
+    117355053293269804322437812629952649305135200885
+  ],
+  "masks": {
+    "initial_top_old_part": 5477533,
+    "flipped_layers": [
+      3,
+      1
+    ],
+    "final_top_old_part": 180656630101533862879767412595379408054212282657,
+    "background": 5503212278896201,
+    "local": [
+      {
+        "layer": 1,
+        "primes": [
+          101,
+          109,
+          113,
+          137,
+          149,
+          157,
+          173,
+          181
+        ],
+        "overlap": 42859457161,
+        "masks_tested": 32,
+        "masks_passing": 24,
+        "suffixes_per_mask": 4,
+        "selected_divisor": 2172409,
+        "minimum_complement": 1992629,
+        "minimum_without_background": 1
+      },
+      {
+        "layer": 2,
+        "primes": [
+          193,
+          197,
+          229,
+          233,
+          241,
+          257,
+          269,
+          277
+        ],
+        "overlap": 9362614749391671457,
+        "masks_tested": 256,
+        "masks_passing": 246,
+        "suffixes_per_mask": 2,
+        "selected_divisor": 2533230289,
+        "minimum_complement": 3695919313,
+        "minimum_without_background": 193
+      },
+      {
+        "layer": 3,
+        "primes": [
+          281,
+          293,
+          313,
+          317,
+          337,
+          349,
+          353,
+          373
+        ],
+        "overlap": 450204762773418041,
+        "masks_tested": 128,
+        "masks_passing": 127,
+        "suffixes_per_mask": 1,
+        "selected_divisor": 1,
+        "minimum_complement": 126507538339330469521,
+        "minimum_without_background": 126507538339330469521
+      }
+    ]
+  },
+  "large_block": {
+    "first_prime": 101,
+    "last_prime": 3917,
+    "number_of_primes": 256,
+    "selection": "All primes 1 mod 4 in the stated interval, increasing. Overlap from index 64, take every second prime there.",
+    "suffixes": 8,
+    "minimum_complement": 1115914586824854405409030548642084503470532240209012120805099012058721464653217108727460485779976072951036066715874533300986673223747154182189805979058313980601759538535085380872723118174688704198973208004519833781021970192596521382036941057289009456703701984263537908860529197404166952486470590305342291475989975448165969,
+    "variance_test": "max_prime^(16*8) < P"
+  },
+  "twice_valuation_tests": {
+    "in_background": 105,
+    "in_W_only": 195,
+    "outside_W": 120
+  },
+  "top": {
+    "old_Q": 57668100516546858152000113655613865036153450812549555444630,
+    "fresh_prime_count": 3432,
+    "first_prime": 389,
+    "last_prime": 70313,
+    "P_bits": 49976,
+    "construction": "Successive primes 1 mod 4, stopping at P >= Q^256.",
+    "c_bits": 25067,
+    "input_pair_box": "U=a*z, V=v, z,v in [-2,2]^3",
+    "target_X": [
+      1,
+      2,
+      -1
+    ],
+    "tested_pairs": 15625,
+    "accepted_pairs": 24
+  },
+  "supports": {
+    "leaf_count": 8,
+    "main_coordinates": 8,
+    "final_coordinates": 16,
+    "negative_product_coordinates": 16,
+    "subgroups_checked": 67,
+    "scope": "Positive test coefficients on the main paths, actual top multiplier."
+  }
+}

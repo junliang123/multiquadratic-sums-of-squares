@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={An almost quadratic lower bound for integral sums of squares of linear forms}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.14}
+\raggedbottom
+\title[Integral sums of squares of linear forms]{An almost quadratic lower bound for integral\\ sums of squares of linear forms}
+\date{16 December 2026}
+\thanks{AI-assisted research draft. Independent review is invited.}
+\begin{document}
+\begin{abstract}
+We construct positive definite integral quadratic forms in $m$ variables
+that are sums of squares of integral linear forms and require
+$\gg m^2/(\log m)^2$ squares even over the ring of all totally real
+algebraic integers. A random construction attains this bound with
+probability tending to one. Its length decreases by at most a vanishing
+fraction under all changes of representation and totally real base
+extensions. We give applications to Pythagoras numbers of multiquadratic
+fields, including a bound on the degree needed to define long sums of
+squares in a fixed infinite field containing infinitely many prime radicals.
+\end{abstract}
+\maketitle
+
+\section{The result}
+For a subring $R$ of the reals, let $\ell_R(G)$ be the minimum number
+of rows of a matrix $C$ over $R$ satisfying $C^{\mathsf T}C=G$, when
+such a representation exists. Equivalently this counts the squares of
+linear forms needed to represent $X^{\mathsf T}GX$. Write $g_R(m)$
+for the supremum over representable positive definite matrices of order
+$m$. For $m=1$ this is the Pythagoras number $P(R)$. Write $\mathcal T$
+for the ring of all totally real algebraic integers. All logarithms are
+natural.
+
+\begin{thm}\label{main}
+Put
+\[
+ k=64\lceil 2\log m\rceil,\qquad q=2^{-24},\qquad
+ n=\left\lfloor q m^2/k^2\right\rfloor .
+\]
+Choose $n$ independent rows of length $m$, each supported on a uniformly
+random $k$-subset and having independent uniform signs there. Denote the
+matrix by $A$ and put $G=I_m+A^{\mathsf T}A$. As $m$ tends to infinity,
+with probability tending to one,
+\[
+  n\left(1-\frac{\log k}{k}\right)
+  <\ell_{\mathcal T}(G)\le \ell_{\Z}(G)\le n+m .
+\]
+Consequently there are single matrices giving
+$g_{\OO_K}(m)\gg m^2/(\log m)^2$ simultaneously for every totally real
+algebraic extension $K/\Q$.
+\end{thm}
+
+Kim and Oh \cite[Theorem 4.3]{KO} proved
+$g_{\Z}(m)\ge 2m-\lceil\log_2m\rceil-2$.
+An earlier project construction \cite{aff} gives a bound of order
+$m^{6/5}$ with uniqueness. Here we count distinct outputs of a sparse
+random construction and compare them with all outputs of short
+representations. The new length estimate does not assert uniqueness.
+
+Two features of the count are useful. First, a pair of columns may
+meet in several rows and their contributions may cancel. The recovery
+step only uses the density of the nonzero entries on small sets and
+then uses pairs covered exactly once. Second, the coefficient ring is
+infinite even under a fixed bound on the mean square of conjugates. For
+example, the integers $2\cos(2\pi/j)$ have mean square at most four. We count integral Gram
+outputs by polynomial interpolation, charging the free variables against
+a strict trace inequality. Finally we specialize the matrices to scalar
+sums of squares in Section~5.
+
+\newpage
+\section{Recovering the random rows}
+Write $[m]=\{1,\ldots,m\}$. Let $S_1,\ldots,S_n$ be the supports of
+the rows. Join two distinct vertices in $[m]$ if they belong to some
+common $S_i$, obtaining a graph $H$. Put $d=k/64$. The next two lemmas state
+properties of the supports. Each holds with probability $1-o(1)$.
+
+\begin{lemma}\label{few}
+For every $i$ and every $v\in[m]$, fewer than $d$ vertices
+$u\in S_i\setminus\{v\}$ have $\{u,v\}\subset S_j$ for some $j\ne i$.
+\end{lemma}
+
+\begin{proof}
+Condition on $S_i$ and fix $v$ and $d$ such potential vertices.
+Assign a witnessing row to each vertex. If $a$ distinct rows occur,
+choose one representative vertex for each row and assign the other
+vertices to representatives. For any fixed assignment the probability
+is at most $(k/m)^{d+a}$, since each row must also contain $v$.
+Thus the probability for these $d$ vertices is at most
+\[
+ \sum_{a=1}^d\binom da d^{d-a} n^a(k/m)^{d+a}
+ \le(q+dk/m)^d .
+\]
+The union bound over all choices gives at most
+$nm\binom kd(2q)^d\le m^3(128e q)^d=o(1)$ for large $m$.
+In particular the supports are distinct.
+\end{proof}
+
+\begin{lemma}\label{dense}
+Every $k$-set $U$ missing at most $k^2/128$ pairs in $H$ meets some
+$S_i$ in more than $7k/8$ vertices.
+\end{lemma}
+
+\begin{proof}
+Fix $U$ and list the intersections $S_i\cap U$ of size $l_i\ge3$ in
+row order, with repetitions. Put $\Gamma=\sum(l_i-2)$ over the list.
+At cost $\Gamma$ there are at most $2^\Gamma k^{3\Gamma}$ lists, since
+the positive parts $l_i-2$ form a composition and $\sum l_i\le3\Gamma$.
+This also covers the empty list.
+
+Fix a list and $b$ distinct pairs outside its coverage. The probability
+that the list is exact and all these pairs occur is at most
+\[
+        \prod_{i\ \mathrm{listed}} n(k/m)^{l_i}
+                  \big(n(k/m)^2\big)^b
+             \le (k/m)^\Gamma q^b .                         \tag{1}
+\]
+Indeed the witnessing row indices can all be chosen distinct. Once
+assigned, we relax exact intersection to containment. This explains
+why no independence of different pairs in $H$ is needed.
+
+Write $\rho=2k^4/m$. By (1) with $b=0$, the probability that some
+$U$ has $\Gamma>17k/16$ is bounded by
+\[
+ m^k\sum_{\Gamma>17k/16}\rho^\Gamma
+ \le \exp(-k\log m/16+O(k\log k))=o(1).
+\]
+Now suppose $\Gamma\le17k/16$ and each $l_i\le7k/8$. Since
+$l(l-1)\le(l+3)(l-2)$ for $l\ge3$, even after allowing the missing
+pairs, at least
+\[
+ \binom k2-\tfrac12(7k/8+3)(17k/16)-k^2/128
+ \ \ge\ k^2/40
+\]
+pairs must be covered by intersections of size two, for large $k$.
+Allow at most $2^{k^2/2}$ choices of which pairs are missing. By (1)
+the probability of any such exceptional $U$ is bounded by
+\[
+ m^k\,2^{k^2/2}q^{k^2/40}\sum_{\Gamma\ge0}\rho^\Gamma
+ \le 2\exp\big((1/128-(\log2)/10)k^2\big)=o(1).
+\]
+\end{proof}
+
+\newpage
+\begin{lemma}\label{recovery}
+On these two events, $G$ determines the signed rows of $A$ up to
+permutation and independent row signs among samples on these events.
+\end{lemma}
+
+\begin{proof}
+In the graph $H'$ defined by nonzero off-diagonal entries of $G$, a pair
+lying in just one row always survives. By Lemma~\ref{few} each $S_i$
+therefore misses at most $kd/2=k^2/128$ pairs. Consider every $k$-set
+$U$ meeting this density requirement in $H'$. Since $H'\subseteq H$,
+Lemma~\ref{dense} gives an $S_i$ with $|U\cap S_i|>7k/8$.
+
+The set of vertices having more than $k/2$ neighbours in $U$ in $H'$
+is exactly $S_i$. Each vertex inside has at least $|U\cap S_i|-1-d$
+such neighbours, and each vertex outside has at most $|U\setminus S_i|+d$.
+This recovers all supports, as $U=S_i$ is itself a candidate.
+
+Within each recovered support the pairs belonging to it alone have
+minimum degree at least $k-1-d$, so they form a connected graph.
+Along each of these pairs the corresponding entry of $G$ is the
+product of the two signs. This recovers the signs up to a common factor
+on each row.
+\end{proof}
+
+\section{Counting outputs over all totally real rings}
+Write $T=nk$, $B=T+m$ and $W=nk^2+m$. Every target satisfies
+\[
+       \tr G=B,\qquad \sum_{i,j}|G_{ij}|\le W.                \tag{2}
+\]
+We bound the number of integral matrices satisfying (2) that have short
+representations over $\mathcal T$. We do not need an upper bound for
+the number of possible algebraic integers in an individual entry.
+
+\begin{lemma}\label{gap}
+Let $u$ be the mean of the squares of the real conjugates of a nonzero
+totally real algebraic integer $a$. Then $u\ge1$, and if $a\ne\pm1$
+then $u\ge\sqrt5-1>6/5$.
+\end{lemma}
+
+\begin{proof}
+Use $\mathbb E$ for averaging over embeddings and $z$ for the absolute
+value of the image of $a$. The norm gives $\mathbb E z\ge1$. When
+$a^2-1\ne0$, its norm likewise gives
+\[
+ 1\le\mathbb E|z^2-1|
+ \le\sqrt{\mathbb E(z-1)^2\,\mathbb E(z+1)^2}
+ =\sqrt{(u+1)^2-4(\mathbb E z)^2}.
+\]
+\end{proof}
+
+For a nonzero row, replace the entries by symbols $0,+,-,*$ for
+$0,1,-1$ and all other values, respectively. Assign them weights
+$0,1,1,11/10$. Let $w$ be the sum of the weights in a representation
+and $E$ its number of stars. By taking normalized traces in a common
+finite field of definition, Lemma~\ref{gap} gives
+\[
+                         w+E/10\le B.                       \tag{3}
+\]
+We may discard zero rows and sort all other row patterns in a fixed
+order. Repeated patterns are allowed.
+
+\begin{lemma}\label{interpolate}
+For a fixed multiset of row patterns with $E$ stars, at most
+$\binom{4W+E}{E}$ different integral outputs satisfying (2) can occur.
+\end{lemma}
+
+\begin{proof}
+Give each star an independent variable. The entries $Q_{ij}$ of the
+resulting Gram matrix are polynomials of degree at most two in these
+$E$ variables. Order the integers as $b_0,b_1,\ldots=0,1,-1,2,-2,\ldots$,
+writing $\nu(b_s)=s$, so $\nu(a)\le2|a|$.
+
+For each attainable integral matrix $D$ form the polynomial
+\[
+              \prod_{i,j}\ \prod_{0\le s<\nu(D_{ij})}
+                               (Q_{ij}-b_s).
+\]
+Its degree is at most $4W$. Choose one realization of each matrix and
+order the matrices by nondecreasing $\sum_{i,j}\nu(D_{ij})$. The
+polynomial for $D$ is nonzero at its own realization and vanishes at
+each earlier one, since some coordinate there has strictly smaller
+index. The evaluation matrix is triangular with nonzero diagonal.
+The dimension of the polynomial space gives the claim.
+\end{proof}
+
+\begin{lemma}\label{count}
+For $0\le L\le n$, the number $N_L$ of integral outputs in (2)
+representable over $\mathcal T$ with at most $L$ rows satisfies
+\[
+ \log N_L\le T\log(2m/k)+L(k-\log n)+O(n)
+\]
+whenever $N_L>0$.
+\end{lemma}
+
+\begin{proof}
+Set $x=k/(2m)$ and $y=ne^{-k}$, both in $(0,1)$ for large $m$.
+A pattern multiset with $l\le L$ rows satisfying (3) has
+\[
+ 1\le x^{-B}y^{-L}x^w y^l x^{E/10}.
+\]
+The last factor pays for interpolation, since
+\[
+ x^{E/10}\binom{4W+E}{E}
+ \le (1-x^{1/10})^{-4W-1}=\exp(o(n))
+\]
+by $W x^{1/10}=o(n)$. Sum over all multisets, now dropping the
+constraints on $l,w$. With $r$ running through all nonzero patterns
+and $w(r)$ the weight of one row, this gives
+\[
+ N_L\le x^{-B}y^{-L}\exp(o(n))
+             \prod_r(1-yx^{w(r)})^{-1}.
+\]
+The logarithm of the product is at most
+\[
+ \frac{y}{1-y}\sum_r x^{w(r)}
+ \le \frac{y}{1-y}(1+2x+x^{11/10})^m
+ \le\frac{y}{1-y}\exp(k+o(1))=O(n).
+\]
+Finally $m\log(1/x)=o(n)$, which absorbs the extra identity matrix.
+\end{proof}
+
+\section{Comparison}
+\begin{proof}[Proof of Theorem~\ref{main}]
+There are $M=\big(2^k\binom mk\big)^n$ equally likely ordered samples.
+By Lemma~\ref{recovery}, each output has at most $2^n n!$ preimages
+satisfying both support conditions.
+Stirling's formula and $k^2/m=o(1)$ give
+\[
+ \log\frac{M}{2^n n!}
+ = T\log(2m/k)+n(k-\log n)-\tfrac12 n\log k+O(n).
+\]
+For $L=\lfloor n(1-\log k/k)\rfloor$, Lemma~\ref{count} bounds the
+probability of both good support events and length at most $L$ by
+\[
+  \frac{N_L\,2^n n!}{M}
+  \le \exp\big(-(n-L)(k-\log n)+\tfrac12 n\log k+O(n)\big)
+  \le \exp(-n\log k/3)
+\]
+for large $m$, as $\log n\le k/64$. The two support events fail with
+probability $o(1)$. Adjoining the rows of $I_m$ to $A$ gives the upper bound and makes
+$G$ positive definite.
+\end{proof}
+
+Only the planted samples are reconstructed by Lemma~\ref{recovery}.
+The comparison includes all competitors, with arbitrary row widths
+and arbitrary totally real integral entries.
+
+\newpage
+\section{Scalar sums of squares}
+We give the specialization argument needed here. It is a special case
+of the method of \cite{aff}.
+
+\begin{cor}\label{scalar}
+For all sufficiently large powers of two $m$ the following hold.
+\begin{enumerate}
+\item Infinitely many real multiquadratic fields $F$ of degree $m$
+satisfy $P(\OO_F)\gg m^2/(\log m)^2$.
+\item Fix a real multiquadratic field $K$ containing $\sqrt p$ for
+infinitely many primes $p$. Some subfield $F\subset K$ of degree at most
+$2m$ contains an $S\in\OO_F$ with
+$\ell_{\OO_K}(S)\gg m^2/(\log m)^2$.
+\end{enumerate}
+Here the constants are absolute. In the second assertion the competing
+roots may lie anywhere in $K$.
+\end{cor}
+
+In fact, in the second assertion we can use the same subfield and the
+same specialization for every matrix in the random model for this $m$.
+For most of those matrices the specialized length is between
+$n(1-\log k/k)$ and $n+m$.
+
+\begin{proof}
+Choose an infinite collection of odd primes of one residue class
+modulo four whose roots lie in $K$. For residue one put $\delta=1$.
+For residue three reserve one such prime $r$ and set $\delta=\sqrt r$.
+For each remaining prime $p$ let $B_p$ be the fixed field in $K$ of
+the sign change of $\sqrt p$ alone. Thus
+\[
+ K=B_p(\sqrt p),\qquad
+ \OO_K=\OO_{B_p}\oplus\theta\OO_{B_p},\qquad
+ \theta=(\delta+\sqrt p)/2 .
+\]
+Indeed, $B_p$ lies in the compositum of the other prime radical fields.
+Every finite subfield is unramified at $p$. Over finite layers containing
+$\delta$, the order with basis $1,\theta$ is integral since
+$\delta^2\equiv p\bmod 4$. Its discriminant ideal $(p)$ is squarefree,
+so the order is maximal by the index-discriminant formula. Take the
+union of these layers.
+
+Consider finitely many representable Gram matrices with $2a$ columns
+over $\OO_K$. Let $H\ge1$ bound the images of their diagonal entries
+at all real places. Write one representation of each as $(U,V)$ with
+$a$ columns in each half. All the entries of these chosen representations
+lie in $B_p$ for all but finitely many $p$ in the collection.
+Choose integer offsets $c_j$ with $|c_i-c_j|>2H$ for $i\ne j$. Put
+\[
+ t_j=\theta+\lfloor\sqrt p/2\rfloor+c_j,\qquad
+ Y_j=U_j+t_jV_j\qquad(1\le j\le a).
+\]
+Above a real place of $B_p$ write $+,-$ according to the sign of
+$\sqrt p$. There is a constant $D\ge1$, independent of $p$, with
+$1+|t_j^-|\le D$ everywhere. Take $p$ so large that $s=\sqrt p>8HD$.
+In every representation of the input, each entry $u+\theta v$ has
+both images bounded by $\sqrt H$, hence $|v|\le 2\sqrt H/s<1$
+at every place. Integrality gives $v=0$.
+
+\medskip
+We show that the output Gram of $Y$ retains the length over $\OO_K$.
+Any output representation has unique columns $Y'_j=U'_j+t_jV'_j$
+with $U'_j,V'_j$ over $\OO_{B_p}$. Write $\Delta$ for a primed inner product minus
+its original value. At each place, the positive and negative branch
+norms of the columns are at most $\sqrt H(s+D)$ and $\sqrt H D$.
+Expand the inner product of the branch differences
+$Y_j^+-Y_j^-=sV_j$ for the two representations. Same-branch products
+agree, so the four remaining cross products give
+\[
+   |\Delta\langle V_i,V_j\rangle|\le 4HD(s+D)/s^2<1 .
+\]
+These differences vanish by integrality. With
+$u=\Delta\langle U_i,U_j\rangle$, $v=\Delta\langle V_i,U_j\rangle$,
+$w=\Delta\langle U_i,V_j\rangle$ we get
+\[
+      u+t_i v+t_j w=0,\quad v+w=0,\quad u+(c_i-c_j)v=0 .
+\]
+For $i=j$ we have $v=w$, so the three differences vanish. This
+recovers the diagonal norms of the $U$ columns. Thus $|u|\le2H$
+at every place. For $i\ne j$ the spacing forces $|v|<1$ everywhere,
+giving $v=0$ by integrality and hence $w=u=0$. This recovers the
+whole input Gram with the same row count. Conversely, substitution in
+any representation of the input gives the specified output Gram by
+bilinearity. Thus each step preserves the length exactly.
+
+Starting with the integral matrices of Theorem~\ref{main}, iterate
+$\log_2 m$ times with fresh primes. Each scalar output lies in the
+field generated by these roots and $\delta$, of degree at most $2m$.
+The same is true of its displayed representation. This proves the
+second assertion. For the first, take $K$ generated by all prime
+radicals with $p\equiv1\bmod4$. Then $\delta=1$, the selected roots
+are independent, and the subfield has degree exactly $m$.
+Varying the last prime gives infinitely many distinct fields.
+\end{proof}
+
+\subsection*{Scope of the bounds}
+In the second assertion one can measure complexity entirely within the
+fixed infinite field by putting
+\[
+ P_K(D)=\sup\{\ell_{\OO_K}(S): S\in\OO_K\text{ is a sum of squares},
+               \ [\Q(S):\Q]\le D\}.
+\]
+Taking the largest power of two $m\le D/2$ gives
+$P_K(D)\gg D^2/(\log D)^2$ for all sufficiently large $D$.
+Our construction even supplies a representation in the same subfield
+of degree at most $D$ used to define $S$. We impose no bounds on the
+heights of the primes chosen in the specialization.
+
+The first assertion of Corollary~\ref{scalar} concerns attainable lengths.
+The argument gives no uniform estimate of this size for every field
+of a given degree. The general degree question for totally real fields
+is discussed in \cite[\S4]{DG}.
+
+\begin{thebibliography}{9}
+\bibitem{KO} M.-H. Kim and B.-K. Oh,
+\href{https://www.math.snu.ac.kr/~bkoh/sos.pdf}{\emph{Representations
+of integral quadratic forms by sums of squares}}, Theorem 4.3.
+\bibitem{DG} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna,
+\href{https://doi.org/10.1007/s13163-026-00562-y}{\emph{Pythagoras
+numbers for infinite algebraic fields}}, \S4.
+\bibitem{aff}
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-affine-shifts-v1/infinite-multiquadratic}{\emph{Earlier project draft on Gram specialization and multiquadratic
+fields}}, version mq-affine-shifts-v1.
+\end{thebibliography}
+\end{document}

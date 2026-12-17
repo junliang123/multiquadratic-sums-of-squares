@@ -1,0 +1,595 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Four shifts and integral sums of squares along prescribed three-prime directions}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\operatorname{Gram}}
+\newcommand{\tr}{\mathsf T}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.15}
+\raggedbottom
+\title[Four shifts and sums of squares]{Four shifts and integral sums of squares\\ along prescribed three-prime directions}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. The arguments and the separate asymptotic matrix input await external peer review and formal verification.}
+\begin{document}
+\begin{abstract}
+We study integral representations in the maximal real multiquadratic
+field along prescribed radicals $\sqrt{bLJ}$. For disjoint triples of
+odd primes it suffices that $b$, $L/b$ and $J/(bL)$ tend to infinity.
+A short-interval estimate uses a binary lattice retained by actual
+representations. Three nearby shifts determine a basis and a fourth
+forces rigidity. The estimate allows unrelated totally real coefficient
+fields at different positions. With a separate matrix input it gives
+exact lengths up to order $D^2/\log^2D$ on selected degree-$D$ fields.
+An explicit length-three example works at 16,385 consecutive shifts.
+\end{abstract}
+\maketitle
+
+\section{Prescribed triples}
+
+Let $\Omega=\Q(\sqrt n:n\ge1)$. Write $\ell_F$ for the least number of
+squares in a representation over the ring of integers $\OO_F$ of a
+totally real algebraic field. Denote the supremum of finite lengths by
+$P(\OO_F)$. Representations are compared up to signs, order and zero
+terms. All numbers of summands are allowed.
+
+Take disjoint triples of odd primes $b,L,J$, indexed by $i$, and put
+$w_i=bLJ\equiv1\bmod4$. Assume
+\begin{equation}\label{ratios}
+ b\longrightarrow\infty,\qquad L/b\longrightarrow\infty,\qquad
+ J/(bL)\longrightarrow\infty .
+\end{equation}
+
+\begin{thm}\label{t:main}
+Assume the matrix input below. For each sufficiently large power
+$D=2^d$, one can choose $d$ of the prescribed radicals $\sqrt{w_i}$
+generating a degree-$D$ field $F$ and find
+\[
+ n(D)=\left\lfloor e^{-10^7}D^2/(2\log^2D)\right\rfloor
+\]
+nonzero elements $y_j\in\OO_F$ such that every subset sum
+$S_I=\sum_{j\in I}y_j^2$ has only the indicated representation over
+$\OO_\Omega$. In particular,
+\[
+ \ell_\Omega(S_I)=\ell_F(S_I)=|I|,\qquad
+ P(\OO_F)\gg D^2/\log^2D .
+\]
+The absolute traces of the $S_I$ are distinct. Every nonempty finite
+product of nonzero differences $S_I-S_{I'}$ is completely normal in
+$F/\Q$, meaning that its relative conjugates form a basis over every
+intermediate field. Repetitions are allowed. For each such $D$ there
+are infinitely many choices giving distinct fields.
+\end{thm}
+
+The input from \cite[Section 1]{gram} is an integer matrix with $D$
+columns and $n(D)$ nonzero rows. Its row subsets have distinct Gram
+matrices. Over every totally real ring of integers, all finite row
+representations of each of these matrices agree with its given rows
+up to signs, order and zero rows. The transfer below applies with the
+actual row count of any such matrix.
+
+\begin{cor}\label{small}
+Independently of the asymptotic input, the same conclusions hold
+with $3D/2$ rows for every power of two $D\ge2$.
+\end{cor}
+
+For triples the previous sufficient condition in \cite[(2)]{screen}
+required $J/(b^2L)\to\infty$. Now $L>b^\alpha$ and
+$J>(bL)^\alpha$ suffice for every fixed $\alpha>1$. Even slowly
+diverging ratios in \eqref{ratios} are allowed. The proof uses the
+simultaneous structure of two positive semidefinite summands.
+An abstract short vector in the congruence lattice alone can occur
+at every available shift. The earlier bound $\alpha>\sqrt2$ for
+blocks of unbounded size remains a separate result.
+
+\section{A counting theorem for binary forms}
+
+Write symmetric matrices in coordinates $(11,12,22)$. Put
+\[
+ U_k=\begin{pmatrix}1&k\\0&1\end{pmatrix},\qquad
+ E=e_1e_1^\tr,\qquad \A_P X=PXP^\tr .
+\]
+For coprime odd positive integers $b,L$ and $s_0\in\frac12\Z$ choose
+an oriented basis matrix $P$ of the lattice
+\[
+ \mathcal L=\frac1{\sqrt b}
+ \{(r,a)^\tr\in\Z^2:r+s_0 a\equiv0\bmod b\}.
+\]
+Use the inverse of two at odd moduli. Thus $\det P=1$, $\A_P$ is
+rational, and every nonzero horizontal vector has length at least
+$\sqrt b$. Write $\ell=(1,s_0)$.
+
+Fix $N\ge1$. Call an integer $k$ admissible if there are symmetric
+matrices $H,C$ of totally real algebraic integers with
+\begin{equation}\label{conditions}
+\begin{gathered}
+ H=\begin{pmatrix}u&v\\v&f\end{pmatrix}\succeq0,\quad
+ 0<f\le N,\quad u\le N,\quad C\succeq0,\\
+ X=\A_{U_k} H,\qquad Q=\A_P C,\qquad F=X-Q\succeq0,\qquad
+ b\ell F\ell^\tr\equiv0\bmod L .
+\end{gathered}
+\end{equation}
+The letter $F$ here denotes a matrix and may be zero. Impose the
+inequalities at every real embedding and the congruence at all places
+over the primes of $L$ with the indicated multiplicities. A new field
+may be used at each position. A basis change in $\mathrm{SL}_2(\Z)$
+is absorbed by $C$. Moving the origin to an integer $k_0$ replaces
+$s_0,P$ by $s_0+k_0,U_{-k_0}P$ and applies $\A_{U_{-k_0}}$ to
+$X,Q,F$.
+
+\begin{thm}\label{t:count}
+For all sufficiently large integers $M$ depending only on $N$, if
+\[
+                   b\ge M^4,\qquad L/b\ge M^{43},
+\]
+each interval of $M^{14}$ consecutive integers contains $O_N(M^{13})$
+admissible positions. For any $T$ consecutive integers their proportion
+is
+\begin{equation}\label{density}
+ O_N\big(T^{-1/14}+b^{-1/4}+(b/L)^{1/43}\big).
+\end{equation}
+\end{thm}
+
+For the second assertion take the integer part of the minimum of
+$T^{1/14},b^{1/4},(L/b)^{1/43}$. For small $M$ use the trivial bound.
+Otherwise cover by at most $\lceil T/M^{14}\rceil$ full intervals.
+The exponents are chosen for convenience.
+
+\section{A common plane and the choice of four positions}
+
+Take the origin at the start of a full interval of length $T_0=M^{14}$.
+Choose one witness per admissible position and pass to a common totally
+real normal closure. The matrices $bF$ are integral and satisfy
+\begin{equation}\label{both}
+ \ell(bF)\ell^\tr\equiv0\bmod bL,\qquad
+ \ell(bF)e_2\equiv0\bmod b .
+\end{equation}
+Indeed $\ell\sqrt b P$ vanishes modulo $b$ and $X$ is integral.
+Form a determinant of any three rows $bF$, allowing arbitrary
+conjugates. In binary coordinates with rows $\ell,e_2^\tr$ the
+determinant is unchanged, while its first two columns are divisible
+locally by $bL$ and $b$. Thus the original integral determinant is
+divisible by $b^2L$. Before changing coordinates the three columns
+are bounded by $O_N(bT_0^2),O_N(bT_0),O_N(b)$. Dividing by $b^2L$
+gives an algebraic integer with all conjugates
+$O_N(bT_0^3/L)=O_N(M^{-1})$, hence zero. All the $F$ and all their
+conjugates lie in one plane through the origin.
+
+Choose a nonzero common normal $(a,2c,d)$, and put
+$p(t)=at^2+2ct+d$. For $(g,h,j)=\A_{U_{-k}}F$ we have
+$g\le N$, $h^2\le gj$ and
+\[
+                   jp(k)+hp'(k)+gp''(k)/2=0 .
+\]
+Discard positions within $M^{13}$ of a complex root of $p$, at most
+$4M^{13}+2$ integers. At all others the bounds
+$|p'/p|\le2M^{-13}$ and $|p''/(2p)|\le M^{-26}$ give
+$j\ll_N M^{-26}$ and $|h|\ll_N M^{-13}$. For constant $p$ we have
+$j=0$ directly. These estimates hold at all embeddings at once.
+
+Partition the original interval into subintervals of length $M^5$.
+After any change of origin within one such subinterval, the $F$ in it
+remain coplanar and satisfy
+\begin{equation}\label{thin}
+     F_{11}=O_N(1),\qquad F_{12}=O_N(M^{-13}),\qquad
+     F_{22}=O_N(M^{-26})
+\end{equation}
+at all retained positions, by applying $U_k$ with $|k|\le M^5$.
+
+We will rule out four retained positions in one subinterval which,
+after moving the origin to the first, satisfy
+\begin{equation}\label{pattern}
+ k_1=0,\quad k_2\ge d_*,\quad k_3=m\le M,\quad
+ m-k_2\ge d_*,\quad M^4\le k_4\le M^5 .
+\end{equation}
+Here $d_*$ is a sufficiently large constant depending only on $N$.
+This will prove the first assertion of Theorem~\ref{t:count}.
+Indeed, consider positions at least $M^4$ to the left of the last
+retained position in a subinterval. In each piece of length at most
+$M$ they cannot include three points separated by at least $d_*$.
+Greedy selection bounds their number per piece by $2d_*+2$. Adding
+back the final $M^4$ positions costs $O_N(M^4)$ per subinterval in
+total. There are $M^9$ subintervals and $O(M^{13})$ discarded positions.
+
+\section{Three nearby positions determine a basis}
+
+Suppose \eqref{pattern} holds. Write the four rows as
+\[
+ X_i=(r_i,s_i,f_i),\qquad
+ r_i=u_i+2k_i v_i+k_i^2 f_i,\qquad s_i=v_i+k_i f_i .
+\]
+The inputs $H_i$ need not be equal. The determinant $\delta$ of the
+first three rows is nonzero. Choose an embedding at which
+$f_1f_2f_3\ge1$, possible by the norm. Here each $f_i\ge N^{-2}$
+for $i\le3$. Divide each of these rows by $f_i$ to get
+\[
+ (z_i^2+e_i,z_i,1),\qquad
+ z_i=k_i+v_i/f_i,\qquad e_i=\det H_i/f_i^2 .
+\]
+The quantities $z_i-k_i,e_i$ are $O_N(1)$. The Vandermonde term
+has absolute value $\gg d_*^2m$, while the errors contribute $O_N(m)$.
+
+Let $\alpha$ be the cross product of the last two columns of the
+three-row matrix. All conjugates of its entries are $O_N(m)$. Put
+\[
+ C_R=\sum_{i=1}^3\alpha_i C_i,\qquad
+ R=\A_P C_R=\delta E-\sum_{i=1}^3\alpha_i F_i .
+\]
+By choosing $d_*$ large enough we obtain $|R_{11}|\gg d_*^2m$ at
+the chosen embedding. At all embeddings we have
+\begin{equation}\label{R}
+                  R=(O_N(M^3),O_N(M^{-12}),O_N(M^{-25})).
+\end{equation}
+
+Since $\A_P$ is rational and preserves determinants, both $\det R$
+and the mixed determinant
+\[
+ \det(R+\sigma R)-\det R-\det(\sigma R)
+    =\det(C_R+\sigma C_R)-\det C_R-\det(\sigma C_R)
+\]
+are algebraic integers for every automorphism $\sigma$. By \eqref{R}
+all their conjugates are $O_N(M^{-22})$, so both vanish. For two
+nonzero symmetric matrices of rank one, written $a xx^\tr,b yy^\tr$,
+the mixed determinant equals $ab\det(x,y)^2$. Thus $C_R$ and its
+conjugates are proportional. Dividing by a nonzero coordinate gives
+rational ratios. Choose a primitive integer vector $n$ on the image
+line. Then $C_R=\chi nn^\tr$ with $\chi$ a nonzero algebraic integer,
+as seen by pairing twice with an integer vector pairing to one with $n$.
+
+Make an oriented unimodular change of basis starting with $n$ and
+transform each $C_i$ accordingly. Write the new basis as $P=(x,y)$.
+Now $R=\chi xx^\tr$. At an embedding with $|\chi|\ge1$, \eqref{R}
+gives
+\[
+           |x_1|\ll_N M^{3/2},\qquad |x_2|\ll_N M^{-25/2}.
+\]
+Indeed $xx^\tr$ is rational. Since $\sqrt b\ge M^2$, a nonzero
+horizontal vector is impossible, so $x_2\ne0$. At the earlier
+embedding with large $|R_{11}|$, the ratio $R_{12}/R_{11}$ gives
+$|x_2/x_1|\ll_N M^{-12}$. If $(C_1)_{22}=0$, positivity would
+make $Q_1$ a multiple of $xx^\tr$. Then $(Q_1)_{22}=O_N(M^{-24})$,
+contradicting $f_1\ge N^{-2}$ and \eqref{thin}.
+
+The second row of $P^{-1}$ is $(-x_2,x_1)$. Thus at all four positions
+\[
+                  (C_i)_{22}=x_1^2 f_i+O_N(M^{-6}).
+\]
+The nonzero integral entry $(C_1)_{22}$ is at least one at some
+embedding, giving $|x_1|\gg_N1$. Subtract an integer multiple of $x$
+from $y$ to bound its parallel component by $\|x\|/2$. Its orthogonal
+component has length $1/\|x\|$. Hence $\|y\|\ll_N M^{3/2}$, and the
+corresponding inverse change leaves each $(C_i)_{22}$ unchanged.
+Using $|r_i|\ll_N M^{10}$ and $|s_i|\ll_N M^5$ we obtain
+\begin{align*}
+ (C_i)_{12}
+ &=-y_2x_2(Q_i)_{11}+(1+2x_2y_1)(Q_i)_{12}-x_1y_1(Q_i)_{22}\\
+ &=s_i-x_1y_1 f_i+O_N(M^{-1}).
+\end{align*}
+Cross-multiply the two estimates with the corresponding estimates
+at position one, using $f_1,f_i$. The main terms cancel. The
+remainders are algebraic integers uniformly small at every embedding.
+Consequently there are common exact ratios
+\begin{equation}\label{rat}
+             (C_i)_{22}=\beta f_i,\qquad
+             s_i-(C_i)_{12}=\gamma f_i,\qquad \beta>0 .
+\end{equation}
+No denominator bound for the ratios is needed.
+
+\section{The fourth position forces rigidity}
+
+At a fixed real embedding put
+\[
+ B=\begin{pmatrix}\sqrt\beta&\gamma/\sqrt\beta\\0&1/\sqrt\beta\end{pmatrix},
+ \qquad D_0=P B^{-1},\qquad c=(D_0)_{21}=x_2/\sqrt\beta\ne0 .
+\]
+By \eqref{rat} we have $\A_B C_i=X_i-\lambda_i E$ and
+\begin{equation}\label{lambda}
+ f_i\lambda_i=\det H_i-\det C_i,\qquad
+ F_i=(I-\A_{D_0})X_i+\lambda_i\A_{D_0}E .
+\end{equation}
+As $0\preceq Q_i\preceq X_i$, we have
+$0\le\det C_i=\det Q_i\le\det H_i\le N^2$. Thus $f_i\lambda_i$ is
+integral with bounded conjugates.
+
+On the three-dimensional space of symmetric matrices,
+\begin{equation}\label{op}
+ \det\big[X\longmapsto(I-\A_{D_0})X+
+                          z X_{22}\A_{D_0} E\big]=2zc^2 .
+\end{equation}
+The constant term vanishes since the symmetric square of a matrix
+of determinant one has eigenvalue one. The coefficient of $z$ is
+obtained by using $\A_{D_0}E$ in the last column. Adding the first
+column gives $E$ there, with cofactor $2c^2$ by direct expansion.
+
+Let $\phi$ be a nonzero linear functional killing all $F_i$.
+If $\phi(\A_{D_0}E)=0$, then \eqref{lambda} and independence of
+$X_1,X_2,X_3$ show that $\phi$ kills the image of $I-\A_{D_0}$.
+This contradicts \eqref{op} at $z=1$. Therefore the four $\lambda_i$
+are values of one linear functional on $X_i$.
+Set $\Delta=f_1f_2f_3\delta$. Cramer's rule on the first three rows
+gives
+\begin{equation}\label{cramer}
+ \Delta\lambda_i=A r_i+B_1s_i+C_* f_i,\qquad
+ |A|\ll_N M,\quad |B_1|\ll_N M^2,\quad |C_*|\ll_N M^3 .
+\end{equation}
+The coefficients are algebraic integers. Replace one column by the
+$\lambda_i$ and multiply the resulting determinant by $f_1f_2f_3$.
+The bounds follow from the other columns and \eqref{lambda}. The
+fourth equality in \eqref{cramer}, first obtained at one embedding,
+is an equality of algebraic numbers, hence holds at every embedding.
+
+Put $k=k_4$. Multiply \eqref{cramer} at this position by $f_4$,
+divide by $k^2$, and use $r_4=k^2 f_4+O_N(k)$, $s_4=k f_4+O_N(1)$.
+This gives at every embedding
+\[
+                  A f_4^2=O_N(M^2/k+M^3/k^2)=O_N(M^{-2}).
+\]
+Thus $A=0$. Multiplying by $f_4$ and dividing by $k$ now gives
+$B_1 f_4^2=O_N(M^3/k)=O_N(M^{-1})$, so $B_1=0$. The argument
+does not require uniform control of $1/f_4$. We have $\lambda_i=z f_i$
+with $z=C_*/\Delta$. The first three $X_i$ span the space while
+their images $F_i$ lie in a plane. By \eqref{op}, $z=0$.
+
+It follows that $\A_{D_0}X_i\preceq X_i$ with equal determinants.
+For positive definite $X_i$ equality follows by conjugating the
+inequality by $X_i^{-1/2}$ and comparing eigenvalues. If all three
+are positive definite, $\A_{D_0}$ fixes a basis, hence $D_0=\pm I$.
+If both ranks occur, $D_0$ is conjugate to a rotation and preserves
+a real line, again giving $\pm I$. If all three have rank one,
+$D_0$ preserves three distinct lines, with the same conclusion.
+This contradicts $c\ne0$, excludes \eqref{pattern} and proves
+Theorem~\ref{t:count}.
+
+\section{From a competing representation to the lattice}
+
+We give the application to $\Omega$ and specify the more general
+setting of \cite[Sections 1 and 3]{descent}. Let $K$ be a real
+multiquadratic field and allow the compositum $B_0K$ with a totally
+real algebraic field whose finite subfields are unramified at the
+odd primes used in $K$. Each such odd prime defines a sign change on
+$K$ according as the prime occurs in a squarefree radicand. This
+automorphism fixes $B_0$ on the compositum. Its fixed field is
+unramified there. A nonzero anti-invariant element has half-integral,
+nonintegral valuation there, with $v_p(p)=1$. These facts follow
+by adjoining the other prime radicals first and then $\sqrt p$.
+
+In this setting $b,L,J$ can be pairwise coprime odd squarefree
+products. All primes in one product must have the same sign change
+on the whole of $K$, and the three changes must be independent.
+Assume disjoint supports between blocks and \eqref{ratios}. For
+$\Omega$ each product is a single prime. Use a fixed squarefree
+compensating factor $W$ disjoint from the current block such that
+$wW\equiv1\bmod4$ and $\sqrt{wW}\in K$, writing $w=bLJ$.
+In Theorem~\ref{t:main}, $W=1$.
+
+Call a column of type $S$ if each entry $v$ has $Sv^2$ integral.
+Set $S=1$ or $W$, $S'=W/S$, $z=\sqrt{wW}/S$, and write $z_+$ for
+its positive real value. Let prescribed columns $V,Z$ of types
+$S,S'$ be fixed by the three changes and have squared norms at most
+$N_1$ at every embedding. Let $2s$ be an odd multiple of $W$ and
+choose $0<s-z_+/2\le T_1$ with $T_1=(J/(bL))^{1/4}$.
+For any column $Y'$ of type $S$ with the same squared norm as
+$V+(s+z/2)Z$, let $\tau$ be the change at $J$ and put
+\[
+ U=(Y'+\tau Y')/2,\qquad A=(Y'-\tau Y')/z,\qquad R=U-sA .
+\]
+By the local calculation of \cite[Section 3]{descent}, $R,A$ have
+types $bLS,bLS'$ respectively. In particular there is no remaining
+denominator at $J$, by invariance under $\tau$. The equalities
+\[
+ \|U\pm(z_+/2)A\|=\|V+(s\pm z_+/2)Z\|
+\]
+hold at every embedding. The smaller branch on the right has norm
+at most $(1+T_1)\sqrt{N_1}$. By taking differences,
+$z_+|\|A\|-\|Z\||\le2(1+T_1)\sqrt{N_1}$. All conjugates of the
+algebraic integer $bLW(Z\cdot Z-A\cdot A)$ are therefore
+$O_{N_1,W}((1+T_1)\sqrt{bL/J})=o(1)$. It vanishes. Comparing the
+two squared equations gives
+\begin{equation}\label{pair}
+                         \G(R,A)=\G(V,Z).
+\end{equation}
+
+Decompose $R,A$ under the two remaining involutions into components
+indexed by $0,b,L,bL$ according to the signs $++,-+,+-,--$.
+Write $G_j=\G(R_j,A_j)$ and $D_1=4W$. Averaging \eqref{pair} gives
+\[
+ H=D_1^2\big(\G(V,Z)-G_0\big)=D_1^2(G_b+G_L+G_{bL}).
+\]
+The entries of $D_1R_0,D_1A_0$ are integral. Indeed the projections
+divide by four, and at $b,L$ the valuation bound $-1/2$ rises to
+zero by invariance. Thus $H$ is integral and positive semidefinite,
+with diagonals bounded by $N=D_1^2 N_1$.
+
+If $H_{22}=0$ then $A=A_0$. Each nonconstant $R_j$ equals $U_j$,
+integral at $b,L$, so $D_1R_j$ is integral. At every prime of $j$
+it has valuation at least $1/2$ entrywise. Its squared norm divided
+by $j$ is integral and all conjugates are at most $N/j$. This forces
+$R_j=0$ for late blocks. Any failure of invariance therefore has
+$f>0$.
+
+Write $s=s_0+k$. For the decomposition in \eqref{conditions} take
+\[
+ Q=D_1^2\A_{U_k} G_b,\qquad F=D_1^2\A_{U_k}(G_L+G_{bL}).
+\]
+For each row of the $b$ component form the two entries
+\[
+                   (r,a)=D_1\sqrt b\,(R_b+kA_b,A_b).
+\]
+One may temporarily adjoin $\sqrt b$ to the totally real coefficient
+field. Both entries are integral, since the $L$ denominator has
+disappeared by invariance. Moreover
+$r+s_0a=D_1\sqrt b\, U_b$ is divisible locally by $b$.
+Indeed $U_b$ is integral at each prime of $b$ and anti-invariant.
+Thus the coordinates of $(r,a)^\tr$ in the basis $\sqrt b P$ are
+algebraic integers, as seen using $(b,0)^\tr,(-s_0\bmod b,1)^\tr$.
+Summing the outer products of the coordinate columns gives the
+required integral $C$. Finally
+\[
+             \ell F\ell^\tr=D_1^2(U_L\cdot U_L+U_{bL}\cdot U_{bL})
+\]
+is locally divisible by $L$ by the same anti-invariance argument.
+This proves all conditions of Theorem~\ref{t:count}.
+
+\section{Transfer and scope}
+
+The bound \eqref{density} includes every row subset, number of
+competing rows and witness field at once. At a fixed merge level,
+first bound all prescribed columns by a common $N_1$. In order of
+nonincreasing $z_+$ allocate increasing disjoint subintervals of
+$(0,T_1]$ for the offsets $s-z_+/2$. Their lengths can tend to
+infinity, with the first offset and successive gaps larger than
+$8WN_1$. The allowed shifts have density $1/W$ in the half-odd
+grid. The excluded proportion tends to zero. Each pair admits a
+choice restoring invariance and therefore the types $S,S'$.
+
+We recall the remaining transfer from \cite[Section 5]{descent}.
+For two pairs $\nu<\mu$ denote the changes in the four mixed
+products in order $VV,ZV,VZ,ZZ$ by $a,h,g,l$. Each has size at most
+$2N_1$ and becomes integral on multiplication by $W$. Write
+$q=z_\mu/z_\nu\in\Q\cap(0,1]$. Comparing anti-invariant parts gives
+\[
+                 h+qg+(s_\mu+qs_\nu)l=0.
+\]
+Taking norms yields $l=0$. The invariant part gives
+$a+(s_\mu-qs_\nu)g=0$. The offset gaps make
+$s_\mu-qs_\nu>8WN_1$, forcing $g=0$ and then $h=a=0$.
+
+Use an integral unimodular column change making each nonzero subset
+Gram difference strictly of one sign entrywise. For this, take a
+first column $v$ with first coordinate one avoiding the finitely
+many difference quadrics, then columns $Mv+e_j$ for $j\ge2$ with
+$M$ sufficiently large. Label the columns by binary strings of
+length $d$. Merge pairs one bit at a time, bounding the prescribed
+columns before choosing each new block. Reverse the tree from any
+competing scalar representation. The pair and mixed products recover
+the entire Gram matrix at the leaves. The matrix input gives uniqueness,
+and forward recombination gives the same conclusion at the root.
+
+The independent new supports give degree $D$. The coefficients of
+all paths in the radical basis are nonnegative and the path always
+taking the second column has all coefficients positive. Hence every
+nonzero subset difference has strictly one sign in this basis. The
+constant coordinate separates traces and the sign property persists
+under products. Every character of a subgroup extends to the whole
+elementary abelian group, so its projection keeps a nonempty subset
+of basis terms. All relative character projections are nonzero and
+independent over the corresponding fixed field. This proves complete
+normality. Avoiding the finite ramified supports of any previous
+choices proves infinitude and finishes Theorem~\ref{t:main}.
+
+For the more general setting assume $\sqrt{w_i F_0}\in K$ for a
+fixed squarefree $F_0$, removing blocks meeting its support.
+One may prescribe a finite-index subfield $K_*\subseteq K$.
+Use $W=1$ on an infinite compatible subsequence if
+$w_i\equiv1\bmod4$ and $\sqrt{w_i}\in K_*$. Otherwise fix a residue
+class modulo four and a common character of $\sqrt{w_i F_0}$ on
+$\operatorname{Gal}(K/K_*)$. Take one earlier block as $W$.
+Then $\sqrt{w_iW}\in K_*$. As in \cite{descent}, put the $D/2$
+input columns at even-parity leaves and copies at odd-parity leaves,
+assigning types $1,W$ respectively according to the parity of the
+remaining bits. Recovered equal copies have squared difference zero.
+This gives $n(D/2)$ with competitors in $B_0 K$.
+
+The three composite labels of \cite[Section 7]{screen} satisfy
+\eqref{ratios}. Thus the transfer holds in that label field even
+though abstract congruence witnesses cover the available window.
+For four or more independent labels, several remaining characters
+can contribute to $Q$. Our argument does not give a common binary
+lattice for their sum. We have no general conclusion for all
+infinite real multiquadratic fields.
+
+\section{An explicit window of length-three examples}
+
+Let $b=57\cdot2^{96}+1$, $L=665599\cdot2^{110}+1$, $A=bL$,
+$Q_0=32A+1$, $J=2^{37}Q_0+1$ and $w=AJ$. For $|j|\le8192$ integral
+put
+\[
+ m=2^{21},\qquad \delta=32769+2j,\qquad t=mA+\delta,\qquad
+ y=(t+\sqrt w)/2 .
+\]
+Every subset of $1+y,2+3y,3+4y$ gives a sum of squares of exact
+length its cardinality and unique representation in $\OO_\Omega$.
+
+Here are the checks, also recorded in \cite{certificate}.
+For $b,L$ the bases $5,3$ respectively have half-power $-1$ modulo
+the candidate prime. Every prime divisor is therefore one modulo
+the full power of two in the predecessor, which exceeds the square
+root of the candidate. For $Q_0,J$ the base $3$ has order the
+candidate minus one modulo every prime divisor, by testing each
+prime factor of the completely factored predecessor. In this example
+$J/(b^2 L)<10^{-18}$.
+
+Squaring gives $32768<\sqrt w-mA<32769$.
+Use $W=1$, $N_1=26$ and $s=t/2$ with the rows $(1,1),(2,3),(3,4)$.
+The smaller branch has norm at most $3\cdot4097\sqrt{26}$.
+Since \mbox{$(18\cdot26\cdot4097)^2<J/A$}, the two-branch comparison
+gives \eqref{pair} throughout the window, including negative offsets.
+The column
+\[
+                 C=2R+\delta A'=Y'+\tau Y'-mA A'
+\]
+is integral, where $A'$ denotes the recovered second column to avoid
+confusion with $A=bL$. Its squared norm is at most $26(2+\delta)^2$.
+Four times this bound is less than both $b$ and $L$. Subtracting
+each sign conjugate and dividing the squared norm by the corresponding
+prime forces invariance of $C$. Consequently, with subscript zero
+denoting the joint average,
+\[
+ f=A'\cdot A'-A'_0\cdot A'_0\ge0,\qquad
+ 16f\ \text{integral},\qquad \delta^2 f\le4\cdot26 .
+\]
+As $\delta^2>64\cdot26$, $f=0$. Both columns are integral.
+
+Undoing a unimodular change gives rows $(1,0),(0,1),(1,1)$.
+Single rows and pairs have unique Gram representations by the unit
+norm argument. For all three rows the columns have squared norms
+two and inner product one. Each nonzero totally real integer has
+mean squared conjugate at least one, with equality only for $\pm1$.
+Thus each column has either two signed units or a single
+$\pm\sqrt2$. The inner product forces two units in each column,
+with exactly one common position of equal sign. This proves the
+assertion independently of the asymptotic matrix input.
+
+For every one of these shifts, the short triple
+$(\delta^2,-\delta,1)$ passes both congruences of \cite{screen},
+since $t-\delta=mA$. Excluding all short triples would lose the
+entire window.
+
+\begin{proof}[Proof of Corollary~\ref{small}]
+Take $D/2$ diagonal blocks with rows $(1,0)$, $(0,1)$ and $(1,1)$. The local Gram coordinates for the three
+selection bits $a,b,c$ are $(a+c,c,b+c)$, so they determine those
+bits. Each block in any competing representation is recovered by
+the preceding argument, initially allowing independent signed row
+permutations. On a block with one or two rows, orthogonality forces
+every other column to vanish on that support, by full row rank.
+On a full block, after aligning its signs, every other column
+restricts to $(-x,-x,x)^\tr$. Its squared norm is at most two before
+the unimodular change of columns. Hence $3|\sigma x|^2\le2$ at
+every embedding, forcing the algebraic integer $x$ to vanish.
+The supports are disjoint and all local row identifications hold
+simultaneously. Apply the transfer of Section 7 with this matrix.
+\end{proof}
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}, Section 1.
+\bibitem{descent} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-gram-descent-v1/infinite-multiquadratic/papers/mq-gram-descent/mq-gram-descent.pdf}{\emph{Gram descent and quadratic congruences for sums of squares in multiquadratic fields}}.
+\bibitem{screen} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-cubic-screen-v1/infinite-multiquadratic/papers/mq-cubic-screen/mq-cubic-screen.pdf}{\emph{Two congruences for integral sums of squares along prescribed multiquadratic directions}}.
+\bibitem{certificate} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-labels-v1/infinite-multiquadratic/audits/mq-three-labels/example.md}{proof of the explicit example},
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-labels-v1/infinite-multiquadratic/verification/mq-three-labels/example.json}{integer certificate} and
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-labels-v1/infinite-multiquadratic/verification/mq-three-labels/example.py}{verification code}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=29mm,right=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Sharp Pythagoras numbers in multiquadratic towers and a superlinear lower bound for quadratic Waring}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\aaI}{\mathfrak a}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Sharp Pythagoras numbers]{Sharp Pythagoras numbers in multiquadratic towers\\
+and a superlinear lower bound for quadratic Waring}
+\date{16 December 2026}
+\thanks{AI-assisted research draft. Independent review is invited.}
+\begin{document}
+\begin{abstract}
+For each $m=2^k$, $k\ge1$, infinitely many totally real multiquadratic fields
+of degree $m$ attain the general bound $P(\OO_F)\le g_{\Z}(m)$.
+A specialization with distinct translates preserves entire sets of integral
+Gram representations. We also construct integral forms in $n$ variables
+requiring $\gg n^{6/5}$ squares of linear forms, even after any totally real
+algebraic extension. In a fixed infinite multiquadratic field containing
+infinitely many prime square roots, witnesses with this lower bound can be
+taken from subfields of degree at most $2n$ for $n$ a power of two.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+For a totally real algebraic field $B$ put $R=\OO_B$. For a representable
+Gram matrix $A$ let $\ell_R(A)$ be the least number of rows in $Z$ with
+$Z^tZ=A$ over $R$. Write $g_R(n)$ for the supremum over such $n$-column
+problems and $P(R)=g_R(1)$. We allow dependent columns. Over $\Z$ this
+does not change the invariant for positive definite forms, since the
+integral kernel splits off and one can extend the full rank block by an
+orthogonal identity block without decreasing its minimum row count.
+
+\begin{thm}\label{sharp}
+Given $m=2^k$, $k\ge1$, and any finite list of arities $q\ge1$, there
+are infinitely many fields $F=\Q(\sqrt{p_1},\ldots,\sqrt{p_k})$ of degree
+$m$, with distinct primes $p_i\equiv1\bmod4$, satisfying simultaneously
+\[
+             g_{\OO_F}(q)=g_{\Z}(mq).
+\]
+In particular the maximum of $P(\OO_F)$ in degree $m$ is $g_{\Z}(m)$.
+\end{thm}
+
+\begin{thm}\label{strong}
+For every sufficiently large $n$ there is an integer matrix $Z$ with $n$
+columns such that for every totally real algebraic $B$
+\[
+          \ell_{\OO_B}(Z^tZ)=\#\mathrm{rows}(Z)\ge n^{6/5}/512 .
+\]
+All representations agree up to row signs, permutations and zeros.
+\end{thm}
+
+The first theorem concerns a maximum. The question of a lower bound
+valid for \emph{every} totally real field of growing degree
+\cite[\S4, question 4]{DG} remains separate. Section~\ref{infinite} treats lengths
+in a fixed infinite field. Sections~\ref{rigid}--\ref{construction} establish
+Theorem~\ref{strong} independently of specialization.
+
+\newpage
+\section{Recovering all the mixed products}
+Let $K/B$ be totally real quadratic, allowing an infinite algebraic base.
+Suppose there is a nonzero integral ideal $\aaI$ of $R$ and $\theta\in K$
+such that
+\[
+             \OO_K=R\oplus\aaI\theta .
+\]
+Choose $C_j\in\Z$ and set $t_j=\theta+C_j$ for $1\le j\le q$.
+At each embedding of $B$ label the two extensions so that
+$|t_j^-|+1\le D$ for all $j$. Write $s=|\theta^+-\theta^-|$ at this place.
+
+\begin{lemma}\label{recover}
+Let $A$ be represented by $(U_1,\ldots,U_q,V_1,\ldots,V_q)$ with
+entries in $R$ on the left and $\aaI$ on the right. Bound the squared
+Euclidean norms of all columns at all embeddings by $H\ge1$. Suppose
+\[
+           s>8HD\quad\text{at every place},\qquad
+           |C_j-C_l|>2H\quad (j\ne l).
+\]
+Putting $Y_j=U_j+t_jV_j$ induces, for every row count, a bijection
+from representations of $A$ with these coefficient modules to
+representations of $Y^tY$ over $\OO_K$.
+\end{lemma}
+
+\begin{proof}
+The forward map uses only $A$. Expand an arbitrary competing matrix
+uniquely as $Y'_j=U'_j+t_jV'_j$ with the indicated coefficients. The
+two specialized Gram equalities give
+\[
+  \norm{Y_j^{\prime-}}=\norm{Y_j^-}\le\sqrt H D,\qquad
+  \norm{Y_j^{\prime+}}=\norm{Y_j^+}\le\sqrt H(s+D).
+\]
+Use $\Delta$ for a primed product minus its prescribed value.
+Taking differences of the two lifts of each column recovers
+$(\theta^+-\theta^-)V'_j$. In their scalar products the two same-sign
+terms cancel against the prescribed ones. The four cross terms give
+\[
+      |\Delta\ip{V_j}{V_l}|
+          \le 4HD(s+D)/s^2<1.
+\]
+These differences are algebraic integers. A nonzero one has some
+conjugate of modulus at least one, so all vanish.
+
+Put $a=\Delta\ip{U_j}{U_l}$, $b=\Delta\ip{V_j}{U_l}$ and
+$c=\Delta\ip{U_j}{V_l}$. The remaining equation
+$a+t_j b+t_l c=0$ says $b+c=0$ and $a+(C_j-C_l)b=0$.
+On the diagonal $b=c$, so the diagonal of the $U$ block and the paired
+mixed products are recovered. Now $|a|\le2H$ at every embedding by
+Cauchy--Schwarz. Off the diagonal the separation forces $|b|<1$
+everywhere. Integrality again gives $b=0$, hence $a=c=0$ as well.
+This is the required inverse, with no upper bound on the number of rows.
+\end{proof}
+
+\newpage
+\section{Sharpness and stabilization}
+Suppose $d>1$ is odd and squarefree and all primes dividing $d$ are
+unramified in every finite subfield of $B$. Let $\delta\in R$ satisfy
+$\delta^2\equiv d\bmod 4R$. Then
+\[
+ K=B(\sqrt d),\qquad
+ w=(\delta+\sqrt d)/2,\qquad \OO_K=R\oplus Rw .
+\]
+Indeed, work first in a finite layer containing $\delta$. Odd valuation
+at a prime over $d$ gives degree two. The displayed element is integral,
+and the discriminant ideal of $1,w$ is the squarefree ideal $(d)$.
+A nontrivial local index would contribute a square divisor. Enlarging
+the finite layer handles every integral element of $K$.
+Take $\theta=\lfloor\sqrt d/2\rfloor+w$. We may use
+\[
+       s=\sqrt d,\qquad
+       D=2+\max_j|C_j|+\max_\sigma|\sigma\delta|.
+\]
+In particular for $d\equiv1\bmod4$ take $\delta=1$.
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+For an extension free of rank $e$ over the base integer ring,
+$g_{\OO_K}(q)\le g_R(eq)$ by expanding $q$ columns in a relative basis,
+shortening the resulting Gram representation and substituting back.
+See \cite[Thms.~1.1--1.2]{KY} and \cite[\S3]{KaY}. In particular
+$g_{\Z}(mq)$ bounds the answer in absolute degree $m$. These integer
+invariants are finite \cite[Cor.~1.3]{KY}, so a maximizing matrix exists.
+
+Start with one such matrix for each $mq$. Choose
+$C_j=j(\lfloor 2H\rfloor+1)$ and a common sufficiently large prime
+$p_1\equiv1\bmod4$. Apply Lemma~\ref{recover} to halve the column
+counts. Repeat with fresh primes, enlarging $H$ at every step as needed.
+A bound for the next stage is $H(\sqrt d+D)^2$. Each new prime is
+unramified in the preceding field. After $k$ steps all desired lengths
+are retained. Varying the last prime varies the ramification set.
+\end{proof}
+
+In fact with a fixed totally real number field $B$ and fixed $q$, all
+sufficiently large primes $p\equiv1\bmod4$ give
+$g_{\OO_{B(\sqrt p)}}(q)=g_R(2q)$. The threshold here uses a maximizing
+matrix, which need not be known explicitly. For a \emph{given} matrix
+Lemma~\ref{recover} supplies explicit inequalities. For towers over
+$\Q$, the lattice invariant $G_{\OO_F}(q)$ of \cite{KY} also attains
+$g_\Z(mq)$ by their Theorem~1.2(2) and $g\le G$.
+
+\newpage
+\section{An arbitrary quadratic extension of a fixed base}
+Here $B$ is a fixed totally real number field, $R=\OO_B$, and $q$ is
+fixed. For a nonzero integral ideal $\aaI$ let $h_{\aaI}(q)$ denote the
+largest minimum row count for representable $2q$-column matrices whose
+rows are required to lie in $R^q\oplus\aaI^q$. It is finite. Expand every
+entry in a $\Z$-basis of its prescribed module, shorten the expanded
+Gram representation over $\Z$ and substitute back. This gives the bound
+$g_{\Z}(2q[B:\Q])$. In fact $h_{\aaI}(q)$ depends only on $[\aaI]^q$.
+This is the Steinitz class of the row module. An isomorphism of two
+such modules extends to right multiplication by a matrix $T$ over $B$,
+giving the bijections $Z\mapsto ZT$ and $A\mapsto T^tAT$.
+
+\begin{thm}\label{steinitz}
+Except for finitely many totally real quadratic $K/B$,
+\[
+                  g_{\OO_K}(q)=h_{\aaI}(q),
+          \qquad [\aaI]=[\OO_K/R].
+\]
+In particular the eventual value is $g_R(2q)$ if $[\aaI]^q=1$.
+\end{thm}
+\begin{proof}
+Fix one integral representative of each ideal class. The quotient
+$\OO_K/R$ is torsion free of rank one, hence projective over the
+Dedekind domain $R$. Split the quotient map. The section from $\aaI$
+is multiplication by some $\theta\in K$, as is seen after tensoring
+with $B$. Thus $\OO_K=R\oplus\aaI\theta$. Expansion and substitution
+give $g_{\OO_K}(q)\le h_{\aaI}(q)$ without exceptions.
+
+Let $\tau$ be the relative involution. Taking local bases gives the
+relative discriminant $\mathfrak d=\aaI^2((\theta-\tau\theta)^2)$.
+With $b=[B:\Q]$ the geometric mean of the $b$ real gaps $s_\sigma$ is
+\[
+                 (N\mathfrak d/(N\aaI)^2)^{1/(2b)} .
+\]
+Multiplying $\theta$ by a unit preserves the splitting. By Dirichlet's
+unit theorem we may thus make all gaps comparable to their geometric
+mean, with constants depending only on $B$. Indeed the centered logarithms
+can be reduced modulo a full lattice in the sum-zero hyperplane.
+
+Pick one lift of each real embedding. Translating $\theta$ by a single
+element of $\aaI^{-1}$ preserves the decomposition and bounds all these
+chosen values by the covering radius of the corresponding Minkowski
+lattice. Fix a maximizing matrix for each of the finitely many classes
+and then fix the shifts of Lemma~\ref{recover}. Its $D$ is uniformly
+bounded and the gaps tend uniformly to infinity with $N\mathfrak d$.
+The lemma supplies the lower bound. Hermite--Minkowski finiteness
+applies to the remaining bounded discriminants.
+\end{proof}
+
+\newpage
+\section{Preservation inside an infinite field}\label{infinite}
+Let $K$ be a real multiquadratic field containing $\sqrt p$ for infinitely
+many primes $p$. More generally, suppose it admits infinitely many
+pairwise coprime odd squarefree $d>1$ with
+\[
+    K=B_d(\sqrt d),\qquad
+    p\mid d\ \Longrightarrow\ p\text{ unramified in each finite layer of }B_d .
+\]
+For a prime radical one takes the fixed field of its individual sign
+change, contained in the compositum of the other prime radicals.
+More generally any fixed finite subfield of $K$ is contained in $B_d$
+for all but finitely many of these $d$. Indeed a quadratic subfield
+$\Q(\sqrt a)$ outside $B_d$, with $a$ squarefree, has
+$\sqrt{ad}\in B_d$ by the relative involution. Hence every $p\mid d$
+must divide $a$. Finite multiquadratic fields are generated by finitely
+many such quadratic subfields.
+
+\begin{thm}\label{inside}
+For any finite list of representable Gram matrices over $\OO_K$ with
+$m=2^k$ columns one can choose common $w_1,\ldots,w_m\in\OO_K$ so that
+for each matrix $A$ the map
+\[
+                 Z\longmapsto Zw,\qquad Z^t Z=A,
+\]
+is a bijection onto representations of $w^tAw$ over $\OO_K$, separately
+for every row count. The $w_i$ lie in a subfield of degree at most $2m$
+over $\Q$.
+\end{thm}
+\begin{proof}
+Pass to an infinite subsequence with $d$ constant modulo four.
+For residue one set $\delta=1$. For residue three reserve one member
+$r$ and set $\delta=\sqrt r$. Use fresh $d$ large enough that $B_d$
+contains $\delta$, the current matrices, one representation of each
+and all earlier multipliers. Apply Lemma~\ref{recover} over $B_d$ with a
+common bound $H$ and the same translates for the whole list.
+
+There is a quantifier to check. Every competing representation of a
+current matrix over $\OO_K$ could in principle have coefficients outside
+$B_d$. But each entry $a$ of a column has absolute value at most
+$\sqrt H$ at all embeddings. Write $a=u+\theta v$. Then
+$|\sigma v|\le2\sqrt H/\sqrt d<1$ everywhere, so $v=0$ by integrality.
+Thus the domain in the lemma is exactly the required one.
+Iterate $k$ times. The composite is multiplication by a single column
+$w$ formed using only $\delta$ and the $k$ new radicals.
+\end{proof}
+
+Applying the theorem to all diagonal matrices with entries $0,L^2$,
+$1\le L\le L_0$, gives
+$\ell_{\OO_K}(L^2\sum_{i\in I}w_i^2)=|I|$ by rank. Applying it to
+Theorem~\ref{strong} gives a scalar of length $\ge m^{6/5}/512$,
+unique up to signs, ordering and zeros, even in the full field $K$.
+
+\newpage
+\section{Rigidity from sparse incidences}\label{rigid}
+Let $t,N$ be positive integers. Let $\mathcal M$ be a finite indexed family of
+subsets of $[N]=\{1,\ldots,N\}$. Each index occurs in exactly $R_0>0$
+members, and each pair of distinct indices occurs together at most
+$\lambda R_0$ times. With $Nt$ standard coordinate vectors $e_{ij}$ form
+the following list of columns:
+\[
+ x_i=\sum_{j=1}^t e_{ij}\quad (i\in[N]),\qquad
+ z_{Mj}=\sum_{i\in M} e_{ij}\quad(M\in\mathcal M,\ 1\le j\le t).
+\]
+The use of subsets to separate coordinates is motivated by Kim and
+Oh \cite[Thm.~4.3]{KO}. The multiplicity $t$ here can grow, and we
+will control all competing support overlaps by counting their incidences.
+
+\begin{lemma}\label{mask}
+If $5t^2\lambda<1$, the displayed list is determined by its Gram matrix
+over the integers of any totally real algebraic field, up to signed row
+permutations and zero rows.
+\end{lemma}
+\begin{proof}
+Work in a finite totally real subfield containing all entries, using its
+normalized trace. Use the same letters for competing columns. We have
+\[
+ X^tX=t I_N,\qquad
+ x_i^tz_{Mj}=\mathbf1_{i\in M},\qquad
+ z_{Mj}^tz_{Mj}=|M|,\qquad
+ \sum_j z_{Mj}=\sum_{i\in M}x_i,
+\]
+where $X=(x_i)_i$. The final relation follows by taking the squared norm
+of the difference. Each nonzero entry costs at least one in normalized
+trace of its square by the arithmetic--geometric mean inequality.
+Consequently $S_i=\operatorname{supp} x_i$ has size at most $t$ and
+each $z_{Mj}$ has at most $|M|$ nonzero entries. Also each row of $X$
+has at most $t$ nonzero entries, since $XX^t/t$ is an orthogonal
+projection at every embedding and one can average its diagonal bounds.
+
+Call $i,k$ neighbors if distinct and $S_i\cap S_k\ne\varnothing$.
+There are at most $t^2$ neighbors per index. Put
+\[
+       A=\#\{(i,r,k):i\ne k,\ r\in S_i\cap S_k\}.
+\]
+For each $M$, let $G$ be those members of $M$ with no neighbor in $M$,
+and $b_M=|M|-|G|$. Each non-isolated member has a neighbor and a
+witnessing row. Counting these triples with their common sets gives
+\begin{equation}\label{b}
+                        \sum_M b_M\le A\lambda R_0 .
+\end{equation}
+Count the $A R_0$ occurrences of triples $(i,r,k)$ with $i\in M$.
+Those with $i\notin G$ contribute at most $t^2 b_M$ for each $M$.
+
+\newpage
+For fixed $M,j$, the support of $z_{Mj}$ meets every $S_i$ for $i\in G$.
+These sets are disjoint. With $a_i$ their intersection sizes and $u$ the
+number of hits outside their union,
+\[
+                   u+\sum_{i\in G}(a_i-1)\le b_M .
+\]
+Thus at most $2b_M$ hits are in intersections of size at least two.
+Every row $r\in S_i$, $i\in G$, occurs in some $z_{Mj}$ by the sum
+relation. Those rows never met as a singleton intersection contribute
+at most $2tb_M$ pairs $(i,r)$, hence at most $2t^2b_M$ triples.
+
+For each remaining occurrence choose a $j$ meeting $S_i$ only in $r$.
+Here $k\notin M$. There are two cases.
+\begin{enumerate}
+\item If $k$ has another neighbor $h\in M$ besides $i$, count by the
+fixed triple first. There are at most $t^2$ choices of $h$, each occurring
+with $i$ at most $\lambda R_0$ times. Over the entire family this costs
+at most $At^2\lambda R_0$ occurrences.
+\item Otherwise $x_k^tz_{Mj}=0$ requires a second hit $s\in S_k$,
+since the term at $r$ is nonzero. This hit is outside all $S_h$, $h\in G$,
+by the singleton condition and absence of another neighbor in $M$.
+There are at most $tb_M$ pairs $(j,s)$ per $M$. At most $t$ choices of
+$k$ use a fixed $s$. Each such $k$ determines $i$ as its unique neighbor
+in $M$, and $j$ then determines $r$. This costs at most $t^2 b_M$.
+\end{enumerate}
+Together with \eqref{b} this gives
+\[
+ A R_0\le4t^2\sum_M b_M+At^2\lambda R_0
+        \le 5t^2\lambda A R_0 .
+\]
+Thus $A=0$. Now every $b_M=0$, so each $z_{Mj}$ has exactly one
+nonzero entry on each selected support and none elsewhere.
+For any $i\in M$ and $r\in S_i$ put $\alpha=x_i(r)$. If $a$ colors
+$j$ hit $r$, each such entry is $1/\alpha$ and their sum is $\alpha$.
+Hence $a=\alpha^2>0$ and $1/a$ is a rational algebraic integer.
+It follows that $a=1$ and $\alpha=\pm1$. Each $S_i$ has size $t$.
+For two sets containing $i$, the choices of colors agree: for distinct
+colors their columns have inner product zero and every shared hit
+contributes $+1$. This fixes the labeling on every support and proves
+the assertion.
+\end{proof}
+
+\newpage
+\section{A family of forms and its consequences}\label{construction}
+\begin{proof}[Proof of Theorem~\ref{strong}]
+Let $t$ be a power of two and put $Q=16t^2$.
+Index $N=tQ^2$ points by the polynomials
+\[
+             f(X)=aX^2+bX+c\quad\text{over }\mathbb F_Q,
+\]
+where $a$ ranges over $t$ distinct elements and $b,c$ are arbitrary.
+Use the $Q^2$ subsets $M_{u,v}=\{f:f(u)=v\}$ indexed by
+$(u,v)\in\mathbb F_Q^2$. Each point is used $Q$ times, and two distinct
+polynomials agree at at most two arguments. Thus $\lambda=2/Q$
+satisfies Lemma~\ref{mask}. The number of columns and required rows are
+\[
+        n_0=2tQ^2=512t^5,\qquad Nt=t^2Q^2=256t^6.
+\]
+For $n\ge512$ take the largest power of two $t$ with $n_0\le n$ and
+pad by zero columns. Since $n<32n_0=2^{14}t^5$, we have
+$n^{6/5}/512<256t^6$.
+\end{proof}
+
+The columns above have prescribed dependencies. If desired, choose a
+$\Z$-basis of their span in $\Z^{Nt}$ and take its positive definite
+Gram matrix. Every competing representation of the basis gives one
+of the original columns by integral substitution. Conversely the basis
+is an integral combination of those columns. Additional orthogonal unit
+columns can bring the rank to exactly $n$. Each has just one entry
+$\pm1$ by the trace bound and occupies its own row by orthogonality.
+This preserves uniqueness and gives the positive definite formulation.
+
+Theorems~\ref{sharp} and \ref{strong} give degree-$m$ families with
+$P(\OO_F)\gg m^{6/5}$ for powers of two. Theorem~\ref{inside} gives the
+same growth for lengths measured in a fixed infinite ambient ring with
+the stated radical hypothesis. In this latter assertion the parameter is
+a bound on the degree needed to write a witness. The argument does not
+assume that shortest representations in finite subfields remain shortest
+under arbitrary extensions.
+
+\begin{thebibliography}{9}
+\bibitem{DG} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna,
+\href{https://doi.org/10.1007/s13163-026-00562-y}{\emph{Pythagoras numbers for infinite algebraic fields}},
+\S4.
+\bibitem{KaY} V. Kala and P. Yatsyna,
+\href{https://arxiv.org/abs/1808.02262}{\emph{Lifting problem for universal quadratic forms}},
+Corollary 3.3.
+\bibitem{KO} M.-H. Kim and B.-K. Oh,
+\href{https://www.math.snu.ac.kr/~bkoh/sos.pdf}{\emph{Representations of integral quadratic forms by sums of squares}},
+Theorem 4.3.
+\bibitem{KY} J. Kr\'asensk\'y and P. Yatsyna,
+\href{https://arxiv.org/abs/2112.15243}{\emph{On quadratic Waring's problem in totally real number fields}},
+Theorems 1.1, 1.2, 1.4 and Corollary 1.3.
+\end{thebibliography}
+\end{document}

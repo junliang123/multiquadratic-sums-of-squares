@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "script_sha256": "a5f83dd81859e1774eb7d9ce392badb59e5dcc2d90b44c129fc01c3caba023d6",
+  "scope": "稀疏整数多项式的完整系数比较。半正定性部分仅作有限检查。",
+  "identity": {
+    "variables": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "u",
+      "v",
+      "f",
+      "lambda",
+      "k1",
+      "k2",
+      "k3"
+    ],
+    "lhs_terms": 108,
+    "rhs_terms": 108,
+    "max_total_degree": 12,
+    "special_terms": 6,
+    "general_difference_terms": 0,
+    "sl2_difference_after_factoring": 0
+  },
+  "rigidity": {
+    "matrices": 364,
+    "H_count": 40,
+    "tests": 72800,
+    "counts_by_zero_one_or_more_good_positions": {
+      "rank_one": [
+        2580,
+        678,
+        18
+      ],
+      "positive_definite": [
+        11144,
+        78,
+        62
+      ]
+    }
+  },
+  "boundaries": {
+    "scale": 4,
+    "k": [
+      -1,
+      0,
+      1
+    ],
+    "indefinite_H": [
+      [
+        12,
+        0,
+        3
+      ],
+      [
+        24,
+        0,
+        3
+      ],
+      [
+        12,
+        0,
+        3
+      ]
+    ],
+    "zero_f": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "one_position": [
+      [
+        4,
+        -8,
+        -4
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        8,
+        -4
+      ]
+    ],
+    "orientation_reversing": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        -4,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

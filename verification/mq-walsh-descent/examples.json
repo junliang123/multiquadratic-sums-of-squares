@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "script_sha256": "eac5f2c7297728e23d373dacfe8d65d64cffa5dd0b4180a39da46cfca57f7b4a",
+  "scope": "Exact finite graph and prime-label checks only. Reduction of arbitrary presentations to late private spanning trees, asymptotic estimates and sum-of-squares statements are not certified by these computations.",
+  "edge_order": [
+    "uv",
+    "ua",
+    "ub",
+    "vc",
+    "vr",
+    "vs",
+    "cr",
+    "cs",
+    "rs",
+    "ca",
+    "cb",
+    "ct",
+    "ab",
+    "at",
+    "bt"
+  ],
+  "nonempty_cuts": 127,
+  "local": [
+    {
+      "group": 1,
+      "light_min": 77837,
+      "light_max": 281861,
+      "heavy": 5115683637779809490835225013,
+      "local_checks": 254,
+      "minimum_R": "1537515279606169/7431643249",
+      "B": "471583136815253/79445623321",
+      "e_upper": "281861/6058598569"
+    },
+    {
+      "group": 2,
+      "light_min": 416021,
+      "light_max": 826277,
+      "heavy": 791636878567185905734123173869,
+      "local_checks": 254,
+      "minimum_R": "118367176258358957/179568392293",
+      "B": "72002199078377261/682733680729",
+      "e_upper": "826277/173073472441"
+    },
+    {
+      "group": 4,
+      "light_min": 2117009,
+      "light_max": 3017153,
+      "heavy": 367833950888423073390267622744217,
+      "local_checks": 254,
+      "minimum_R": "11894925311192119949/4618240314437",
+      "B": "9487856619117431729/9103212225409",
+      "e_upper": "3017153/4481727106081"
+    },
+    {
+      "group": 8,
+      "light_min": 10595021,
+      "light_max": 12623773,
+      "heavy": 393362140950819029220070921472940037,
+      "local_checks": 254,
+      "minimum_R": "1343122310464506332573/112944926318969",
+      "B": "1189338466892592194261/159359644755529",
+      "e_upper": "12623773/112254469990441"
+    }
+  ],
+  "private_trees": {
+    "seven_edge_sets": 6435,
+    "trees": 1520,
+    "branches": {
+      "H_internal": 624,
+      "H_leaf": 256,
+      "without_H": 640
+    },
+    "candidate_edges": 10640,
+    "light_witnesses": 11024,
+    "exact_overlap_comparisons": 44096,
+    "nonempty_local_pools": 193040,
+    "ordered_light_pairs": 53280
+  },
+  "separate_blocks": {
+    "groups": [
+      4,
+      8
+    ],
+    "marker": 1,
+    "types": 4,
+    "nonempty_subsets": 16383,
+    "joint_cost_checks": 65532,
+    "minimum_R_divided_by_4_power": "11894925311192119949/295567380123968",
+    "pivot_primes": [
+      1747,
+      3571
+    ],
+    "fixed_space_tests_by_number_of_candidates": {
+      "1": 16382,
+      "2": 4095
+    },
+    "common_3_mod_4_prime_parity_checks": 196,
+    "star_components": 2,
+    "minimal_lifted_stars": 16
+  },
+  "connected_blocks": {
+    "groups": [
+      4,
+      8
+    ],
+    "marker": 21,
+    "types": 4,
+    "nonempty_subsets": 16383,
+    "joint_cost_checks": 65532,
+    "minimum_R_divided_by_4_power": "11894925311192119949/295567380123968",
+    "pivot_primes": [
+      1747,
+      3571
+    ],
+    "fixed_space_tests_by_number_of_candidates": {
+      "1": 16382,
+      "2": 4095
+    },
+    "common_3_mod_4_prime_parity_checks": 196,
+    "star_components": 1,
+    "minimal_lifted_stars": 16
+  }
+}

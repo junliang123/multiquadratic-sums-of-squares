@@ -1,0 +1,682 @@
+{
+  "status": "PASS",
+  "script_sha256": "3b7a216889ac6feaff38c5e62fbcc78bfbf702a37616c5e93842b3e3751ff8a8",
+  "scope": "Relative projections, signs, equations and denominator examples. No finite sample tests the asymptotic probability.",
+  "orbit_primes": [
+    5,
+    13,
+    17,
+    29,
+    37
+  ],
+  "orbit_count": 60,
+  "coset_checks": 2976,
+  "mixed_pairs": 312,
+  "nonintegral_W": [
+    {
+      "A": 21,
+      "B": 29,
+      "K": 1,
+      "copied_rows": 21,
+      "four_times_square_sum": [
+        1050,
+        42
+      ],
+      "W_entry_square": "1/21",
+      "gram": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "A": 21,
+      "B": 65,
+      "K": 7,
+      "copied_rows": 21,
+      "four_times_square_sum": [
+        1806,
+        42
+      ],
+      "W_entry_square": "1/21",
+      "gram": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "A": 21,
+      "B": 1105,
+      "K": 65,
+      "copied_rows": 21,
+      "four_times_square_sum": [
+        23646,
+        42
+      ],
+      "W_entry_square": "1/21",
+      "gram": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "orbits": [
+    {
+      "A": 21,
+      "t": 1,
+      "eta": -1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 40,
+      "relative_denominator": 84,
+      "coset_checks": 8
+    },
+    {
+      "A": 21,
+      "t": 1,
+      "eta": 0,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 0,
+      "relative_denominator": 84,
+      "coset_checks": 8
+    },
+    {
+      "A": 21,
+      "t": 1,
+      "eta": 1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 40,
+      "relative_denominator": 84,
+      "coset_checks": 8
+    },
+    {
+      "A": 21,
+      "t": 2,
+      "eta": -1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 904,
+      "relative_denominator": 336,
+      "coset_checks": 16
+    },
+    {
+      "A": 21,
+      "t": 2,
+      "eta": 0,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 0,
+      "relative_denominator": 336,
+      "coset_checks": 16
+    },
+    {
+      "A": 21,
+      "t": 2,
+      "eta": 1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 904,
+      "relative_denominator": 336,
+      "coset_checks": 16
+    },
+    {
+      "A": 21,
+      "t": 3,
+      "eta": -1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 19048,
+      "relative_denominator": 1344,
+      "coset_checks": 32
+    },
+    {
+      "A": 21,
+      "t": 3,
+      "eta": 0,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 0,
+      "relative_denominator": 1344,
+      "coset_checks": 32
+    },
+    {
+      "A": 21,
+      "t": 3,
+      "eta": 1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 19048,
+      "relative_denominator": 1344,
+      "coset_checks": 32
+    },
+    {
+      "A": 21,
+      "t": 4,
+      "eta": -1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 610576,
+      "relative_denominator": 5376,
+      "coset_checks": 64
+    },
+    {
+      "A": 21,
+      "t": 4,
+      "eta": 0,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 0,
+      "relative_denominator": 5376,
+      "coset_checks": 64
+    },
+    {
+      "A": 21,
+      "t": 4,
+      "eta": 1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 610576,
+      "relative_denominator": 5376,
+      "coset_checks": 64
+    },
+    {
+      "A": 21,
+      "t": 5,
+      "eta": -1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 23713936,
+      "relative_denominator": 21504,
+      "coset_checks": 128
+    },
+    {
+      "A": 21,
+      "t": 5,
+      "eta": 0,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 0,
+      "relative_denominator": 21504,
+      "coset_checks": 128
+    },
+    {
+      "A": 21,
+      "t": 5,
+      "eta": 1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 23713936,
+      "relative_denominator": 21504,
+      "coset_checks": 128
+    },
+    {
+      "A": 33,
+      "t": 1,
+      "eta": -1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 64,
+      "relative_denominator": 132,
+      "coset_checks": 8
+    },
+    {
+      "A": 33,
+      "t": 1,
+      "eta": 0,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 0,
+      "relative_denominator": 132,
+      "coset_checks": 8
+    },
+    {
+      "A": 33,
+      "t": 1,
+      "eta": 1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 64,
+      "relative_denominator": 132,
+      "coset_checks": 8
+    },
+    {
+      "A": 33,
+      "t": 2,
+      "eta": -1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 1432,
+      "relative_denominator": 528,
+      "coset_checks": 16
+    },
+    {
+      "A": 33,
+      "t": 2,
+      "eta": 0,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 0,
+      "relative_denominator": 528,
+      "coset_checks": 16
+    },
+    {
+      "A": 33,
+      "t": 2,
+      "eta": 1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 1432,
+      "relative_denominator": 528,
+      "coset_checks": 16
+    },
+    {
+      "A": 33,
+      "t": 3,
+      "eta": -1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 30040,
+      "relative_denominator": 2112,
+      "coset_checks": 32
+    },
+    {
+      "A": 33,
+      "t": 3,
+      "eta": 0,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 0,
+      "relative_denominator": 2112,
+      "coset_checks": 32
+    },
+    {
+      "A": 33,
+      "t": 3,
+      "eta": 1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 30040,
+      "relative_denominator": 2112,
+      "coset_checks": 32
+    },
+    {
+      "A": 33,
+      "t": 4,
+      "eta": -1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 961096,
+      "relative_denominator": 8448,
+      "coset_checks": 64
+    },
+    {
+      "A": 33,
+      "t": 4,
+      "eta": 0,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 0,
+      "relative_denominator": 8448,
+      "coset_checks": 64
+    },
+    {
+      "A": 33,
+      "t": 4,
+      "eta": 1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 961096,
+      "relative_denominator": 8448,
+      "coset_checks": 64
+    },
+    {
+      "A": 33,
+      "t": 5,
+      "eta": -1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 37295536,
+      "relative_denominator": 33792,
+      "coset_checks": 128
+    },
+    {
+      "A": 33,
+      "t": 5,
+      "eta": 0,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 0,
+      "relative_denominator": 33792,
+      "coset_checks": 128
+    },
+    {
+      "A": 33,
+      "t": 5,
+      "eta": 1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 37295536,
+      "relative_denominator": 33792,
+      "coset_checks": 128
+    },
+    {
+      "A": 41,
+      "t": 1,
+      "eta": -1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 80,
+      "relative_denominator": 164,
+      "coset_checks": 8
+    },
+    {
+      "A": 41,
+      "t": 1,
+      "eta": 0,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 0,
+      "relative_denominator": 164,
+      "coset_checks": 8
+    },
+    {
+      "A": 41,
+      "t": 1,
+      "eta": 1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 80,
+      "relative_denominator": 164,
+      "coset_checks": 8
+    },
+    {
+      "A": 41,
+      "t": 2,
+      "eta": -1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 1784,
+      "relative_denominator": 656,
+      "coset_checks": 16
+    },
+    {
+      "A": 41,
+      "t": 2,
+      "eta": 0,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 0,
+      "relative_denominator": 656,
+      "coset_checks": 16
+    },
+    {
+      "A": 41,
+      "t": 2,
+      "eta": 1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 1784,
+      "relative_denominator": 656,
+      "coset_checks": 16
+    },
+    {
+      "A": 41,
+      "t": 3,
+      "eta": -1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 37368,
+      "relative_denominator": 2624,
+      "coset_checks": 32
+    },
+    {
+      "A": 41,
+      "t": 3,
+      "eta": 0,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 0,
+      "relative_denominator": 2624,
+      "coset_checks": 32
+    },
+    {
+      "A": 41,
+      "t": 3,
+      "eta": 1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 37368,
+      "relative_denominator": 2624,
+      "coset_checks": 32
+    },
+    {
+      "A": 41,
+      "t": 4,
+      "eta": -1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 1194776,
+      "relative_denominator": 10496,
+      "coset_checks": 64
+    },
+    {
+      "A": 41,
+      "t": 4,
+      "eta": 0,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 0,
+      "relative_denominator": 10496,
+      "coset_checks": 64
+    },
+    {
+      "A": 41,
+      "t": 4,
+      "eta": 1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 1194776,
+      "relative_denominator": 10496,
+      "coset_checks": 64
+    },
+    {
+      "A": 41,
+      "t": 5,
+      "eta": -1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 46349936,
+      "relative_denominator": 41984,
+      "coset_checks": 128
+    },
+    {
+      "A": 41,
+      "t": 5,
+      "eta": 0,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 0,
+      "relative_denominator": 41984,
+      "coset_checks": 128
+    },
+    {
+      "A": 41,
+      "t": 5,
+      "eta": 1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 46349936,
+      "relative_denominator": 41984,
+      "coset_checks": 128
+    },
+    {
+      "A": 77,
+      "t": 1,
+      "eta": -1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 152,
+      "relative_denominator": 308,
+      "coset_checks": 8
+    },
+    {
+      "A": 77,
+      "t": 1,
+      "eta": 0,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 0,
+      "relative_denominator": 308,
+      "coset_checks": 8
+    },
+    {
+      "A": 77,
+      "t": 1,
+      "eta": 1,
+      "B": 5,
+      "complementary_pairs": 0,
+      "added_ones": 152,
+      "relative_denominator": 308,
+      "coset_checks": 8
+    },
+    {
+      "A": 77,
+      "t": 2,
+      "eta": -1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 3368,
+      "relative_denominator": 1232,
+      "coset_checks": 16
+    },
+    {
+      "A": 77,
+      "t": 2,
+      "eta": 0,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 0,
+      "relative_denominator": 1232,
+      "coset_checks": 16
+    },
+    {
+      "A": 77,
+      "t": 2,
+      "eta": 1,
+      "B": 65,
+      "complementary_pairs": 1,
+      "added_ones": 3368,
+      "relative_denominator": 1232,
+      "coset_checks": 16
+    },
+    {
+      "A": 77,
+      "t": 3,
+      "eta": -1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 70344,
+      "relative_denominator": 4928,
+      "coset_checks": 32
+    },
+    {
+      "A": 77,
+      "t": 3,
+      "eta": 0,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 0,
+      "relative_denominator": 4928,
+      "coset_checks": 32
+    },
+    {
+      "A": 77,
+      "t": 3,
+      "eta": 1,
+      "B": 1105,
+      "complementary_pairs": 3,
+      "added_ones": 70344,
+      "relative_denominator": 4928,
+      "coset_checks": 32
+    },
+    {
+      "A": 77,
+      "t": 4,
+      "eta": -1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 2246336,
+      "relative_denominator": 19712,
+      "coset_checks": 64
+    },
+    {
+      "A": 77,
+      "t": 4,
+      "eta": 0,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 0,
+      "relative_denominator": 19712,
+      "coset_checks": 64
+    },
+    {
+      "A": 77,
+      "t": 4,
+      "eta": 1,
+      "B": 32045,
+      "complementary_pairs": 7,
+      "added_ones": 2246336,
+      "relative_denominator": 19712,
+      "coset_checks": 64
+    },
+    {
+      "A": 77,
+      "t": 5,
+      "eta": -1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 87094736,
+      "relative_denominator": 78848,
+      "coset_checks": 128
+    },
+    {
+      "A": 77,
+      "t": 5,
+      "eta": 0,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 0,
+      "relative_denominator": 78848,
+      "coset_checks": 128
+    },
+    {
+      "A": 77,
+      "t": 5,
+      "eta": 1,
+      "B": 1185665,
+      "complementary_pairs": 15,
+      "added_ones": 87094736,
+      "relative_denominator": 78848,
+      "coset_checks": 128
+    }
+  ]
+}

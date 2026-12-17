@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Long sums below three-halves growth}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ra}{\rho_0}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.13}
+\raggedbottom
+\title[Long sums below three-halves growth]{Long sums of squares below three-halves growth\\in multiquadratic towers}
+\date{17 December 2026}
+\thanks{AI-assisted research addendum. The transfer argument and the quantitative input on integral Gram matrices await independent review.}
+\begin{document}
+\begin{abstract}
+We lower the sufficient exponent for near-quadratic lengths of unique
+sums of squares in selected finite subfields from $3/2$ to $100/69$.
+Adjusting one prime at a time keeps a small denominator available for the
+next step. At the last intervening level the two inputs to a merge
+have different roles, so one can be protected at the expense of the other.
+This addendum uses the local algebra of the earlier three-halves paper.
+\end{abstract}
+\maketitle
+
+\section{Statement and inputs}
+Let $K=\Q(\sqrt{w_i}:i\ge1)$ be an infinite real multiquadratic
+field, with $w_i$ positive and squarefree. Put
+\[
+ Q_0=1,\qquad P_i=w_i/\gcd(w_i,Q_{i-1}),\qquad Q_i=Q_{i-1}P_i .
+\]
+Thus only newly occurring primes count towards $P_i$. Fix a subfield
+$K_*$ of finite index in $K$ and a totally real algebraic field $B$
+whose finite subfields are unramified at all odd primes occurring in the $w_i$.
+The choice $B=\Q$ is allowed.
+
+\begin{thm}\label{main}
+Suppose for some fixed $\kappa>0$ that eventually
+\begin{equation}\label{hyp}
+ P_i\ge\kappa Q_{i-1}^{100/69}.
+\end{equation}
+For every sufficiently large power of two $D$ there are infinitely
+many distinct degree-$D$ fields $F\subset K_*$ in which one can
+choose $n\gg D^2/(\log D)^2$ nonzero integers $y_i$ with the
+following properties. Every subset sum $S_I=\sum_{i\in I}y_i^2$
+is uniquely represented over $\OO_{BK}$ up to permutation, signs
+and zero terms, even allowing any number of terms. In particular
+its length over both $\OO_{BK}$ and $\OO_F$ equals $|I|$, and
+$P(\OO_F)\ge n$. The traces of the $S_I$ are distinct, and every
+nonempty product of differences $S_I-S_J$ with $I\ne J$ is
+completely normal in $F/\Q$. The implicit constant is absolute.
+\end{thm}
+
+We use \cite[\S\S2--3, 5, 7]{prev} for the local operations, the
+realization of the prime sets and the final argument on characters.
+We give all changes to the proof. In particular no estimate below
+assumes three-halves growth. The quantitative input of \cite{gram}
+is unchanged. With $m=D/8$ it gives
+$n=\lfloor e^{-10^7}m^2/(2\log^2 m)\rfloor$ rows of width $m$
+whose subset Gram matrices are distinct and uniquely represented
+over every totally real ring of algebraic integers. This is a separate
+project result. Our argument also applies conditionally to any input
+having those properties.
+
+Use $0<\kappa\le1$, and throughout set
+\[
+ \ra=1.4492<100/69,\qquad \eta=\kappa/100 .
+\]
+All finite decimals denote exact rationals. We can take
+$\log P_v/\log Q_{v-1}\ge\ra$ sufficiently far out.
+The larger exponent in \eqref{hyp} is needed at just one comparison.
+
+\section{Selection of the levels}
+Write $D=2^b$. Use the preparation of \cite[\S2]{prev} to make
+the words beyond a fixed $r_0$ odd, congruent to one modulo four,
+and with radicals in $K_*$. Words are identified with prime sets
+and their product is symmetric difference $\oplus$. Write $N_0\ge1$
+for the largest squared column norm after the initial unimodular
+change in that paper. Choose a sufficiently late starting index $r$
+such that
+\[
+ Q_r\ge100D,\qquad 4N_0Q_{r_0}^{1/3}<Q_r^{1/20}.
+\]
+In a block $P_v$, weight its primes by $\log p/\log P_v$ and let
+$p_1,p_2$ denote the two largest weights, using zero for a missing
+second weight. Write $|A|$ for the total weight of a set.
+
+For $r_0<v\le r$ a later word avoids a
+designated largest prime if $p_1\ge1/3$, and otherwise has weight
+at most $1/2$. For $v>r$ change this threshold to $.01$.
+Call a block above $r$ marked when $p_1\ge.01$. Every normalized
+projection then has weight at most $.99$. All normalizations are
+possible by taking complements from higher to lower blocks, adding
+the earlier word at each change.
+
+Call $i$ low when $P_i<Q_{i-1}^{44/25}$. If there are only finitely
+many low levels the theorem follows from \cite[Theorem~1]{prev}.
+Otherwise classify the low levels in the order
+\[
+\begin{array}{lll}
+ 1:\ p_1\le.15,&2:\ .15<p_1\le.22,&3:\ .22<p_1<1/3,\\
+ 4:\ p_1\ge1/3,\ p_2\ge.42,&
+ 5:\ p_1\ge1/3,\ .12\le p_2<.42,&
+ 6:\ p_1\ge1/3,\ p_2<.12 .
+\end{array}
+\]
+Use the first infinite class, taking $r$ beyond all earlier classes
+of low levels. Select $b-2$ main and then two auxiliary indices.
+After each selection $l$, including the start $r$, thin the
+remaining candidates to an infinite subset agreeing through $l+8$.
+Choose the next $i>l+9$ from it with
+\begin{equation}\label{spacing}
+ Q=Q_{i-1}\ge q^{10000},\qquad q=Q_l .
+\end{equation}
+
+We recall how the choice of a set $R_v$ in each block is realized.
+In a gap $l<v<i$ before a main index $i$ let $A$ be the projection
+of the next main word, $C_0$ that of all later selected words.
+These later words agree here by thinning after $i$.
+At the first eight levels $A=C_0$. At a main level $v$ all
+higher selected words agree there, with projection $C_0$.
+Add all main words to the second auxiliary word. Then the union
+of the two auxiliary words covers $A\cup C_0$ in a gap, and the
+entire block at a main level. Indeed outside the first auxiliary
+word the sum of the main words includes precisely $A$ in a gap,
+or the full block there at a main level.
+Choose $R_v$ inside this union, using only $A\cup C_0$ in a gap.
+Allocate $R_v\cap C_0$ to the first divisor $a_1$, the rest to
+$a_2$. There are no allocations through $r$ or above the last main
+index. The divisors are coprime and $a_2$ avoids the first auxiliary word.
+
+After a main merge or at $r$, the type of a column indexed by a
+subset $J$ of the remaining main indices is
+$S(J)=a_1a_2\oplus\bigoplus_{i\in J}w_i$. At level $v$ this type
+allows valuations down to $-1/2$ at primes of $M_v(S)=\gcd(S,Q_v)$
+and requires integrality elsewhere. In a gap the type on $P_v$
+has weight
+\begin{equation}\label{labels}
+ x_j=|R_v\oplus j_1 A\oplus j_2 C_0|,\qquad j\in\F_2^2,
+\end{equation}
+where $j_1$ records membership of $i$ and $j_2$ the parity of
+membership above $i$. Translating the labels by $t$ amounts to
+adding $t_1 A\oplus t_2 C_0$ to $R_v$.
+
+\section{The first intervening level}
+Splitting a projection between two sides by putting the next prime
+on the lighter side gives a difference at most $p_1$.
+On marked blocks the total is at most $1-p_1$ and on unmarked
+blocks at most $1/2$, so each side has weight at most $1/2$.
+
+At main level $i$ write $P=P_i$ and let $y_0,y_1$ be the weights
+of $R_i,R_i\oplus C_0$. We require $y_t\le.58$ and will prove for
+the squared norm $g$ of an output column of parity $t$ that
+\begin{equation}\label{H}
+ M_i(S)\|g\|_\infty\le H_t
+ =\eta Q^{2/3}(P^{y_t}+P^{1-y_t})\le Q_i/16,
+\end{equation}
+where the norm is the maximum absolute conjugate.
+At the last main level just split $C_0$ greedily.
+Otherwise split the common projection at $i+1$ into two sides of
+weights $z_0,z_1\le1/2$. Pair the larger $z$ with the larger $y$
+by interchanging sides as needed. The target is
+\begin{equation}\label{first}
+ 4H_t<P_{i+1}^{1-z_t}.
+\end{equation}
+
+If $y_t\ge h$ with $0\le h\le1/3$, then
+$\max(y_t,1-y_t)\le1-h$. Since $\rho=\log P/\log Q<44/25$,
+\[
+ 4H_t\le8\eta Q_i^{\beta(h)},\qquad
+ \beta(h)=\frac{182-132h}{207}.
+\]
+This follows by maximizing $(2/3+\rho(1-h))/(1+\rho)$.
+For a non-low successor take any greedy split on the main block,
+since $\beta(0)<(44/25)/2$. For a low successor the following
+table gives all pairs of lower bounds $h$ and upper bounds $z$
+needed. Each satisfies $\beta(h)\le(100/69)(1-z)$.
+\[
+\begin{array}{c|ccccc}
+ h&.245&.08&0&.12&0\\
+ z&.5&.425&.39&4/9&59/150
+\end{array}
+\]
+The final column is an equality. In every case
+$8\eta<\kappa^{1-z_t}$, which proves the strict comparison.
+
+Here are the choices verifying the table. The successor belongs
+to the same or a later class whenever it is low.
+\begin{itemize}
+\item In classes 1--3 begin with a greedy split of $C_0$ at $i$.
+Add primes outside $C_0$ to both sides until the larger weight is
+at least $.245$ and the smaller at least $.245,.08,0$, respectively.
+This is possible since adding all such primes makes the smaller
+at least $1/2$. Before the last addition the difference of the
+weights is at most $p_1$. The resulting maxima are at most
+$.545,.52,.245+1/3$, respectively, all below $.58$.
+For classes 2 and 3 the smaller $z$ is at most $.425$ and $.39$,
+respectively, by the missing largest prime.
+\item In classes 4--6 the smaller $z$ is at most $1/3$.
+In class 4 make the larger $y$ at least $.245$.
+For $|C_0|>1/2$ use a greedy split. For
+$.245\le|C_0|\le1/2$ take $R_i$ empty. Otherwise take the
+second prime as $R_i$, since it lies outside $C_0$ and
+both resulting sets omit the largest prime.
+\item In class 5 use the same choices with $.12$ replacing $.245$.
+The last choice gives weights at most $.42+.12$.
+The successor has all remaining weights at most $.42$ and total
+at most $2/3$. Hence we can split it with both $z\le4/9$:
+if the total exceeds $4/9$, take a singleton reaching the excess
+if possible, or a first partial sum reaching it, of weight at most
+twice the excess.
+\item In class 6 the main split is arbitrary among greedy splits.
+The successor admits a greedy split with maximum at most
+$(2/3+.12)/2=59/150$.
+\end{itemize}
+At the start, the common projection through $r$ has product at
+most $Q_{r_0}^{1/3}Q_r^{2/3}$. Thus the initial comparison uses
+$Q_r^{2/3+1/20}<P_{r+1}^{1/2}$.
+
+\section{Keeping one small denominator available}
+In each gap put
+\[
+ u_{v,j}=\frac{\log q+\sum_{l<w\le v}x_{w,j}\log P_w}{\log Q_v},
+ \qquad b_v=\frac{\log P_v}{\log Q_{v-1}}.
+\]
+Write $u_j$ for the values just before a step, and $u'_j$ for
+$(u_j+b_v x_j)/(1+b_v)$ afterwards.
+Beyond the first step we need $u_j<b_v(1-x_j)$ for all $j$.
+Indeed the numerator in this definition bounds
+$\log(4M_v(S)\|g\|_\infty)$ from above for a nonzero prescribed
+norm at $l$, by \eqref{H} or the initial estimate. The zero case
+is automatic. This comparison excludes a competing column first
+defined at the intervening level by \cite[Lemma~2]{prev}, since
+the prescribed column at $l$ gives the required old integrality.
+
+\begin{lemma}\label{move}
+From the eighth intervening level onwards we can maintain
+\begin{equation}\label{inv}
+ \max u'_j\le2/3,\qquad \tfrac14\sum_j u'_j\le1/2,\qquad
+ \min u'_j\le.483 .
+\end{equation}
+At every later step we can arrange $u_j+\ra x_j<\ra$
+for all labels. Each step has $\max x_j\le2/3$.
+\end{lemma}
+\begin{proof}
+Use the split of Section 3 at the first step and greedy splits
+up to step seven. At steps two through seven one has
+$u_j\le1/2+1/(2(1+\ra))<\ra/2$.
+Before step eight each $u_j$ is at most
+$1/2+1/(2(1+\ra)^7)<.501$.
+If $p_1\ge.06$ at step eight, a greedy split has mean at most
+$.47$, so the new mean is at most
+$(.501+.47\ra)/(1+\ra)<.483$.
+Otherwise move primes from the lighter part to the heavier until
+the lighter has weight at most $.46$. A move leaves the heavier
+part at most $1-.46+.01=.55$, using the omitted prime in a
+marked block and $p_1<.01$ otherwise.
+Now the new minimum is at most $(.501+.46\ra)/(1+\ra)$ and the
+mean of $x$ is at most $.495$ as the projection has weight at most
+$.99$. This gives \eqref{inv} and the descent comparison in both cases.
+
+At all subsequent steps split each of
+$A\setminus C_0,C_0\setminus A,A\cap C_0$ greedily.
+Let $d_1,d_2,d_3$ be their absolute discrepancies, each at most
+$p_1$, and $M=|A\cup C_0|$. Take $R_v$ to consist of all three
+lighter parts. A label switches either zero or two parts by
+\eqref{labels}. If $L,H$ are the minimum and maximum of $x$, then
+\[
+ \text{mean}(x)=M/2,\qquad
+ L=(M-d_1-d_2-d_3)/2,\qquad
+ H+L=M-\min d_k\le M.
+\]
+In particular $H\le (M+2p_1)/2$.
+Two different labels agree on exactly one binary choice, so their
+weight sum is at most $M+p_1$.
+
+If $p_1\ge.06$, then $M\le1-p_1$, whence
+$H\le\min(1-p_1,(1+p_1)/2)\le2/3$. Translate a largest $x$
+to a smallest $u$. Here $.483+\ra(2/3)<\ra$.
+All other $x$ are at most $1/2$ by the pair bound.
+The new mean is at most $(.5+.47\ra)/(1+\ra)<.483$.
+
+Suppose $p_1<.06$. Initially $H\le.53$ by the marked bound,
+or $H\le.51$ if unmarked. While $L>.483$, take any prime in
+a lightest label and toggle its membership in $R_v$.
+If its weight is $\delta$, the new minimum is at most $L-\delta$,
+and the new maximum at most $H+\delta$. Thus $H+L\le M$ persists
+and the new maximum is at most $M-L+p_1<.527$.
+The minimum decreases strictly and only finitely many sets occur.
+The mean stays $M/2$ since each prime is used twice.
+Translate a smallest $x$ to a smallest $u$. This preserves the
+minimum bound and $2/3+.53\ra<\ra$ gives all descent comparisons.
+The maximum and mean bounds in \eqref{inv} follow by convexity.
+\end{proof}
+
+\section{The last step in a gap and the proof}
+For a merge at index $i$ use the notation of \cite[\S3]{prev}.
+Write $w_i=PW$. For a subset $J$ of higher main indices let
+$S=S(J)$ and set
+\[
+ a=\gcd(S,Q),\qquad C=aW/\gcd(a,W)^2,\qquad
+ h=\gcd(S,P)=P^{y_t}.
+\]
+Then $a,C$ are the two input type products through $i-1$.
+Both are bounded by $Q^{2/3}q^{-100}$.
+Indeed at step eight $u'_j\le.55$ and thus the absolute deficit
+from $(2/3)\log Q_{l+8}$ exceeds $.1\log Q_{l+8}>100\log q$.
+This deficit persists since $x_j\le2/3$. The numerator defining
+$u_{i-1,j}$ also bounds the logarithm of the type product itself.
+
+We need the extra estimate
+\begin{equation}\label{extra}
+ a\le Q^{.606}.
+\end{equation}
+At $v=i-1$ put $b'=b_v$. When $b'\le2$ use Lemma~\ref{move}.
+Then $u'_j\le(\ra+(b'-\ra)2/3)/(1+b')$, increasing in $b'$
+and less than $.606$ even at $2$. When $b'>2$, every translation
+gives strict descent because $u_j\le2/3$ and $x_j\le2/3$.
+On a block with $p_1\ge.06$ translate a largest $x$ to a label
+with $j_1=1$. All labels with $j_1=0$ then have weight at most
+$1/2$. On other blocks all weights are at most $.53$ already.
+The labels for $a$ have $j_1=0$, so their new values are at most
+$(2/3+.53b')/(1+b')<.606$. This proves \eqref{extra}.
+There is no need to preserve the minimum bound at this last step.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Start with the same duplicated columns as in \cite[\S7]{prev}.
+Even positions are integral because of agreement through $r$.
+At every main merge take the shifts of \cite[\S3]{prev} with
+$N=q^3$ and shift bound $q^6$. The input norms are bounded by
+$N$ by the initial condition or inductively by \eqref{H}.
+By \eqref{extra}, $C\le Q^{2/3}$ and $y_t\le.58$, the recovery
+error is at most
+\[
+ 4q^9(\sqrt{aC/P}+q^6ah/P)
+ \le4q^9(Q^{-.088}+q^6 Q^{-.0026})<1
+\]
+using \eqref{spacing}. Thus the second input norm is recovered.
+The comparisons in Sections 3--4 send that column down to the
+preceding selected field. Only now do we clear its odd denominators
+by the shift and recover the first input. Its descent and the
+mixed inner products follow as in the cited proof.
+For the output squared norm use the common deficit bound to get
+\[
+ ah\|g\|_\infty\le2q^3(ahq^{12}+PC/h)
+ \le 2q^{-85} Q^{2/3}(P^{y_t}+P^{1-y_t})\le H_t
+\]
+on choosing $r$ sufficiently late for $\kappa$.
+This closes the induction simultaneously for all row subsets.
+
+At the two auxiliary levels of \cite[\S3]{prev} use
+$(a,\lambda)=(a_2,a_1),(1,a_2)$ in succession, with $q,Q,P,W$
+redefined each time. Here $a\lambda\mid q$, $\lambda\mid W$,
+$(a,W)=1$, and $aW\le q^{.01}Q^{.99}$ by normalization above
+the last main level. For $R=\max(1,a\lambda\|g\|_\infty)\le q$
+the short shift $c$ of that paper satisfies
+\[
+ R|c^2-PW|/(\lambda P)\le 3qQ^{.6-\ra/2}<1,\qquad
+ 4P(aW)q/(PQ)\le4q^{1.01}Q^{-.01}<1/16 .
+\]
+These are the two size checks in the multiplier proof.
+Existence of the shift uses only the prime divisors of $W$.
+All intervening $P_v>4q$ for large $q$, and the last bound
+also excludes any higher level for the integral output.
+All representation bijections at every row count therefore hold.
+The independent radicals give degree $D$ and belong to $K_*$.
+The positive full path, the sign-character argument and the choice
+of successive disjoint ranges for distinct fields are unchanged
+from \cite[\S7]{prev}.
+\end{proof}
+
+\section{What the new exponent adds}
+For a simple example take $\alpha=100/69$ and choose successively
+new odd primes $P_i$ in $(Q_{i-1}^\alpha,4Q_{i-1}^\alpha]$
+after a large initial prime, by \cite[\S8]{prev}.
+One can take $w_i=P_i$ or include any old primes.
+For any prefix product $U$ in another presentation take the first
+original prime $P_k$ missing from $U$. The word $w_k$ uses at most
+$4U^\alpha$ outside $U$. In any expansion of this word in the other
+presentation, the last generator used is beyond the prefix.
+Every prime introduced at its step occurs in the outside part of $w_k$. Consequently no presentation eventually
+achieves a higher fixed power even up to a constant factor.
+To separate further criteria one can use the seven-prime example
+of \cite{examples} at this same exponent. These examples do not
+give an optimality result. The near-quadratic bound for selectable
+subfields of an arbitrary prescribed infinite real multiquadratic
+field remains open in this project.
+
+\section*{Why the numerical distinctions matter}
+Three features of the proof can be checked separately.
+First, at the close end of the first-step table one has
+\[
+ \frac{100}{69}\left(1-\frac{59}{150}\right)=\frac{182}{207},
+ \qquad
+ \ra\left(1-\frac{59}{150}\right)-\frac{182}{207}
+ =-\frac{1183}{25875000}.
+\]
+Thus replacing \eqref{hyp} by the weaker eventual ratio $\ra$
+in that table would spoil the comparison. Keeping a coefficient
+$\eta$ depending on $\kappa$ is harmless because arbitrarily
+late starting levels are available.
+
+Second, an upper bound of $1/2$ for the mean alone does not supply
+a sufficiently small old weight. For example, with all four old
+weights equal to $1/2$ and one new weight $2/3$, every translation
+leaves one position with $1/2+\ra(2/3)>\ra$. Maintaining the
+minimum in \eqref{inv} changes the margin to
+$\ra/3-.483=1/15000$.
+
+Finally, the two terms in the recovery estimate use different
+information. With the common exponent $2/3$ in place of $.606$,
+the gain for $ah/P$ at $y_t=.58$ would be
+$.42\ra-2/3<0$. With the last translation it is
+$.42\ra-.606=333/125000$. The common bound with its absolute
+deficit is still used for the norm of the next output, where
+the term $PC/h$ contains the other denominator. These comparisons describe the limits of the displayed estimates.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{prev} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-square-boundary-v1/infinite-multiquadratic/papers/mq-square-boundary/mq-square-boundary.pdf}{\emph{Long sums of squares under a three-halves growth condition on multiquadratic towers}},
+version \texttt{mq-square-boundary-v1}, 2026.
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}},
+version \texttt{mq-exact-length-v1}, 2026.
+\bibitem{examples} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-square-boundary-v1/infinite-multiquadratic/research/open-directions/mq-critical-examples.md}{\emph{Multiquadratic fields with prescribed growth exponent}},
+version \texttt{mq-square-boundary-v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

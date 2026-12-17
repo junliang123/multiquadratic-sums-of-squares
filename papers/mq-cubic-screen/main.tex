@@ -1,0 +1,654 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Two congruences for integral sums of squares along prescribed multiquadratic directions}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\geo}{H_{\rm geo}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.17}
+\raggedbottom
+\title[Two congruences for sums of squares]{Two congruences for integral sums of squares\\ along prescribed multiquadratic directions}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. Neither the arguments nor the separate quantitative matrix input have received independent peer review or formal verification.}
+\begin{document}
+\begin{abstract}
+A second congruence controls denominators in the recovery of
+integral Gram representations. It enlarges the determinant of a
+three-dimensional lattice by the product of the remaining primes.
+We give a short-interval estimate using quantitative nondivergence
+and lower a sufficient growth exponent for prescribed blocks from
+$9/2$ to $\sqrt2$, with strict inequality in both statements.
+The representations may be tested in the maximal real multiquadratic
+field. A finite certificate gives a sum of length three in a specified
+quadratic field, independently of the asymptotic matrix input.
+\end{abstract}
+\maketitle
+
+\section{The prescribed directions}
+
+Put $\Omega=\Q(\sqrt n:n\ge1)$. For any totally real algebraic field
+$F$ let $\ell_F$ count the least number of integral squares in a
+representation. Write $P(\OO_F)$ for the supremum of finite lengths.
+We identify representations up to signs, order and zero terms.
+
+Consider disjoint finite blocks of odd primes. In each block choose
+an order $q_1,\ldots,q_r$ and write $Q_j=q_1\cdots q_j$, $Q_0=1$,
+$w_i=Q_r$, where $i$ indexes the blocks. Suppose $q_1\to\infty$,
+$r=r_i\ge2$ may grow arbitrarily, and $w_i\equiv1\bmod4$.
+
+\begin{thm}\label{main}
+Assume the matrix input below. Suppose that for some fixed
+$\alpha>\sqrt2$ one has
+\begin{equation}\label{power}
+                     q_j>Q_{j-1}^{\alpha}\qquad(2\le j\le r).
+\end{equation}
+For every sufficiently large $D=2^d$, choose $d$ of the prescribed
+$\sqrt{w_i}$ to generate a degree-$D$ field $F$. The choice can
+be made in infinitely many ways giving distinct fields, each with
+\[
+                    n(D)=\left\lfloor
+           e^{-10^7}D^2/(2\log^2D)\right\rfloor
+\]
+nonzero algebraic integers $y_j$ such that every
+$S_I=\sum_{j\in I} y_j^2$ admits only its given integral
+representation over $\Omega$. In particular,
+\[
+   \ell_F(S_I)=\ell_\Omega(S_I)=|I|,\qquad
+                    P(\OO_F)\gg D^2/\log^2 D .
+\]
+The traces are distinct, and any nonempty finite product of
+nonzero differences of the $S_I$ is completely normal in $F/\Q$.
+Thus its relative conjugates form a basis over every intermediate
+field. Factors may repeat.
+\end{thm}
+
+The more general sufficient conditions are
+\begin{equation}\label{block}
+ \sum_{j<r}\left(\frac{8^{j-1} Q_{j-1}}{q_j}\right)^{1/6}\to0,
+       \qquad \frac{q_r}{4^{r-2}Q_{r-2}Q_{r-1}}\to\infty .
+\end{equation}
+For $r=2$ it suffices that $q_2/q_1\to\infty$.
+For $r=3$ it suffices that $q_2/q_1$ and $q_3/(q_1^2 q_2)$
+both tend to infinity. The field for the competitors contains
+each prime radical separately, whereas the chosen field uses
+only whole blocks. The earlier bound in \cite{descent} required
+a fixed exponent greater than $9/2$ in its example.
+
+The quantitative input from \cite{gram}, Section 1, asserts that
+for every sufficiently large $m$ there is an integer matrix with
+$m$ columns and $n(m)$ rows whose row subsets have distinct Gram
+matrices, each uniquely represented over all totally real integer
+rings up to row signs, order and zero rows. Our argument transfers
+any matrix with these properties, using its actual row count.
+
+\section{A lattice estimate uniform in the coefficient field}
+
+Let $A,d_0$ be positive integers with $d_0\mid A$, and put $V_0=A d_0$.
+For each integer $t$ consider the conditions
+\begin{equation}\label{two}
+          u+2tv+t^2 f\equiv0\pmod A,\qquad
+                           v+t f\equiv0\pmod {d_0}
+\end{equation}
+on a nonzero triple of totally real algebraic integers, each
+coordinate bounded in absolute value by $M$ at every embedding.
+Congruences mean membership in the indicated principal ideals.
+The field can change at each point. Set
+\[
+ U_x=\begin{pmatrix}1&2x&x^2\\0&1&x\\0&0&1\end{pmatrix},\qquad
+       D_0=\operatorname{diag}(A,d_0,1),\qquad
+       \Gamma_x=U_{-x}D_0\Z^3 .
+\]
+
+\begin{lemma}\label{short}
+A solution of \eqref{two} gives a nonzero vector in $\Gamma_t$
+of Euclidean length at most $3M$.
+\end{lemma}
+\begin{proof}
+Take a shortest vector of the lattice and project orthogonally
+to its complement. The vector is primitive, so it extends to a
+basis and the projection is a lattice. Iteration and lifting give
+a basis $g_1,g_2,g_3$ with Gram--Schmidt lengths $h_j$ satisfying
+\begin{equation}\label{ratio}
+                    h_{j+1}^2\ge3h_j^2/4 .
+\end{equation}
+Indeed, at the relevant stage one can reduce the component along
+the current shortest vector to at most $h_j/2$ before comparing
+lengths.
+
+The coefficients of the algebraic triple on the original columns of
+$U_{-t}D_0$ are algebraic integers by \eqref{two}. This property
+persists under unimodular change to the basis $g_j$. The last
+nonzero coefficient has absolute value at least one in some
+embedding. Projecting off the earlier vectors in this embedding
+gives $h_j\le\sqrt3 M$ for that index $j$. Hence
+$h_1\le4M/\sqrt3$.
+\end{proof}
+
+The lemma needs no sign condition. A strengthened statement
+preserving positive semidefiniteness when $V_0>2M^3$ is given
+in the accompanying note \cite{lattice}.
+
+\begin{thm}\label{interval}
+For every real interval of length $T\ge1$ the number of integers
+$t$ admitting a solution of \eqref{two} is at most
+\begin{equation}\label{bound}
+       C T\sqrt{M/R},\qquad R=\min(T^2,\sqrt{d_0}\,T,V_0^{1/3}).
+\end{equation}
+This bounds even the number of positions with a lattice vector
+as in Lemma~\ref{short}. In a complete period of length $A$, the
+fraction of positions having no positive definite integer solution
+with $0<u,f\le M$ and $v^2<uf$ is at most
+\begin{equation}\label{reverse}
+                         C'(V_0/M^3)^{1/6}.
+\end{equation}
+Both constants are absolute.
+\end{thm}
+
+We use the quantitative nondivergence method of Kleinbock and
+Margulis \cite[Theorem 5.2]{km}. We give a self-contained proof
+with two interval coverings in the dimension needed here.
+
+\subsection*{Bounds in each rank}
+On a closed interval $I$ of length $T$ move the entire lattice by
+$U_{-x}$. Take all lines and planes spanned by lattice vectors
+at the start and move them with the lattice. Use the full lattice
+intersection in each subspace. Length on a line means the length
+of its primitive generator. Area in a plane means the norm of
+the exterior product of a lattice basis of that intersection.
+
+An initial vector $(Aa,d_0 c,f)$ has moving first coordinate
+$Aa-2xd_0 c+x^2 f$. For $f\ne0$ its supremum in absolute value is
+at least $T^2/8$, by the second difference at the endpoints and
+midpoint. For $f=0$ and $c\ne0$ the lower bound is $d_0 T$,
+and otherwise it is $A$ for a nonzero vector.
+In coordinates $(12,13,23)$ an initial exterior product has
+the form $(A d_0 a,A c,d_0 f)$ for another integer triple.
+The first coordinate becomes $A d_0 a-x A c+x^2 d_0 f$.
+The three corresponding bounds are
+$d_0 T^2/8,AT/2,A d_0$. We have $R\le A$ and $R^2\le AT$,
+the latter by splitting at $T=A^{1/3}$.
+Thus with $r_0=R/8$ every line reaches length at least $r_0$,
+every plane reaches area at least $r_0^2$, and the full lattice
+has volume at least $r_0^3$.
+
+\subsection*{Two coverings}
+Normalize line lengths by $r_0$ and plane areas by $r_0^2$.
+Each resulting function $F$ is the norm of a vector polynomial
+of degree at most two. On any closed subinterval $J$ on which
+$\sup F\ge1$ one has, for $0<\delta<1$,
+\begin{equation}\label{sub}
+       |\{x\in J:F(x)\le\delta\}|\le8\sqrt\delta\,|J|.
+\end{equation}
+Project onto a maximizing unit direction. If the sublevel set
+has positive length $m$, choose three points in it separated
+by at least $m/3$ using its endpoints and a point bisecting its
+measure. Interpolation gives $1\le3\delta(3|J|/m)^2$.
+
+Only finitely many functions ever take a value at most one on
+$I$, by discreteness in both exterior powers and bounded inverse
+operators. Call a point bad if some normalized line length is at
+most $\delta$. For any incident line and plane with normalized
+values at most one at a bad point, one of the two values is at
+most $\delta$. Indeed, the bad line must be in the plane by
+the lower bound on volume. If it differs from the given line,
+their two generators span a sublattice of normalized area at most
+$\delta$, so the full plane intersection has at most that area.
+
+At a bad point $x$ choose a function $F$ maximizing the distance
+to its set $\{F\ge1\}$ in $I$. Every such set is nonempty.
+Write $r>0$ for the maximum distance and $J=I\cap[x-r,x+r]$.
+Then $F\le1$ on $J$, its maximum is one, and every other function
+also reaches at least one somewhere on $J$. Using relative
+interiors, take a finite subcover of the compact bad set and
+remove redundant intervals. The multiplicity is at most two
+up to endpoints, since among three intervals through a point the
+two extreme ones cover the third.
+
+On each $J$ first count $\{F\le\delta\}$ by \eqref{sub}.
+If $F$ is a line, any remaining bad point has an incident plane
+of normalized area at most $\delta$, obtained using the bad line.
+If $F$ is a plane the bad line lies in it. Restrict to functions
+of the other rank incident to $F$. Cover the compact set where
+at least one of them is at most $\delta$ by the same maximum
+distance rule, now in $J$. On each of the resulting subintervals
+the chosen function $G$ has maximum one and both $F,G\le1$.
+All bad points still uncounted there satisfy $G\le\delta$ by
+the incidence argument. A second use of \eqref{sub}, with both
+multiplicities at most two, bounds total bad length by
+$48\sqrt\delta\,|I|$.
+
+Thicken each counted integer to a unit interval about it.
+Since $U_x U_y=U_{x+y}$ and $\|U_x\|\le3$ for $|x|\le1/2$,
+each such interval has a vector of length at most $9M$ at every
+point. The enlarged interval has length at most $2T$, retaining
+the same lower bounds. Use $\delta=9M/r_0$ or count all integers
+if $\delta\ge1$. This proves \eqref{bound}.
+
+\subsection*{The dual estimate}
+Suppose $h_3\le M/10$ in \eqref{ratio}. Rounding the target
+$(M/2,0,M/2)$ in reverse Gram--Schmidt order gives a lattice point
+at distance at most $\sqrt{h_1^2+h_2^2+h_3^2}/2<M/4$,
+hence a positive definite solution within the box. Otherwise the
+dual lattice has a vector of length $1/h_3<10/M$, perpendicular
+to the first two basis vectors with pairing one against the third.
+
+Repeat the covering proof for $U_x^{\mathsf T}D_0^{-1}\Z^3$
+on an interval of length $A$. Dual line lengths and plane areas
+are the corresponding primal plane areas and line lengths divided
+by $V_0$, by extending primitive sublattice bases to full bases.
+The primal suprema are at least $V_0/8$ for area and $A/8$ for
+length. Thus the dual normalization may use $V_0^{-1/3}/8$,
+since $d_0\le V_0^{2/3}$. All degrees and local operator bounds
+are unchanged. This proves \eqref{reverse}.
+
+Consequently the density transition is at $M^3$ comparable to
+$A d_0$ for these abstract congruences. In particular $d_0=1$
+gives the cubic scale for one congruence, with no primality
+restriction. The notes \cite{density,composite} give further
+estimates including coverage of all positions and counts with
+multiplicities for squarefree moduli.
+
+\section{Why the second congruence is available}
+
+We give the transfer in the setting of \cite{descent}.
+Let $V$ be an infinite binary space of positive squarefree integers
+under symmetric difference. Put $K=\Q(\sqrt a:a\in V)$, fix any
+finite-index subfield $K_*$ and allow a totally real field $B$
+whose finite subfields are unramified at the odd primes used by $V$.
+Take disjoint finite blocks of such odd primes, each supporting a
+nonempty word $w=w_i$ with $w_i F_0\in V$ for a fixed squarefree
+$F_0$ disjoint from all blocks.
+
+The label of a prime $p$ is the functional
+$\tau_p(a)=\mathbf1_{p\mid a}$, acting by its sign on $\sqrt a$.
+At each step removing a nonzero label means passing to its fixed
+field and taking the quotient of the label space by its line.
+Equal labels are grouped anew. A zero label means unramifiedness
+at that prime. Indeed one may temporarily adjoin $\sqrt2$ and
+all prime radicals outside the block used by $V$ to $B$.
+This auxiliary field is unramified in the block, so the projected
+classes retain their independence by odd valuations. For a prime
+of current label $\rho\ne0$, the $\rho$-fixed part omits that prime
+in its expansion. Nonzero anti-invariant elements have valuation
+in $\Z+1/2$ by division by its prime radical. Normalize $v_p(p)=1$.
+
+We recall the order of choices.
+\begin{enumerate}
+\item Optionally remove classes of value zero on $wF_0$.
+Write $G_0$ for the product of the primes in each such class.
+\item Use a class $\tau$ of value one with product $J$, put
+$a_0=w/J$, and remove $\tau$.
+\item The active product $a$ consists of the primes of $w$
+whose current labels are nonzero. Initially $a=a_0$.
+Choose a class $\rho$ with products $L,G$ inside and outside $w$
+respectively, using only primes of the block. Set $b=a/L$.
+Removing $\rho$ changes $a$ to $b$. Continue until $a=1$.
+Each step here is designated ordinary or screened.
+\end{enumerate}
+At a screened step choose any $d_0\mid b$. Let $\mathcal H$ be
+the group generated by the current labels of primes dividing
+$d_0$, and $\kappa=|\mathcal H|\le2^{\omega(d_0)}$. Put
+\[
+ H_\rho=\kappa b/G,\quad C_\rho=\sqrt{H_\rho}+H_\rho/\sqrt{d_0},
+ \qquad E_i=\left(1+\sum_{\rm screened}\sqrt{C_\rho}\right)^2 .
+\]
+Empty products are one, empty sums zero and empty minima infinite.
+
+\begin{thm}\label{general}
+Suppose the choices can be made with
+\begin{equation}\label{test}
+\begin{aligned}
+  \min_{\rm optional}\frac{G_0}{E_i\sqrt w}&\to\infty,
+  &\frac{J}{a_0E_i^2}&\to\infty,\\
+  \min_{\rm ordinary}\frac{G}{b}&\to\infty,
+  &\sum_{\rm screened}\left(\frac{H_\rho^3}{bL d_0}\right)^{1/6}
+       &\to0 .
+\end{aligned}
+\end{equation}
+The conclusions of Theorem~\ref{main} hold with $F\subseteq K_*$
+and competitors in $BK$. Use $n(D)$ if infinitely many $w_i$
+satisfy both $w_i\equiv1\bmod4$ and $\sqrt{w_i}\in K_*$.
+Otherwise use $n(D/2)$ and multiply each selected radical by the
+same compensating radical.
+\end{thm}
+
+\subsection*{The input to a screening step}
+For clarity we recall the recovery argument of \cite{descent}.
+Use $W=1$ in the first case of Theorem~\ref{general}.
+Otherwise choose an infinite subsequence with common residue
+modulo four and common character of $\sqrt{w_iF_0}$ on
+$\Gal(K/K_*)$. Take $W$ equal to one earlier $w_j$.
+Then $w_iW\equiv1\bmod4$ and $\sqrt{w_iW}\in K_*$.
+We need no assumption that $\sqrt W\in K$.
+
+Call a vector type $T$ when every entry $x$ satisfies $Tx^2$
+integral. A local estimate is useful. Suppose a vector $V'$ of
+type $TL$ has squared norm $g$ fixed by $\rho$, and $Tg$ is
+integral, where $T$ is odd squarefree and prime to $LG$.
+Write $V'_\pm=(V'\pm\rho V')/2$. Then
+\[
+      (2T/G)V'_-\cdot V'_-\ \text{ is integral},\qquad
+      V'_-\ne0\ \Longrightarrow\ G\le2T\geo(g),
+\]
+where $\geo$ is the geometric mean of the absolute conjugates.
+At $L$ the positive part is integral by unramifiedness and the two
+parts are orthogonal. At $G$ both factors of each square have at
+least half a valuation. At two use
+$2V'_-\cdot V'_-=g-V'\cdot\rho V'$. At every real place
+$V'_-\cdot V'_-\le g$, proving the estimate.
+
+Fix $S\in\{1,W\}$, $S'=W/S$, and prescribed columns $X,Z$ of
+types $S,S'$ in $BK$, fixed by all signs in the new block.
+Assume squared norms bounded by $N\ge1$ at every embedding.
+Merge them by
+\[
+ z=\sqrt{wW}/S,\qquad Y=X+(s+z/2)Z,\qquad
+                  0<s-z_+/2\le C E_i ,
+\]
+where $z_+$ is the positive value, $2s$ is a positive odd
+multiple of $W$ and $C$ is fixed before taking a late block.
+Then $Y$ has type $S$, by the valuations at $W$ and the
+integral trace and norm of $s+z/2$ at two.
+
+For any type-$S$ competitor $Y'$ of equal squared norm over $BK$
+allow any finite number of entries. The target is fixed by
+every optional sign. The two branches have norms bounded by
+$(1+z_++CE_i)\sqrt N$ and $(1+CE_i)\sqrt N$, hence
+$\geo(Y\cdot Y)\ll_{N,W,C} E_i\sqrt w$. The local estimate
+with $L=1$ removes all optional signs by \eqref{test}. Set
+\[
+ U=(Y'+\tau Y')/2,\qquad A'=(Y'-\tau Y')/z,\qquad R'=U-sA'.
+\]
+These vectors are fixed by $\tau$. At $J$ unramifiedness removes
+the possible half-valuation loss of $A'$. At primes dividing $W$,
+$v_p(z)=1/2-\mathbf1_{p\mid S}$ switches the types. At two use
+$R'=Y'-(s+z/2)A'$. Thus $A',R'$ have types $a_0 S',a_0 S$.
+
+At every embedding the norms of $U\pm(z_+/2)A'$ equal those
+of $X+(s\pm z_+/2)Z$. The triangle inequality on the smaller
+branch gives $z_+|\|A'\|-\|Z\||\le2(1+CE_i)\sqrt N$.
+The algebraic integer $a_0W(Z\cdot Z-A'\cdot A')$ has all
+absolute conjugates $\ll_{N,W,C}E_i\sqrt{a_0/J}=o(1)$.
+It vanishes, and comparing both branches gives
+\begin{equation}\label{gram}
+ R'\cdot R'=X\cdot X,\quad R'\cdot A'=X\cdot Z,\quad A'\cdot A'=Z\cdot Z.
+\end{equation}
+
+\subsection*{Using the remaining primes}
+Suppose $R',A'$ have reached types $aS,aS'$ in the current
+fixed field. For an ordinary step the local estimate applies with
+$T=bS,bS'$ and $G/b>2WN$, hence both vectors are fixed by $\rho$.
+At a screened step suppose at least one moves. Form
+\[
+  (\xi,\eta,\zeta)=\frac{4Wb}{G}
+   (R'_-\cdot R'_-,R'_-\cdot A'_-,A'_-\cdot A'_-).
+\]
+All three entries are integral. At $L$ the positive parts are
+integral. By \eqref{gram} each product of the negative parts is
+the prescribed product minus that of the positive parts, because
+the prescribed product is fixed. At $G$ the anti-invariant
+factors each contribute half a valuation. At two the factor four
+suffices. The real bounds are $4WN b/G$ by orthogonal splitting,
+and $\xi+\zeta$ is totally positive.
+
+The extra information comes from both products
+\[
+ \begin{aligned}
+   \xi+2s\eta+s^2\zeta&=(4Wb/G)\, U_-\cdot U_-,\\
+   \eta+s\zeta&=(4Wb/G)\, U_-\cdot A'_- .
+ \end{aligned}
+\]
+The first is locally divisible by $bL$, since $U$ is integral
+there and $U_-$ gains half a valuation at $L$. At every prime
+above $p\mid b$ the second has valuation at least $1/2$.
+Use the unnormalized sum $\mathcal T=\sum_{\sigma\in\mathcal H}\sigma$.
+The half-step lower bound holds at all places above each such
+prime and survives summation. For $p\mid d_0$ the sum belongs
+to the fixed field of the sign at $p$, unramified there, so the
+valuation is at least one. Consequently \eqref{two} holds with
+\begin{equation}\label{data}
+ t=2s,\quad (u,v,f)=\mathcal T(4\xi,2\eta,\zeta),\quad
+                   A=bL,\qquad M=16WN H_\rho .
+\end{equation}
+The dyadic factors clear the denominators at two. The trace of
+the positive diagonal sum cannot vanish. Even $d_0=1$ retains
+the full modulus $bL$ for the quadratic condition.
+
+\subsection*{Choosing the shifts and completing the transfer}
+By \eqref{bound} and \eqref{data}, the fraction lost at this step,
+measured per unit length in an interval of shifts $s$ of length
+$T\ge1$, is at most a constant depending only on $N,W$ times
+\begin{equation}\label{cost}
+ \frac{\sqrt{H_\rho}}{T}
+     +\sqrt{\frac{H_\rho}{\sqrt{d_0}\,T}}
+     +\left(\frac{H_\rho^3}{bL d_0}\right)^{1/6}.
+\end{equation}
+Only one witness per position is needed, including the union
+over row subsets and all possible competitors. At each retained
+position the two fixed vectors lose the denominator $L$ by
+unramifiedness. With $T=C_2 E_i$ the first two sums are bounded
+by $1/C_2$ and $1/\sqrt{C_2}$ respectively. The third tends to
+zero. Take $C_2$ large enough for the grid of spacing $W$,
+which has at least $T/W-1$ positions. For at most $D$ pairs,
+order $z_+$ nonincreasingly and allocate increasing positive
+offset intervals, with first left endpoint and gaps exceeding
+$8WN$. This fixes $C$ before taking the block.
+
+For two pairs $\nu<\mu$ write $\alpha',\beta,\gamma,\delta$
+for the changes in the four cross products $XX,ZX,XZ,ZZ$.
+They are fixed by $\tau$, bounded by $2N$ and integral after
+multiplication by $W$. Set $h=z_\mu/z_\nu\in\Q\cap(0,1]$.
+The moving part gives $\beta+h\gamma+(s_\mu+hs_\nu)\delta=0$,
+forcing $\delta=0$ by the norm. The fixed part then gives
+$\alpha'+(s_\mu-hs_\nu)\gamma=0$. Since $s_\mu-hs_\nu>8WN$,
+all four changes vanish.
+
+We recall the last step from \cite{descent}. Make an integral
+unimodular column change so that every nonzero subset Gram
+difference has all entries strictly of one sign. Take a vector
+$v$ with first coordinate one avoiding the finitely many difference
+quadrics, and use columns $v,Mv+e_2,\ldots,Mv+e_m$ for sufficiently
+large integral $M$. Such $v$ exists by homogeneity and the
+nonvanishing of a nonzero polynomial somewhere on the integer grid.
+Label the $D$ slots by $d$ bits with type one at even weight and
+type $W$ at odd weight. For $W=1$ fill all slots, and otherwise
+put input columns at the even positions and one copy of each
+at odd positions. Merge zero with one at each bit in turn.
+At each round fix $N$ for all prescribed row subsets before
+choosing a late block outside earlier supports. The final column
+is integral. Reverse each merge from an arbitrary competitor.
+All Gram products are preserved, so at the leaves each copy
+equals its integral original by zero squared difference.
+Matrix uniqueness and rowwise reconstruction give scalar
+uniqueness, and no nonzero row disappears.
+
+The selected roots are independent by their new primes.
+Avoiding primes ramified in finitely many earlier fields produces
+a different field. In the product basis of the positive roots
+all path coefficients are nonnegative, and the path using second
+columns throughout has every coordinate positive. Hence every
+nonzero subset difference has all coordinates strictly of one sign.
+This separates traces by the constant term and persists for products.
+Every character of any subgroup of signs extends to the whole
+group and its projection retains a nonempty set of terms. These
+nonzero projections are independent over the fixed field and
+lie in the relative conjugate span. This proves complete normality
+and Theorem~\ref{general}.
+
+\section{Application to the maximal ambient field}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In $\Omega$ all prime labels are independent. Use $J=q_r$ and
+no optional steps. Screen the other primes in descending order.
+For $q_j$ take
+\[
+ L=q_j,\qquad b=Q_{j-1},\qquad G=1,\qquad
+                         d_0=b,\qquad\kappa=2^{j-1}.
+\]
+The last sum in \eqref{test} is the first sum in \eqref{block}.
+We have $C_\rho\le2^j\sqrt{Q_{j-1}}$. Geometric summation gives
+$E_i\ll2^{r-2}\sqrt{Q_{r-2}}$, so the last ratio in
+\eqref{block} suffices. We may also place $F$ in a given
+finite-index subfield of $\Q(\sqrt{w_i}:i\ge1)$ by performing
+the character selection there, using $n(D/2)$ if necessary.
+All reverse steps still take place in $\Omega$.
+
+Under \eqref{power} the sum in \eqref{block} is bounded by
+\[
+ q_1^{-1/6}+\sum_{j\ge2}
+       8^{(j-1)/6}q_1^{-(\alpha-1)(1+\alpha)^{j-2}/6}=o(1).
+\]
+The final ratio tends to infinity for $r=2$. For $r\ge3$ it exceeds
+$4^{-(r-2)}Q_{r-2}^{\alpha^2-2}$, which diverges uniformly
+since $Q_j>Q_{j-1}^{1+\alpha}$ for $j\ge2$ and $\alpha^2>2$.
+\end{proof}
+
+For comparison, retaining only the original quadratic condition
+modulo $L$ in \cite{descent} gives $A=L,d_0=1$ and $M\ll_{N,W} b$.
+The costs from \eqref{bound} are $O(\sqrt{b/T}+(b^3/L)^{1/6})$.
+Using the full quadratic modulus $bL$ changes the last term to
+$(b^2/L)^{1/6}$. In both cases the offset scale
+$(1+\sum_{j<r}\sqrt{Q_{j-1}})^2\ll Q_{r-2}$ suffices for the interval
+term. These give sufficient exponents $>3$ and $>2$, respectively.
+It is the extra linear congruence that gives \eqref{power}.
+
+\section{An obstruction for the method at the endpoint}
+
+For integer $m$ and $\delta=t-mA$ the positive semidefinite
+triple $(\delta^2,-\delta,1)$ satisfies \eqref{two}, since the
+two expressions are $(mA)^2$ and $mA$. Thus a whole interval at
+the scale $\sqrt M$ can fail to be excluded by the congruences.
+
+We align this interval with the target shift in the following
+three-label construction. Each label can be a squarefree product
+of primes moving together. Only the first label is required to be
+a single prime. Take pairwise coprime labels $b,L,J$ of residue
+one modulo four and generate the field by their three independent
+radicals in each block. Use disjoint blocks and $w=bLJ$.
+We can arrange simultaneously
+\begin{equation}\label{end}
+             L>b^{\sqrt2},\qquad J>(bL)^{\sqrt2},
+             \qquad J\asymp b^2 L,\qquad
+                    0<\sqrt w-m b L<\sqrt b/60 .
+\end{equation}
+
+Indeed fix $P$ equal to four times the product of the old odd
+primes and all odd primes up to a large fixed cutoff $M_0$, without
+repetitions. Take a sufficiently large prime $b\equiv1\bmod4$,
+write $X=b^{\sqrt2}$, and take $m\equiv1\bmod P$ in
+$[3\sqrt b,4\sqrt b]$. Use
+\[
+ 2X<L<3X,\quad L\equiv1\bmod P,\qquad
+ 1\le h\le b/10,\quad h\equiv0\bmod P,\qquad J=bm^2 L+h.
+\]
+Then $m^2>(3bX)^{\sqrt2-1}$, and the difference in \eqref{end}
+is at most $h/(2m)$.
+
+There are $\asymp_P Xb$ pairs. Discard $b\mid L$, a fraction
+$o(1)$. The square divisors $p^2\mid L$ and shared primes of $L,h$
+each cost a fraction at most $1/M_0+o(1)$, using the bounds
+$1/p^2+O_P(1/X)$ up to $\sqrt{3X}$ and
+$(1/p+O_P(1/X))(1/p+O_P(1/b))$ up to $b/10$.
+For $p\le X$ prime to $bmP$, fixing $h$ excludes one residue
+of $L$ modulo $p^2$ if we require $p^2\nmid J$. This costs
+at most $1/M_0+o(1)$ in total, since $\pi(X)=o(X)$.
+The latter follows by bounding the product of primes in
+$(n,2n]$ by $4^n$ using the central binomial coefficient.
+For $p\mid m$ exclude $p^2\mid h$, with the same bound as
+$m=O(\sqrt b)$. Primes dividing $bP$ cannot divide $J$.
+Finally all values of $J$ are distinct and $O(b^2X)$. For
+$p>X$ the number of excluded integers is
+$O(b^2 X\sum_{n>X}n^{-2})=O(b^2)=o_P(Xb)$.
+This proves the construction.
+
+Here $A=bL$. Any scale $E$ satisfying $J/(bL E^2)\to\infty$
+has $E=o(\sqrt b)$. Thus every odd $t$ with
+$|t-\sqrt w|\le CE$ for fixed $C$ has $|\delta|<\sqrt b/2$
+eventually. Even twice the displayed triple is within height
+$b$ and satisfies both conditions with $d_0=b$. This obstructs
+a method that rejects every such witness. We have not constructed
+alternative integral representations from these triples, proved
+an optimal exponent for fields, or required three individual
+primes in this infinite family.
+
+\section{A finite certificate over a quadratic field}
+
+Let
+\[
+ p=65557\cdot2^{96}+1,\qquad q=65549\cdot2^{147}+1,\qquad
+                        J=65713\cdot2^{384}+1 .
+\]
+Set $w=pqJ$, let $t$ be the smallest odd integer above $\sqrt w$,
+and set $y=(t+\sqrt w)/2$. The three integers of $\Q(\sqrt w)$
+\[
+                        1+y,\qquad 2+3y,\qquad 3+4y
+\]
+give unique representations of all their subset sums of squares
+over $\Omega$. In particular the full sum has length three.
+The growth exponents lie strictly between $10/7$ and $3/2$.
+
+For the matrix input start with rows $(1,0),(0,1),(1,1)$.
+Each singleton has a unit coordinate and any two rows form a
+unimodular matrix. A totally real integral column of squared norm
+one must be a signed coordinate vector. For all three rows the
+column norms squared are two and the dot product is one.
+Each nonzero entry contributes at least one to the mean of
+the conjugate squares by the norm. Thus each column has either
+two entries $\pm1$ or a single entry $\pm\sqrt2$. The dot product
+forces the former case, with supports intersecting at one position
+with matching signs. This proves uniqueness for every subset.
+Right multiplication by the unimodular matrix with rows $(1,1)$
+and $(2,3)$ gives the stated input, with $N=26$.
+
+The certificate \cite{certificate} records the following integer
+checks. Each $n=1+c2^k$ above satisfies
+$3^{(n-1)/2}\equiv-1\bmod n$ and $2^{2k}>n$. Every prime factor
+is one modulo $2^k$ by multiplicative order, proving primality.
+We have $p^{10}<q^7$, $(pq)^{10}<J^7$, $q^2<p^3$ and $J^2<(pq)^3$.
+Use $W=S=1$, $s=t/2$, so the offset is less than one.
+Since $J>(18N)^2pq$, the two-branch estimate gives
+$|pq(Z\cdot Z-A'\cdot A')|<1$ at every embedding. Indeed the
+smaller branch is at most $2\sqrt N$, so
+$\sqrt w|\|A'\|-\|Z\||\le4\sqrt N$ and $\|A'\|\le2\sqrt N$.
+
+For the two steps $(b,L,d_0,\kappa)=(p,q,p,2),(1,p,1,1)$, the
+records give bases of $\Gamma_t$ for $A=bL$. Verify both congruences
+on the rows and the absolute determinant $A d_0$. If $D_j$ is the
+Gram determinant of the first $j$ rows, starting at $D_0=1$,
+the three ratios $D_j/D_{j-1}$ all exceed $(3M)^2$, with
+$M=16N\kappa b$. The least Gram--Schmidt lengths exceed $43$
+and $78\,995\,878$ times $3M$, respectively. Projecting onto
+the last nonzero direction of any integral combination proves
+that no short vector exists. This verifies both steps regardless
+of the basis search algorithm. Reversing the single merge proves
+the assertion independently of the asymptotic matrix input.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{km} D. Y. Kleinbock and G. A. Margulis,
+\href{https://arxiv.org/pdf/math/9810036}{\emph{Flows on homogeneous spaces and Diophantine approximation on manifolds}},
+Ann. of Math. (2) 148 (1998), 339--360, Theorem 5.2.
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}, Section 1.
+\bibitem{descent} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-gram-descent-v1/infinite-multiquadratic/papers/mq-gram-descent/mq-gram-descent.pdf}{\emph{Gram descent and quadratic congruences for sums of squares in multiquadratic fields}}.
+\bibitem{lattice} Accompanying note,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-cubic-screen-v1/infinite-multiquadratic/audits/mq-cubic-screen/lattice.md}{\emph{Integral witnesses and positive semidefiniteness}}.
+\bibitem{density} Accompanying note,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-cubic-screen-v1/infinite-multiquadratic/research/open-directions/mq-cubic-density.md}{\emph{Density and full coverage for one congruence}}.
+\bibitem{composite} Accompanying note,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-cubic-screen-v1/infinite-multiquadratic/research/open-directions/mq-cubic-composite.md}{\emph{Counting roots for squarefree moduli}}.
+\bibitem{certificate} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-cubic-screen-v1/infinite-multiquadratic/verification/mq-cubic-screen/transfer.json}{integer certificate} and
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-cubic-screen-v1/infinite-multiquadratic/verification/mq-cubic-screen/transfer.py}{verification code}.
+\end{thebibliography}
+\endgroup
+\end{document}

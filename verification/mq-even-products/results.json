@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "script_sha256": "b4da30aad30e2968a0fa0896416b417b2ceff417486a5cacd1054dc07d8a752a",
+  "scope": "Finite examples only; no enumeration over the infinite compositum.",
+  "input": "I_m, with one additional all-ones row when m=4; v_i=2^i (zero-based), M=2.",
+  "prime": "[h,c] gives p=1+c*3^h with order witness 2. Stages use descending leaf bits.",
+  "hashes": "UTF-8 decimal CSV lines ending LF. Denominators D for roots and D^2 for sums. Input row or subset-mask order. Coordinates in increasing mask order on p1,...,pb, including p0 exactly for odd masks.",
+  "cases": [
+    {
+      "b": 2,
+      "anchor": 3,
+      "field_degree": 4,
+      "columns": 2,
+      "rows": 2,
+      "even_leaves": [
+        0,
+        3
+      ],
+      "prime_certificates": [
+        [
+          19,
+          38
+        ],
+        [
+          58,
+          118
+        ]
+      ],
+      "stage_bit_lengths_H_D_prime": [
+        [
+          5,
+          7,
+          36
+        ],
+        [
+          41,
+          3,
+          99
+        ]
+      ],
+      "subset_sums": 4,
+      "pairs": 6,
+      "difference_coordinates": 24,
+      "root_numerators_sha256": "9d37626c39f7fa32e0cb35ecea6c394b43a484a1b539d8baf17f84ea44ed2f0f",
+      "sum_numerators_sha256": "bb3e6a070f087002f855d4d91d15ffbe5dcd849661c346a11d40792e2c6480ef"
+    },
+    {
+      "b": 2,
+      "anchor": 5,
+      "field_degree": 4,
+      "columns": 2,
+      "rows": 2,
+      "even_leaves": [
+        0,
+        3
+      ],
+      "prime_certificates": [
+        [
+          20,
+          72
+        ],
+        [
+          61,
+          124
+        ]
+      ],
+      "stage_bit_lengths_H_D_prime": [
+        [
+          5,
+          8,
+          38
+        ],
+        [
+          43,
+          3,
+          104
+        ]
+      ],
+      "subset_sums": 4,
+      "pairs": 6,
+      "difference_coordinates": 24,
+      "root_numerators_sha256": "833c7f5b36783d7c5317de50ca29a91e58e4bcbf2ee4e0e26ea2a5fa3e15ee97",
+      "sum_numerators_sha256": "81c6dabb4f0ea9d1762ea3e4dcd44e47a74c63e6c31f320e42f9832d6f92bcfc"
+    },
+    {
+      "b": 3,
+      "anchor": 3,
+      "field_degree": 8,
+      "columns": 4,
+      "rows": 5,
+      "even_leaves": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "prime_certificates": [
+        [
+          35,
+          26
+        ],
+        [
+          185,
+          282
+        ],
+        [
+          476,
+          902
+        ]
+      ],
+      "stage_bit_lengths_H_D_prime": [
+        [
+          11,
+          14,
+          61
+        ],
+        [
+          71,
+          73,
+          302
+        ],
+        [
+          372,
+          3,
+          765
+        ]
+      ],
+      "subset_sums": 32,
+      "pairs": 496,
+      "difference_coordinates": 3968,
+      "root_numerators_sha256": "54e84f3bd3cf2d124ee2bb51e42af01f09b0b22c88cfbddabaecdc366042db08",
+      "sum_numerators_sha256": "19f01e4bc80f29278ad97ba8fa46cd996cce93e144d33f8f22734d6eb6eeaadf"
+    },
+    {
+      "b": 3,
+      "anchor": 5,
+      "field_degree": 8,
+      "columns": 4,
+      "rows": 5,
+      "even_leaves": [
+        0,
+        3,
+        5,
+        6
+      ],
+      "prime_certificates": [
+        [
+          36,
+          136
+        ],
+        [
+          196,
+          116
+        ],
+        [
+          502,
+          2208
+        ]
+      ],
+      "stage_bit_lengths_H_D_prime": [
+        [
+          11,
+          15,
+          65
+        ],
+        [
+          75,
+          78,
+          318
+        ],
+        [
+          393,
+          3,
+          807
+        ]
+      ],
+      "subset_sums": 32,
+      "pairs": 496,
+      "difference_coordinates": 3968,
+      "root_numerators_sha256": "aa26fbe2b2c24fe2e2d80b98056bb470228cb44b5c208b86b018c48869599e4a",
+      "sum_numerators_sha256": "f2090a9801aeda8ff21a756fcb23e992e1a6608ae989cd662808fe3f23bd3dae"
+    }
+  ]
+}

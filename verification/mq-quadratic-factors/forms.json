@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "script_sha256": "b24d472f739026e51f24a62e92ea40ad9aa6f4c3b2d430c8affb53449ebb3b05",
+  "scope": "Finite exact samples, without sieve or uniform-window verification.",
+  "common_system": {
+    "C": 16,
+    "three_prime_m": [
+      33,
+      67,
+      77,
+      87,
+      123,
+      135,
+      163,
+      173,
+      193
+    ],
+    "ranks": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "dimension": 12
+  },
+  "projections": {
+    "m": 33,
+    "C": 16,
+    "w": 1105,
+    "sign_pairs": 64,
+    "gram_denominator": 64,
+    "four_times_mixed_terms": [
+      1,
+      -1,
+      0
+    ],
+    "four_times_total_trace": 62,
+    "old_square": 81,
+    "selected_a": 5,
+    "direction_before_normalization": [
+      1,
+      6
+    ],
+    "second_point": {
+      "A": 0,
+      "B": -2,
+      "E": 292,
+      "sum_of_positive_terms": 226,
+      "direction_before_normalization": [
+        -1,
+        -8
+      ]
+    }
+  },
+  "strips": {
+    "C_range": [
+      4,
+      64,
+      4
+    ],
+    "reduced_forms": 125,
+    "primitive_rows": 816,
+    "directions_before_normalization": [
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        -12
+      ]
+    ],
+    "tolerances": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "hits": 9376,
+    "nonempty_groups": 732,
+    "determinant_checks": 6054,
+    "max_distinct_values": 23
+  },
+  "degree_24": {
+    "interpolation_points_0_through_24": 25,
+    "n": 1365,
+    "C": 37459553741691167755468800,
+    "m": 41840013551420717133668867022954147217,
+    "w": 1750586733983069250748863552080999642543816286243625340975820843627464313889,
+    "quadratic_factors": [
+      1893379,
+      1833319,
+      1874269,
+      1852429,
+      1882459,
+      1844239,
+      1893403,
+      1833343,
+      1890673,
+      1836073,
+      1866103,
+      1860643
+    ],
+    "primes": [
+      61,
+      67,
+      349,
+      367,
+      439,
+      4201,
+      5107,
+      5347,
+      28219,
+      31039,
+      1833319,
+      1833343,
+      1836073,
+      1852429,
+      1860643,
+      1882459,
+      1893403
+    ],
+    "pairs_including_trivial": 65536,
+    "distinct_reductions": 65536,
+    "off_diagonal_pairs": 65535,
+    "first_reductions": [
+      [
+        1,
+        0,
+        37459553741691167755468800
+      ],
+      [
+        61,
+        7,
+        614091044945756848450309
+      ],
+      [
+        67,
+        -22,
+        559097817040166682917452
+      ]
+    ],
+    "ordered_pairs_sha256": "11d2d6d78ec23c43e07cf64c987dae04c72757beb4b261f25bb0bacf4755e5a6"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "script_sha256": "a7aa9f84ef9bce051b0ec2778c2928d87f6789e19005ad9d812e50881e754696",
+  "scope": "有限恒等式、判别式与数域算例。未验证全部数域或筛选定理。",
+  "constants": {
+    "trace_lower": [
+      "97/70",
+      "7/5"
+    ],
+    "second_squared": "33/32",
+    "third_squared": "99/128",
+    "squared_length_factor": "128/33",
+    "cubic_orthogonal_squares": [
+      "1",
+      "14/9",
+      "7/6"
+    ]
+  },
+  "determinants": {
+    "signed_corner_max": 4,
+    "M": 4,
+    "nonzero_psd_rows": 88,
+    "psd_triples": 109736,
+    "psd_max": 128,
+    "double_modulus_triples": 105300
+  },
+  "covering": {
+    "rational_reduced_bases": 8481,
+    "covariance_threshold": "9/8"
+  },
+  "quadratic": {
+    "M": 90,
+    "L": 5126761,
+    "t": 2061608,
+    "rows": [
+      [
+        45,
+        0,
+        47
+      ],
+      [
+        22,
+        10,
+        -23
+      ]
+    ],
+    "projected_psd": false,
+    "convex_witness": [
+      45,
+      0,
+      47
+    ]
+  },
+  "cubic": {
+    "M": 14871,
+    "L": 16359736243801,
+    "t": 13790400460681,
+    "rows": [
+      [
+        2000,
+        0,
+        2001
+      ],
+      [
+        901,
+        401,
+        -955
+      ]
+    ],
+    "convex_witness": [
+      8000,
+      0,
+      8004
+    ],
+    "root_intervals": [
+      [
+        -2,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "boundaries": {
+    "sharpness_competitors": 3906,
+    "half_step": {
+      "b": 65,
+      "L": 65537,
+      "t": 6357601,
+      "upper": "34",
+      "short_before": 128,
+      "short_after": 0
+    }
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "status": "PASS",
+  "script_sha256": "58471a66c00f30c8bc79c209e6a6242e90c3c7a5c12be837c498e854219b7077",
+  "scope": "Finite exact models only. The interval theorem and infinite transfer require proof.",
+  "windows": [
+    {
+      "M": 4,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000037,
+      "trials": 2728,
+      "positions": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "witnesses": 14,
+      "distinct_translated_rows": 4
+    },
+    {
+      "M": 4,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000043,
+      "trials": 2728,
+      "positions": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "witnesses": 14,
+      "distinct_translated_rows": 4
+    },
+    {
+      "M": 4,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000038,
+      "trials": 2728,
+      "positions": [
+        -1,
+        0
+      ],
+      "witnesses": 2,
+      "distinct_translated_rows": 1
+    },
+    {
+      "M": 4,
+      "L": 10000000000000001,
+      "radius": 15,
+      "twice_center": 10000000200000001,
+      "trials": 2728,
+      "positions": [
+        -1,
+        0,
+        1
+      ],
+      "witnesses": 8,
+      "distinct_translated_rows": 4
+    },
+    {
+      "M": 9,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000037,
+      "trials": 23963,
+      "positions": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "witnesses": 33,
+      "distinct_translated_rows": 9
+    },
+    {
+      "M": 9,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000043,
+      "trials": 23963,
+      "positions": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "witnesses": 33,
+      "distinct_translated_rows": 9
+    },
+    {
+      "M": 9,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000038,
+      "trials": 23963,
+      "positions": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "witnesses": 6,
+      "distinct_translated_rows": 2
+    },
+    {
+      "M": 9,
+      "L": 10000000000000001,
+      "radius": 15,
+      "twice_center": 10000000200000001,
+      "trials": 23963,
+      "positions": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "witnesses": 19,
+      "distinct_translated_rows": 9
+    },
+    {
+      "M": 16,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000037,
+      "trials": 123752,
+      "positions": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "witnesses": 60,
+      "distinct_translated_rows": 16
+    },
+    {
+      "M": 16,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000043,
+      "trials": 123752,
+      "positions": [
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "witnesses": 60,
+      "distinct_translated_rows": 16
+    },
+    {
+      "M": 16,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000038,
+      "trials": 123752,
+      "positions": [
+        -2,
+        -1,
+        0,
+        1
+      ],
+      "witnesses": 10,
+      "distinct_translated_rows": 4
+    },
+    {
+      "M": 16,
+      "L": 10000000000000001,
+      "radius": 15,
+      "twice_center": 10000000200000001,
+      "trials": 123752,
+      "positions": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "witnesses": 40,
+      "distinct_translated_rows": 16
+    },
+    {
+      "M": 25,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000037,
+      "trials": 456227,
+      "positions": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "witnesses": 95,
+      "distinct_translated_rows": 25
+    },
+    {
+      "M": 25,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000043,
+      "trials": 456227,
+      "positions": [
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "witnesses": 95,
+      "distinct_translated_rows": 25
+    },
+    {
+      "M": 25,
+      "L": 1000000000000037,
+      "radius": 15,
+      "twice_center": 1000000000000038,
+      "trials": 456227,
+      "positions": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "witnesses": 18,
+      "distinct_translated_rows": 6
+    },
+    {
+      "M": 25,
+      "L": 10000000000000001,
+      "radius": 15,
+      "twice_center": 10000000200000001,
+      "trials": 456227,
+      "positions": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "witnesses": 65,
+      "distinct_translated_rows": 25
+    }
+  ],
+  "divisibility": {
+    "count": 1976,
+    "nonzero": 1474,
+    "singular": 502,
+    "first_nonzero": {
+      "rows": [
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          -2,
+          2
+        ]
+      ],
+      "value": -6,
+      "L": 3,
+      "twice_center": 1
+    }
+  },
+  "scaled": {
+    "valid": 549,
+    "nontrivial": 544
+  },
+  "blocks": [
+    {
+      "primes": [
+        449,
+        1231453023109121,
+        12158558483746463827414785202693475898775951974693556995984463307083963382962415965032153089
+      ],
+      "E_upper": 24,
+      "pivot_margin_floor": 38176438858576293891620335226381804727735374082489434369827922354999866,
+      "sieve_summands_pow6": [
+        "741680855533270234714049/1516476548124593299657473392641",
+        "1/201601"
+      ]
+    },
+    {
+      "primes": [
+        257,
+        50577534877697,
+        11857109937901178411373668864889641764174846429761593757640456602410304475129446401
+      ],
+      "E_upper": 19,
+      "pivot_margin_floor": 2526858152826492956016531214594158947872045180595201850837077583,
+      "sieve_summands_pow6": [
+        "4891005035897482905857/2558087034304656488748023809",
+        "1/66049"
+      ]
+    },
+    {
+      "primes": [
+        13313,
+        13576803638250229989377,
+        55009766731356966814035737413398780676178911575456200851382314879394086746863612361113092217106129229452241625474246865086847291228161
+      ],
+      "E_upper": 118,
+      "pivot_margin_floor": 21857592243678547090554991687339538164134930436665125005451976235089278266183810431146695299076175135196,
+      "sieve_summands_pow6": [
+        "13136612459148587041006402495540483073/184329597031604681904283324954635613532848129",
+        "1/177235969"
+      ]
+    }
+  ],
+  "prepass": {
+    "labels": [
+      [
+        29,
+        2
+      ],
+      [
+        37,
+        4
+      ],
+      [
+        8009,
+        3
+      ],
+      [
+        8017,
+        5
+      ],
+      [
+        3200033,
+        1
+      ],
+      [
+        3200069,
+        9
+      ],
+      [
+        1280000017,
+        6
+      ],
+      [
+        512000000009,
+        8
+      ]
+    ],
+    "main": 657512444407341164381,
+    "pivot": 10240326402277,
+    "denominator": 64208153,
+    "initial_scores": {
+      "2": "29/8017",
+      "4": "37/8009",
+      "6": "1280000017/64208153"
+    },
+    "last_score": 1073
+  }
+}

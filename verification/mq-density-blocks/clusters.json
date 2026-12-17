@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "script_sha256": "aecd0e435b1b0a87059782d5dd2d751e373c3b849e3a78587db99ff2e7ae9716",
+  "scope": "Combinatorial and reflection checks only. No number field search.",
+  "binary": [
+    {
+      "blocks": 1,
+      "by_dimension": [
+        1,
+        1
+      ],
+      "spaces": 2,
+      "forced": 0,
+      "contains_single": 1,
+      "contains_pair": 0,
+      "neither": 1,
+      "equality_without_pair": 1
+    },
+    {
+      "blocks": 2,
+      "by_dimension": [
+        1,
+        3,
+        1
+      ],
+      "spaces": 5,
+      "forced": 1,
+      "contains_single": 3,
+      "contains_pair": 2,
+      "neither": 1,
+      "equality_without_pair": 2
+    },
+    {
+      "blocks": 3,
+      "by_dimension": [
+        1,
+        7,
+        7,
+        1
+      ],
+      "spaces": 16,
+      "forced": 8,
+      "contains_single": 10,
+      "contains_pair": 11,
+      "neither": 2,
+      "equality_without_pair": 0
+    },
+    {
+      "blocks": 4,
+      "by_dimension": [
+        1,
+        15,
+        35,
+        15,
+        1
+      ],
+      "spaces": 67,
+      "forced": 16,
+      "contains_single": 41,
+      "contains_pair": 53,
+      "neither": 6,
+      "equality_without_pair": 4
+    },
+    {
+      "blocks": 5,
+      "by_dimension": [
+        1,
+        31,
+        155,
+        155,
+        31,
+        1
+      ],
+      "spaces": 374,
+      "forced": 187,
+      "contains_single": 216,
+      "contains_pair": 312,
+      "neither": 32,
+      "equality_without_pair": 0
+    },
+    {
+      "blocks": 6,
+      "by_dimension": [
+        1,
+        63,
+        651,
+        1395,
+        651,
+        63,
+        1
+      ],
+      "spaces": 2825,
+      "forced": 715,
+      "contains_single": 1495,
+      "contains_pair": 2385,
+      "neither": 248,
+      "equality_without_pair": 0
+    },
+    {
+      "blocks": 7,
+      "by_dimension": [
+        1,
+        127,
+        2667,
+        11811,
+        11811,
+        2667,
+        127,
+        1
+      ],
+      "spaces": 29212,
+      "forced": 2795,
+      "contains_single": 13798,
+      "contains_pair": 24516,
+      "neither": 2960,
+      "equality_without_pair": 0
+    }
+  ],
+  "toy": {
+    "ordered_clusters": 7560,
+    "accepted": 6120,
+    "loss_bound": 1620,
+    "bin_size": 9,
+    "total_pool": 19,
+    "counts": {
+      "2": [
+        171,
+        36,
+        210
+      ],
+      "4": [
+        3876,
+        126,
+        60
+      ]
+    }
+  },
+  "shifts": {
+    "intervals": 4649,
+    "reflected": 3164,
+    "negative": 2464
+  },
+  "shear": {
+    "cases": 18375,
+    "negative": 17363,
+    "reflected": 12005
+  },
+  "distant": {
+    "nonsquare_arguments": 8101,
+    "positions": 40505,
+    "minimum_gap": 5
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "script_sha256": "cd999077c5c978d269b72fc548d7b81b2e4cf57d3685bcbe824d8e90b76fe138",
+  "scope": "Finite tensor-lattice, Gram, and trace tests. No exhaustive search for competing representations or proof of an infinite family.",
+  "ideal_tables": {
+    "old_primes": [
+      5,
+      13,
+      17
+    ],
+    "new_primes": [
+      29,
+      37
+    ],
+    "old_H": 65,
+    "states_A_B_h": 64,
+    "odd_monomial_pairs": 512,
+    "forward_basis_rows": 1024,
+    "forward_even_denominators": 960,
+    "reverse_basis_rows": 1024,
+    "failed_inverse_if_factor_omitted": {
+      "no_h": 384,
+      "no_D": 192
+    }
+  },
+  "fixed_prefix": {
+    "prefix": [
+      5,
+      13
+    ],
+    "B": 1105,
+    "2s": 65,
+    "outside_prime": 17,
+    "restricted_pairs_passed": 64,
+    "unrestricted_counterexamples": 4
+  },
+  "gram": {
+    "large_prime": 4516005263313067242832005169153,
+    "proth_k_times_2_to_96_plus_1": 57,
+    "proth_witness": 5,
+    "states": 32,
+    "gram_entries": 128,
+    "largest_cleared_error_upper": "7050055782018362496611800/4516005263313067242832005169153"
+  },
+  "chain": {
+    "p_mersenne_exponents": [
+      7,
+      13,
+      521
+    ],
+    "s": [
+      5,
+      13,
+      2305843009213693951,
+      19
+    ],
+    "coefficient_box": [
+      -2,
+      2
+    ],
+    "rows": 625,
+    "Q": 4,
+    "norm_bound": 2,
+    "small_rows_with_fractional_terms": 120,
+    "small_rows_with_integral_scaled_trace": 5,
+    "smallest_fractional_weight_tested": "106483/2305843009213693951"
+  },
+  "boundaries": {
+    "balanced_packet_P": 1022117,
+    "h": 1013,
+    "t_squared": "1009/1013",
+    "nonintegral_element_square": "1/5",
+    "shift_test_for_A_1_B_5_P_29_h_1": {
+      "bad_2s": 3,
+      "good_2s": 5
+    },
+    "over_budget": {
+      "p": 3,
+      "R": 13,
+      "radicand": 195,
+      "numerators": [
+        2,
+        3
+      ],
+      "gram": 15
+    }
+  }
+}

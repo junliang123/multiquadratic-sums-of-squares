@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "script_sha256": "9840a47ca17e57ee66400b62b2ee3471a7731603e5705bdac10bb7aeff4cd17b",
+  "scope": "Small exact forward and inverse paths, support, and a trace boundary. No infinite inference.",
+  "trees": [
+    {
+      "b": 2,
+      "degree": 4,
+      "paths": 2,
+      "path_steps": 4,
+      "odd_denominator_steps": 1,
+      "later_nontrivial_masks": 0,
+      "square_support": 4,
+      "square_constant": "96555215617883654395/4"
+    },
+    {
+      "b": 3,
+      "degree": 8,
+      "paths": 4,
+      "path_steps": 12,
+      "odd_denominator_steps": 4,
+      "later_nontrivial_masks": 2,
+      "square_support": 8,
+      "square_constant": "12818896396348565092600632376802597375/2"
+    },
+    {
+      "b": 4,
+      "degree": 16,
+      "paths": 8,
+      "path_steps": 32,
+      "odd_denominator_steps": 13,
+      "later_nontrivial_masks": 8,
+      "square_support": 16,
+      "square_constant": "283927022021821329123935786837095090820408087859036143183608091324971956351/16"
+    },
+    {
+      "b": 5,
+      "degree": 32,
+      "paths": 16,
+      "path_steps": 80,
+      "odd_denominator_steps": 36,
+      "later_nontrivial_masks": 24,
+      "square_support": 32,
+      "square_constant": "55707792424602599732036724008812013778499016286716022293984914410988779513246326796469844089939161631200723/8"
+    }
+  ],
+  "blocks": {
+    "total_words": 4096,
+    "tested_split_words": 4094,
+    "blocks_with_full_projection": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "trace": {
+    "p": 5,
+    "q": 13,
+    "s": 17,
+    "masked_norm": "13/5",
+    "upper_without_integrality": "52/5",
+    "L": 13
+  }
+}

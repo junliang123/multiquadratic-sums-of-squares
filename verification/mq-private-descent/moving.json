@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "script_sha256": "db489c954594328b0391155915bfa9274858ed87f455aacd6a31132d082f3e9b",
+  "scope": "Finite arithmetic model only. No test of infinite limits, field descent or uniqueness of Gram representations.",
+  "model": {
+    "group_entries_X_Y_Z_P1_P2": [
+      [
+        101,
+        109,
+        113,
+        54293,
+        54361
+      ],
+      [
+        137,
+        149,
+        157,
+        54377,
+        54401
+      ],
+      [
+        173,
+        181,
+        193,
+        54409,
+        54413
+      ],
+      [
+        197,
+        229,
+        233,
+        54421,
+        54437
+      ]
+    ],
+    "words": 12,
+    "b": 3,
+    "nonempty_pools": 4095,
+    "pool_group_obstructions": 14336,
+    "neighboring_ascents_across_middle_orders": 36,
+    "finite_decreasing_orders": 1,
+    "types": 15,
+    "support_subsets": 4096,
+    "product_checks": 61440,
+    "nonempty_exception_subsets_across_types": 50,
+    "mixed_checks": 40910
+  }
+}

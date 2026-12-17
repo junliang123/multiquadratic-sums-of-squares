@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "script_sha256": "1aa1b8ed064d225cae547c3e8c7491b048755d9d79602d167fd4e6303da44b54",
+  "scope": "Exact finite identities on small overlapping blocks, not a tower satisfying the growth hypothesis. No uniqueness claim from the toy data.",
+  "blocks": [
+    [
+      2,
+      5,
+      13,
+      17,
+      29,
+      37,
+      41
+    ],
+    [
+      101,
+      109,
+      113,
+      137
+    ],
+    [
+      149
+    ],
+    [
+      157,
+      173,
+      181,
+      193,
+      197
+    ],
+    [
+      229,
+      233,
+      241,
+      257
+    ],
+    [
+      269,
+      277,
+      281,
+      293
+    ],
+    [
+      313,
+      317,
+      337,
+      349
+    ]
+  ],
+  "words": [
+    11077971385,
+    2158500116785,
+    69705275470820022449,
+    251515590396184231889,
+    9403550754431561773170090953,
+    44223626329114146218249589967176130155433
+  ],
+  "heavy_toggles": 4,
+  "D": 16,
+  "levels": [
+    1,
+    3,
+    4,
+    6
+  ],
+  "rounds": [
+    {
+      "layer": 1,
+      "children": 16,
+      "prime_swaps": 8,
+      "raw_complement_failures": 0,
+      "nontrivial_h": 8,
+      "nontrivial_d": 4
+    },
+    {
+      "layer": 3,
+      "children": 8,
+      "prime_swaps": 10,
+      "raw_complement_failures": 0,
+      "nontrivial_h": 4,
+      "nontrivial_d": 4
+    },
+    {
+      "layer": 4,
+      "children": 4,
+      "prime_swaps": 5,
+      "raw_complement_failures": 0,
+      "nontrivial_h": 2,
+      "nontrivial_d": 2
+    },
+    {
+      "layer": 6,
+      "children": 2,
+      "prime_swaps": 7,
+      "raw_complement_failures": 3,
+      "nontrivial_h": 0,
+      "nontrivial_d": 0
+    }
+  ],
+  "local": {
+    "valuation_cases": 66,
+    "normalized_monomials": 2048
+  },
+  "mixed_pairs": 35,
+  "signs": {
+    "coordinatewise_strict_differences": 120,
+    "subgroups": 67,
+    "nonzero_character_classes": 307
+  },
+  "comparison_scales_Q_exponent": [
+    [
+      100,
+      128
+    ],
+    [
+      100,
+      400
+    ],
+    [
+      1009,
+      128
+    ],
+    [
+      1009,
+      400
+    ],
+    [
+      100000000,
+      128
+    ],
+    [
+      100000000,
+      400
+    ]
+  ]
+}

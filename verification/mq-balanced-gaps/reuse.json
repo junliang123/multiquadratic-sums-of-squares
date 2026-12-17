@@ -1,0 +1,380 @@
+{
+  "status": "PASS",
+  "script_sha256": "edb31a60cd7eed1a70c3f7cd6d48b16fbd930c0c1e97e587e27b312ed962f93e",
+  "prime_certificate_source": "../mq-square-boundary/examples.py",
+  "prime_certificate_source_sha256": "28871dee637bb777405615205826532f2f4ffc8ea023db860f2567bbbcee46ef",
+  "scope": "Only finite checks. Supports use the whole future prescribed by the queue rule. Signs of finite log margins are recorded without requiring eventual behavior at small indices. No proof of infinite limits, arbitrary presentations, transfer or uniqueness follows from these checks.",
+  "coefficient_samples": 401,
+  "critical_examples": [
+    {
+      "alpha": "1/2",
+      "rows": [
+        {
+          "i": 1,
+          "P_bits": 1288,
+          "C_bits": 16,
+          "R_bits": 1,
+          "floor_log2_P_over_C": 1272,
+          "floor_log2_P_over_R": 1287
+        },
+        {
+          "i": 2,
+          "P_bits": 647,
+          "C_bits": 216,
+          "R_bits": 17,
+          "floor_log2_P_over_C": 430,
+          "floor_log2_P_over_R": 629
+        },
+        {
+          "i": 3,
+          "P_bits": 972,
+          "C_bits": 512,
+          "R_bits": 312,
+          "floor_log2_P_over_C": 459,
+          "floor_log2_P_over_R": 659
+        },
+        {
+          "i": 4,
+          "P_bits": 1457,
+          "C_bits": 948,
+          "R_bits": 733,
+          "floor_log2_P_over_C": 508,
+          "floor_log2_P_over_R": 724
+        }
+      ],
+      "primes": 28,
+      "reused_primes": 20,
+      "projection_end": 10,
+      "R_checks": 34,
+      "queue_unit_columns": 8
+    },
+    {
+      "alpha": "3/2",
+      "rows": [
+        {
+          "i": 1,
+          "P_bits": 260,
+          "C_bits": 16,
+          "R_bits": 1,
+          "floor_log2_P_over_C": 244,
+          "floor_log2_P_over_R": 259
+        },
+        {
+          "i": 2,
+          "P_bits": 393,
+          "C_bits": 212,
+          "R_bits": 17,
+          "floor_log2_P_over_C": 180,
+          "floor_log2_P_over_R": 375
+        },
+        {
+          "i": 3,
+          "P_bits": 985,
+          "C_bits": 684,
+          "R_bits": 306,
+          "floor_log2_P_over_C": 300,
+          "floor_log2_P_over_R": 678
+        },
+        {
+          "i": 4,
+          "P_bits": 2460,
+          "C_bits": 1838,
+          "R_bits": 991,
+          "floor_log2_P_over_C": 621,
+          "floor_log2_P_over_R": 1469
+        }
+      ],
+      "primes": 28,
+      "reused_primes": 20,
+      "projection_end": 10,
+      "R_checks": 34,
+      "queue_unit_columns": 8
+    },
+    {
+      "alpha": "31/20",
+      "rows": [
+        {
+          "i": 1,
+          "P_bits": 260,
+          "C_bits": 16,
+          "R_bits": 1,
+          "floor_log2_P_over_C": 244,
+          "floor_log2_P_over_R": 259
+        },
+        {
+          "i": 2,
+          "P_bits": 407,
+          "C_bits": 220,
+          "R_bits": 17,
+          "floor_log2_P_over_C": 186,
+          "floor_log2_P_over_R": 389
+        },
+        {
+          "i": 3,
+          "P_bits": 1037,
+          "C_bits": 720,
+          "R_bits": 318,
+          "floor_log2_P_over_C": 316,
+          "floor_log2_P_over_R": 719
+        },
+        {
+          "i": 4,
+          "P_bits": 2645,
+          "C_bits": 1972,
+          "R_bits": 1045,
+          "floor_log2_P_over_C": 672,
+          "floor_log2_P_over_R": 1600
+        }
+      ],
+      "primes": 28,
+      "reused_primes": 20,
+      "projection_end": 10,
+      "R_checks": 34,
+      "queue_unit_columns": 8
+    },
+    {
+      "alpha": "8/5",
+      "rows": [
+        {
+          "i": 1,
+          "P_bits": 260,
+          "C_bits": 16,
+          "R_bits": 1,
+          "floor_log2_P_over_C": 244,
+          "floor_log2_P_over_R": 259
+        },
+        {
+          "i": 2,
+          "P_bits": 419,
+          "C_bits": 240,
+          "R_bits": 17,
+          "floor_log2_P_over_C": 178,
+          "floor_log2_P_over_R": 401
+        },
+        {
+          "i": 3,
+          "P_bits": 1091,
+          "C_bits": 802,
+          "R_bits": 348,
+          "floor_log2_P_over_C": 288,
+          "floor_log2_P_over_R": 742
+        },
+        {
+          "i": 4,
+          "P_bits": 2835,
+          "C_bits": 2238,
+          "R_bits": 1168,
+          "floor_log2_P_over_C": 596,
+          "floor_log2_P_over_R": 1666
+        }
+      ],
+      "primes": 28,
+      "reused_primes": 20,
+      "projection_end": 10,
+      "R_checks": 34,
+      "queue_unit_columns": 8
+    },
+    {
+      "alpha": "9/5",
+      "rows": [
+        {
+          "i": 1,
+          "P_bits": 260,
+          "C_bits": 16,
+          "R_bits": 1,
+          "floor_log2_P_over_C": 244,
+          "floor_log2_P_over_R": 259
+        },
+        {
+          "i": 2,
+          "P_bits": 471,
+          "C_bits": 266,
+          "R_bits": 17,
+          "floor_log2_P_over_C": 204,
+          "floor_log2_P_over_R": 453
+        },
+        {
+          "i": 3,
+          "P_bits": 1319,
+          "C_bits": 942,
+          "R_bits": 387,
+          "floor_log2_P_over_C": 376,
+          "floor_log2_P_over_R": 931
+        },
+        {
+          "i": 4,
+          "P_bits": 3694,
+          "C_bits": 2808,
+          "R_bits": 1378,
+          "floor_log2_P_over_C": 885,
+          "floor_log2_P_over_R": 2316
+        }
+      ],
+      "primes": 28,
+      "reused_primes": 20,
+      "projection_end": 10,
+      "R_checks": 34,
+      "queue_unit_columns": 8
+    },
+    {
+      "alpha": "2",
+      "rows": [
+        {
+          "i": 1,
+          "P_bits": 260,
+          "C_bits": 16,
+          "R_bits": 1,
+          "floor_log2_P_over_C": 244,
+          "floor_log2_P_over_R": 259
+        },
+        {
+          "i": 2,
+          "P_bits": 523,
+          "C_bits": 292,
+          "R_bits": 17,
+          "floor_log2_P_over_C": 230,
+          "floor_log2_P_over_R": 505
+        },
+        {
+          "i": 3,
+          "P_bits": 1567,
+          "C_bits": 1092,
+          "R_bits": 426,
+          "floor_log2_P_over_C": 474,
+          "floor_log2_P_over_R": 1141
+        },
+        {
+          "i": 4,
+          "P_bits": 4702,
+          "C_bits": 3462,
+          "R_bits": 1603,
+          "floor_log2_P_over_C": 1239,
+          "floor_log2_P_over_R": 3098
+        }
+      ],
+      "primes": 28,
+      "reused_primes": 20,
+      "projection_end": 10,
+      "R_checks": 34,
+      "queue_unit_columns": 8
+    }
+  ],
+  "zero_exponent_example": {
+    "rows": [
+      {
+        "i": 1,
+        "P_bits": 27,
+        "C_bits": 20,
+        "R_bits": 1,
+        "floor_log2_P_over_C": 6,
+        "floor_log2_P_over_R": 26
+      },
+      {
+        "i": 2,
+        "P_bits": 55,
+        "C_bits": 64,
+        "R_bits": 25,
+        "floor_log2_P_over_C": -9,
+        "floor_log2_P_over_R": 30
+      },
+      {
+        "i": 3,
+        "P_bits": 79,
+        "C_bits": 130,
+        "R_bits": 52,
+        "floor_log2_P_over_C": -51,
+        "floor_log2_P_over_R": 27
+      },
+      {
+        "i": 4,
+        "P_bits": 1027,
+        "C_bits": 877,
+        "R_bits": 73,
+        "floor_log2_P_over_C": 149,
+        "floor_log2_P_over_R": 953
+      },
+      {
+        "i": 5,
+        "P_bits": 2003,
+        "C_bits": 2023,
+        "R_bits": 1083,
+        "floor_log2_P_over_C": -21,
+        "floor_log2_P_over_R": 919
+      },
+      {
+        "i": 6,
+        "P_bits": 3459,
+        "C_bits": 3652,
+        "R_bits": 2657,
+        "floor_log2_P_over_C": -194,
+        "floor_log2_P_over_R": 801
+      }
+    ],
+    "primes": 78,
+    "reused_primes": 66,
+    "projection_end": 50,
+    "R_checks": 285,
+    "queue_unit_columns": 48,
+    "proper_splits": 62,
+    "subspaces": 2825,
+    "first_missing_block": [
+      1617,
+      568,
+      214,
+      68,
+      67,
+      33
+    ],
+    "fully_covered": 258
+  },
+  "nominal_log_model_without_markers": [
+    {
+      "i": 4,
+      "block_over_prefix": "16/9",
+      "Phi_log_margin": -236,
+      "P_over_R_log_margin": 184
+    },
+    {
+      "i": 8,
+      "block_over_prefix": "32/49",
+      "Phi_log_margin": -376,
+      "P_over_R_log_margin": 1682
+    },
+    {
+      "i": 16,
+      "block_over_prefix": "64/225",
+      "Phi_log_margin": 2704,
+      "P_over_R_log_margin": 21814
+    },
+    {
+      "i": 32,
+      "block_over_prefix": "128/961",
+      "Phi_log_margin": 43808,
+      "P_over_R_log_margin": 227390
+    },
+    {
+      "i": 64,
+      "block_over_prefix": "256/3969",
+      "Phi_log_margin": 437824,
+      "P_over_R_log_margin": 2073934
+    },
+    {
+      "i": 128,
+      "block_over_prefix": "512/16129",
+      "Phi_log_margin": 3849344,
+      "P_over_R_log_margin": 17701742
+    },
+    {
+      "i": 256,
+      "block_over_prefix": "1024/65025",
+      "Phi_log_margin": 32176384,
+      "P_over_R_log_margin": 146241454
+    },
+    {
+      "i": 1024,
+      "block_over_prefix": "4096/1046529",
+      "Phi_log_margin": 2125456384,
+      "P_over_R_log_margin": 9586860334
+    }
+  ]
+}

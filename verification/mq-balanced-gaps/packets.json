@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "script_sha256": "aaad0e3fffcf2c73f2003881dda896b1d948d8862c4eec59c37d8b5fe9565019",
+  "scope": "Finite exact checks of projections, majority cancellation, rational exponents and five rank-two packets. The finite prefix need not satisfy asymptotic cutoffs. No test of the matrix input, all representations or the infinite tower theorem.",
+  "relative_expansion": {
+    "new_primes": [
+      11,
+      13,
+      17
+    ],
+    "projections": [
+      1,
+      143,
+      187,
+      221
+    ],
+    "paired_external_factor": 17,
+    "common_denominator": 4,
+    "means_at_fixed_old_signs_and_branch": 32,
+    "two_entry_old_norm_field_norm": "2085195186689462746351960875270391554228697747324665856"
+  },
+  "majority": {
+    "old_primes": [
+      2,
+      3,
+      5,
+      7
+    ],
+    "old_embeddings": 16,
+    "majority_changes_by_flip": [
+      8,
+      8,
+      8,
+      0
+    ],
+    "nonzero_determinants": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "same_majority_identities": 40
+  },
+  "exponents": {
+    "units": "1/10000",
+    "determinant": 3300,
+    "house": 10130,
+    "geometric_mean": 5140,
+    "recovery": [
+      -4760,
+      -9750
+    ]
+  },
+  "rank_two_family": {
+    "packets": 5,
+    "square_classes": 1024,
+    "trial_primes": 6,
+    "proth_primes": 24,
+    "certificate_table_sha256": "cd0b656d1dab19553ddbb2d752ac75f43fb9cba0200230bca4d9daeae2ff7a59",
+    "late_dyadic_exponent_checks": 121
+  }
+}

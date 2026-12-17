@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "script_sha256": "ebd20053ec1467d61b5abf79cce6e9dec7280885aa30c55068b1fb6256d8cf80",
+  "scope": "Exact finite checks of the two-conjugate bound, its old-integrality hypothesis, and a rank-four block with two distinct size estimates. No verification of asymptotics or representation uniqueness.",
+  "local": {
+    "old_field": "Q(sqrt(5))",
+    "P": [
+      3,
+      7,
+      21,
+      33,
+      39
+    ],
+    "M_prime": [
+      1,
+      5
+    ],
+    "h": "every positive divisor of P",
+    "coefficient_range": [
+      -2,
+      2
+    ],
+    "noninvariant_x_tested": 19200,
+    "x_with_Mx2_integral": 7296,
+    "vectors": "n copies of (x,tau(x)), n in {1,h}",
+    "vectors_with_old_integrality": 7296,
+    "among_accepted_nonrational_g": 6400,
+    "among_accepted_mixed_x": 6912,
+    "among_accepted_both_trace_inequalities_strict": 6912,
+    "vectors_without_old_integrality": 5160,
+    "among_rejected_failing_trace_bound": 84,
+    "one_entry_counterexample": {
+      "P": 7,
+      "h": 7,
+      "M_prime": 1,
+      "X": "1/sqrt(7)",
+      "four_M_prime_Tg": "4/7"
+    }
+  },
+  "packed": {
+    "X": "2^224",
+    "R_and_Q_previous": 255255,
+    "new_small_primes": [
+      19,
+      23,
+      29
+    ],
+    "big_prime_rule": "1+c*2^h with 3^((p-1)/2) = -1 modulo p",
+    "certificates_h_c": [
+      [
+        208,
+        65911
+      ],
+      [
+        1104,
+        65845
+      ],
+      [
+        1105,
+        65795
+      ],
+      [
+        1106,
+        66403
+      ]
+    ],
+    "block_rank": 4,
+    "including_previous_rank": 5,
+    "new_prime_counts_after_replacing_first_word": [
+      7,
+      0,
+      0,
+      0
+    ],
+    "h_values": [
+      1,
+      19,
+      23,
+      437
+    ],
+    "nonprimary_projection_mask_pairs": 56,
+    "all_A_h_pairs": 256,
+    "N": 255255,
+    "M0_upper": 527496973673672,
+    "L": 786312168862585582972452259988647086220899001388367897205483728011293,
+    "Z_floor_bit_length": 1115,
+    "selected_threshold_bit_length": 374,
+    "coarser_threshold_bit_length": 3737,
+    "diagonal_error_upper": "15442778287472723683562515548201277280883859189834896509496592840955873138215581541825805340000/255023853147318653081764430897019958703142025497871075706678679654570014580954045466493617178397730974419"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "script_sha256": "8fada9d9d0fb53c7be982e528a660f395fa6535c26429b6950d3df57cde88662",
+  "scope": "Exact toy Galois, coloring and multiset tests with modified cutoffs. Exponent comparisons omit lower order terms. No test of the good sample hypothesis, asymptotic theorem or uniqueness of the toy Gram.",
+  "galois": {
+    "field": "Q(sqrt(5),sqrt(13))",
+    "toy_k": 8,
+    "toy_W": 10,
+    "toy_cutoff": 23,
+    "rows": 34,
+    "columns": 104,
+    "distinct_patterns": 29,
+    "wide": 12,
+    "small": 6,
+    "busy": 4,
+    "candidates": 12,
+    "integral_realizations": 27,
+    "difference_size_frequencies": {
+      "0": 30,
+      "2": 18,
+      "4": 36,
+      "6": 24
+    },
+    "nonzero_patterns": 8,
+    "triangular_entries": 36,
+    "distinct_radicals_colorings": {
+      "1": {
+        "moved": 8,
+        "witnesses": {
+          "fixed_blue": 4,
+          "other_candidate": 56,
+          "wide_difference": 4
+        },
+        "colorings": 4096,
+        "mean": "18",
+        "qualifying": 2944,
+        "minimum_retained_among_qualifying": 2
+      },
+      "2": {
+        "moved": 8,
+        "witnesses": {
+          "fixed_blue": 4,
+          "other_candidate": 56,
+          "wide_difference": 4
+        },
+        "colorings": 4096,
+        "mean": "18",
+        "qualifying": 2944,
+        "minimum_retained_among_qualifying": 2
+      },
+      "3": {
+        "moved": 8,
+        "witnesses": {
+          "fixed_blue": 4,
+          "other_candidate": 56,
+          "wide_difference": 4
+        },
+        "colorings": 4096,
+        "mean": "18",
+        "qualifying": 2944,
+        "minimum_retained_among_qualifying": 2
+      }
+    }
+  },
+  "positions": {
+    "columns": 9,
+    "busy_set_bounds": 80,
+    "ordinary_position_bounds": 6867
+  },
+  "multisets": {
+    "types": 5,
+    "size_vectors": 20,
+    "fixed_blue_checks": 504,
+    "colored_multiset_pairs": 11261,
+    "repeated_uncolored_multisets": 8819
+  },
+  "leading_exponents": {
+    "stars": "9/5",
+    "small": "-13/100",
+    "wide_integer_tail": "-8047/25",
+    "retained_position_fraction": "-999979/800",
+    "tilted_tail": "-109/100",
+    "busy_before_log_factors": "-19/100",
+    "blue_red": "-1457/320"
+  }
+}

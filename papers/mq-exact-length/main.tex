@@ -1,0 +1,715 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Unique sums of squares and normal elements in real multiquadratic fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.14}
+\raggedbottom
+\title[Unique sums of squares and normal elements]{Unique sums of squares and normal elements\\ in real multiquadratic fields}
+\date{16 December 2026}
+\thanks{AI-assisted research draft. Independent review is invited.}
+\begin{document}
+\begin{abstract}
+In a fixed real multiquadratic field containing infinitely many prime
+radicals, we find a subfield of each sufficiently large degree $D$
+that is a power of two and $\gg D^2/(\log D)^2$ integers in it.
+Each nonempty subset gives a sum of squares with a unique representation
+even over the original infinite field. Each sum generates a normal
+basis of the subfield. The main ingredient is an integral quadratic
+form in $m$ variables whose unique representation over all totally
+real algebraic integers has $\gg m^2/(\log m)^2$ rows. The proof counts
+representations of all lengths using a Poisson distribution and
+controls nonrational coefficients using Galois conjugation.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $\TT$ be the ring of all totally real algebraic integers.
+For a subring $R$ of $\TT$, we consider representations $G=C^{\mathsf T}C$
+with finitely many rows over $R$. Two representations are equivalent
+if one can be obtained from the other by permuting rows, changing
+whole row signs and inserting or deleting zero rows. We say that $G$
+has a unique representation if there is precisely one equivalence class,
+allowing every finite row count. For a scalar $S$, write $\ell_R(S)$
+for the least possible row count. Its supremum over sums of squares
+is the Pythagoras number $P(R)$. Logarithms are natural.
+
+\begin{thm}\label{field}
+Suppose that $K$ is a real multiquadratic field containing $\sqrt p$
+for infinitely many primes $p$. For each sufficiently large power of
+two $D$ there is a subfield $F\subset K$ of degree $D$ over $\Q$ and
+there are $u_1,\ldots,u_n\in\OO_F$, with $n\gg D^2/(\log D)^2$, such
+that the following hold for every nonempty $I\subseteq [n]$.
+\begin{enumerate}
+\item The representation $S_I=\sum_{i\in I}u_i^2$ is unique over
+$\OO_K$, and $\ell_{\OO_K}(S_I)=|I|$.
+\item The conjugates of $S_I$ form a $\Q$-basis of $F$.
+The numbers $\operatorname{Tr}_{F/\Q}(S_I)$ are pairwise distinct as
+$I$ varies.
+\end{enumerate}
+The implied constant is absolute. For fixed $D$ one can take infinitely
+many distinct $F$.
+\end{thm}
+
+Thus the lengths $1,\ldots,n$ occur at exactly the same field degree
+and the $2^n-1$ nonempty subsets give pairwise nonconjugate generators.
+The representations remain unique in any field between $F$ and $K$.
+This is an asymptotic result. The small constant in the sampling
+argument and the absence of a height bound make the construction
+unsuitable for estimating lengths in small degrees.
+
+\newpage
+\begin{thm}\label{gram}
+For every sufficiently large $m$ there is an $n\times m$ matrix $U$
+with entries in $\{0,1,-1\}$, $n\gg m^2/(\log m)^2$, of full column rank,
+such that $U^{\mathsf T}U$ has a unique representation over $\TT$.
+Its rows are nonzero and distinct up to sign.
+\end{thm}
+
+In particular, writing $g_R(m)$ for the supremum of the minimum lengths
+of representable positive definite $m$-variable quadratic forms over $R$,
+the theorem gives $g_R(m)\gg m^2/(\log m)^2$ simultaneously for all
+rings $\Z\subseteq R\subseteq\TT$. The same form works in every ring.
+For background, see the linear lower bound of Kim and Oh
+\cite[Theorem 4.3]{KO} and the field questions of Daans, Gajovi\'c,
+Man and Yatsyna \cite[\S4]{DG}. Our earlier draft \cite{previous}
+obtained the same order of length with fixed row widths and proved
+uniqueness at order $m^{5/4}$ by a separate construction.
+
+\subsection*{Why count all lengths?}
+For example, let $G=I_3+\mathbf1\mathbf1^{\mathsf T}$.
+Its shortest representation over $\TT$ is unique and has three rows,
+yet the displayed decomposition gives four. Indeed, every column
+has square norm two, so at most two nonzero entries by the normalized
+trace bound in Section~\ref{stars}. A singleton would have entry
+$\pm\sqrt2$, forcing a nonintegral reciprocal in another column.
+The two entries must therefore be signs. Two supports cannot coincide,
+since that would give an even inner product. Thus each pair meets in
+exactly one place, and signs agree there. The three supports form either
+a triangle or a star. This gives exactly two classes.
+
+We sample a random number of rows. We can recover the sample on a
+high probability event. The total weight of the recovered classes
+asymptotically exhausts the weight of all integral representations.
+A separate argument is needed for entries in $\TT\setminus\Z$.
+We count the integer matrices they could produce, without any
+restriction on the fields of definition. The final step converts
+uniqueness of Gram representations into uniqueness for scalars.
+
+\section{The sample and its recovery}\label{sample}
+Put
+\[
+ L=\log m,\quad k=64\lceil L/6400\rceil,\quad d=k/64,\quad W=2^{16}k,
+ \qquad q=\exp(-10^7).
+\]
+Set
+\[
+ A=q m^2/L^2,\qquad x=\tfrac12\big((1+2A)^{1/m}-1\big),\qquad
+ p=\frac{2x}{1+2x},\qquad \rho=16q.
+\]
+Thus $x\sim L/m$, $mp=2L-2\log L+O(1)$, and
+$k=(1/100+o(1))L$. Let $N$ be Poisson with mean $A$. Given $N$, sample $N$ independent rows. Before conditioning, each of the $m$ coordinates
+is independently $0,1,-1$ with probabilities $1-p,p/2,p/2$, respectively.
+Condition each row to be nonzero. Write $S_i$ for its support.
+
+With probability $1-o(1)$ we have $A/2\le N\le 2A$. Given such an
+$N$, conditioning all the rows to be nonzero costs a factor at most
+$(1+1/(2A))^N\le e$ in any probability upper bound. We may work with
+unconditioned rows for the next estimates.
+
+\begin{lemma}\label{good}
+With probability $1-o(1)$ all the following conditions hold.
+\begin{enumerate}
+\item Each row has width at most $W$. The supports of rows of width
+less than $k$ are pairwise disjoint. Each pair of vertices belongs to
+at most $k$ supports.
+\item For each $i$ and each $v\in[m]$, fewer than $d$ vertices
+$u\in S_i\setminus\{v\}$ have $\{u,v\}\subset S_j$ for some $j\ne i$.
+\item Join two distinct vertices if they occur in a common row,
+giving a graph $H_0$. Each $k$-set missing at most $k^2/128$ pairs in
+$H_0$ meets some $S_i$ in more than $7k/8$ vertices.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a row width $Y$ the exponential moment bounds are
+\[
+ \Pr(Y>W)\le e^{-W+(e-1)mp},\qquad
+ \Pr(Y<k)\le 200^k e^{-(199/200)mp}\le m^{-1.93}
+\]
+for all sufficiently large $m$. Conditional on two widths below $k$,
+the intersection probability is at most $k^2/m$. The union bound is
+$O(A^2m^{-3.86}k^2/m)=o(1)$. Since $Np^2\le\rho$, the probability
+that some pair occurs at least $k$ times is at most
+$m^2(e\rho/k)^k=o(1)$.
+
+For the second assertion, fix $S_i$ of size at most $W$, and $v$
+inside or outside it. Assign a witnessing row to each of $d$ specified
+vertices in $S_i\setminus\{v\}$. For $a$ distinct witnessing rows
+choose one representative per row, then assign the remaining vertices
+to representatives. Independence gives the upper bound
+\[
+ \sum_{a=1}^d\binom da N^a d^{d-a}p^{d+a}
+ \le(\rho+dp)^d .
+\]
+Summing over the choices gives at most
+$m^3(2eW\rho/d)^d=o(1)$, since $dp\le\rho$ eventually and
+$d\ge L/6400$.
+
+For the last assertion fix a $k$-set $V$ and list all intersections
+$S_i\cap V$ of size $l_i\ge3$ in row order, retaining repetitions.
+Write $\Gamma=\sum(l_i-2)$ over the list. There are at most
+$2^\Gamma k^{3\Gamma}$ such lists, by counting compositions of $\Gamma$
+and using $\sum l_i\le3\Gamma$.
+
+Fix a list and prescribe $b$ distinct pairs outside its coverage.
+For the list to be exact and all those pairs to occur, the $b$ pairs
+must use distinct rows outside the list. Assign all row indices first,
+then relax exact intersections to containment. The union bound is
+\[
+        \left(\prod_{i\ \mathrm{listed}}Np^{l_i}\right)(Np^2)^b
+                      \le p^\Gamma \rho^b .
+\]
+Here and below an empty list is included. The contribution of
+$\Gamma>17k/16$ over all $V$ is at most
+\[
+ m^k\sum_{\Gamma>17k/16}(2k^3p)^\Gamma
+ \le \exp(-kL/16+O(k\log k))=o(1).
+\]
+If $\Gamma\le17k/16$ and all $l_i\le7k/8$, the number $u$ of pairs
+uncovered by the list satisfies
+\[
+ u\ge\binom k2-\tfrac12(7k/8+3)\Gamma\ge k^2/40
+\]
+for large $k$, by $l(l-1)\le(l+3)(l-2)$ for $l\ge3$. We may choose
+missing pairs among these $u$ in at most $2^u$ ways. This leaves
+the factor
+\[
+ 2^u\rho^{u-k^2/128}\le
+ \exp\left(k^2\left(\tfrac{\log 2}{40}
+              +(\tfrac1{40}-\tfrac1{128})\log\rho\right)\right).
+\]
+Even after multiplying by $m^k\sum_{\Gamma\ge0}(2k^3p)^\Gamma$ this
+is $o(1)$, since $kL\le100k^2$.
+\end{proof}
+
+Call samples with $N\in[A/2,2A]$ and these three properties good.
+Their Gram matrices will be called good outputs. All supports in a good
+sample are distinct by the first two properties and the exclusion of
+zero rows.
+
+\begin{lemma}\label{decode}
+Among good samples, the off-diagonal entries of $G$ recover the rows
+of width at least two up to signs and order. They also determine each
+diagonal entry up to two choices. The entire matrix recovers all rows.
+\end{lemma}
+
+\begin{proof}
+Let $H'\subseteq H_0$ have the pairs with $G_{uv}\ne0$ as edges.
+Every pair belonging to just one row survives. Enumerate the $k$-sets
+$V$ missing at most $k^2/128$ pairs in $H'$. Every $k$-subset of a
+support is eligible since it loses fewer than $kd/2$ pairs. Each
+eligible $V$ meets some $S_i$ in more than $7k/8$ vertices. The vertices
+with more than $k/2$ neighbours in $V$ in $H'$ are exactly $S_i$.
+Indeed, inside $S_i$ there are more than $7k/8-1-d$ such neighbours,
+and outside there are fewer than $k/8+d$.
+Keep the distinct sets of size at least $k$ so obtained.
+
+For $u,v$ distinct in one such set, take the majority value of
+$G_{uw}G_{wv}$ over its other vertices $w$. Fewer than $2d$ choices
+can use a pair covered by another row. Thus the majority gives the
+product of the row signs at $u,v$. Subtract the outer products of
+these recovered rows. The remaining short supports are disjoint.
+Each nontrivial connected component of the residual off-diagonal
+graph now gives one row, with relative signs read from its entries.
+At each vertex only a possible singleton remains undecided.
+The diagonal resolves this last choice.
+\end{proof}
+
+\section{The mass of all integer representations}
+Give a good output $G$ mass $x^{\tr G}$. An individual nonzero signed
+row $v$ has conditional probability $x^{v\cdot v}/(2A)$. Its sign
+reversal is counted separately. A good output with $l$ rows in its
+recovered sample has precisely $2^l l!$ ordered signed good preimages.
+The Poisson probability of sampling it on the good event is therefore
+\[
+       \frac{e^{-A}A^l}{l!}\ \frac{2^l l!}{(2A)^l}\ x^{\tr G}
+                    =e^{-A}x^{\tr G}.
+\]
+In particular the mass of all good outputs is $(1-o(1))e^A$.
+
+Now take every nonzero row $v\in\Z^m$ modulo sign and give its type
+weight $z_v=x^{v\cdot v}$. With
+$b=\sum_{a\in\Z\setminus\{0\}}x^{a^2}=2x+O(x^4)$ we have
+\[
+ \sum_v z_v=\tfrac12((1+b)^m-1)=A+o(1),\qquad
+ \sum_v z_v^2=O(mx^2)=o(1).
+\]
+For the first estimate use $Amx^4=o(1)$, and for the second replace
+$x$ by $x^2$. Since $\max z_v=x=o(1)$, the total weight of all
+finite multisets of such types is
+\[
+                  \prod_v(1-z_v)^{-1}=\exp(A+o(1)).           \tag{1}
+\]
+Each integer representation class of a given output contributes its
+mass once. Good samples already contribute $(1-o(1))e^A$.
+Consequently good outputs admitting another integer representation,
+of \emph{any} length, have total mass $o(e^A)$.
+
+\section{Nonrational entries}\label{stars}
+All entries of any one representation over $\TT$ belong to some finite
+totally real field. Average over its real embeddings, writing $z$ for
+the absolute value of an image of a nonzero integer $\alpha$ of the
+field. By the norm, $\E z\ge1$ and $u=\E z^2\ge1$.
+If $\alpha\ne\pm1$ then
+\[
+  1\le \E|z^2-1|\le
+   \sqrt{\E(z-1)^2\,\E(z+1)^2}
+   =\sqrt{(u+1)^2-4(\E z)^2},
+\]
+so $u\ge\sqrt5-1>6/5$.
+
+Replace each nonrational entry by a star and keep every rational entry
+as its actual integer value. A row containing a star is a starred row.
+Keep the signs of its integer entries. We will bound the mass of good
+outputs obtainable from one multiset of integer rows modulo sign and
+one multiset of starred patterns. Fix the order of each multiset,
+using separate variables for all stars even in repeated patterns.
+
+\begin{lemma}\label{weight}
+For a starred row with $c$ nonzero integer entries $a_j$, $h\ge1$
+stars and width $w=c+h$, put
+\[
+             z=x^{\sum_j a_j^2+6h/5}(40kw)^h .
+\]
+The mass of good outputs obtainable from the two multisets is at most
+the product of the integer row weights and these starred row weights.
+\end{lemma}
+
+\begin{proof}
+The off-diagonal coordinates of a good output are in
+$[-k,k]\cap\Z$ by Lemma~\ref{good}. To isolate any attainable
+off-diagonal vector take the product, over the strict upper triangle,
+of univariate Lagrange indicator polynomials on this set.
+Substitute the Gram entries as polynomials in the stars. Choosing
+one realization for each distinct vector gives an identity evaluation
+matrix, so the resulting polynomials are linearly independent.
+
+The $h$ variables from a single row affect at most $hw$ off-diagonal
+coordinates and have degree at most two in each Gram entry. In this
+group of variables the total degree is at most $4khw$. Its monomial
+count is at most $\binom{4khw+h}{h}\le(20kw)^h$. Multiply over all
+starred rows. For each off-diagonal vector, the diagonal can vary
+only in columns containing a star. By Lemma~\ref{decode} the number
+of extra choices is at most $2^E$, where $E$ counts all stars.
+The trace inequality applied entry by entry gives the stated mass
+bound, since $0<x<1$.
+\end{proof}
+
+\begin{lemma}\label{single}
+The following estimates hold for large $m$.
+\begin{enumerate}
+\item The total of $z$, and also of $hz$, over starred patterns
+is at most $m^{1.81}$. The total of $zm^{h/10}$ is at most $m^{1.91}$.
+The individual weights $z$ and $zm^{h/10}$ are bounded by
+$m^{-0.18}$ and $1$, respectively.
+\item Patterns with $c<k$ have total weight at most $m^{-0.12}$.
+Patterns with $w>W$ have total weight at most $m^{-100}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For fixed $c,h$, summing over positions and all integer values gives
+at most
+\[
+ \frac{(mb)^c}{c!}\frac{(40km x^{6/5})^h(c+h)^h}{h!}
+ \le\frac{\lambda^c}{c!}\eta^h,\qquad
+ \lambda=mb e^{1/k},\quad \eta=40e k^2m x^{6/5}.
+\]
+Indeed $(c+h)^h/h!\le(ek)^h e^{c/k}$.
+Now $\lambda=2L-2\log L+O(1)$ and
+$\eta=m^{-0.2+o(1)}$. Sum the geometric series in $h$, also with
+factor $h$ or with $\eta$ replaced by $m^{0.1}\eta$.
+The individual bounds follow from $w\le m$.
+
+For $c<k$ the exponential series in $c$ is at most
+$200^k e^{\lambda/200}$. Including the sum in $h$ gives exponent
+$0.01\log 200+0.01-0.2+o(1)<-0.12$ in base $m$.
+If $w>W$, either $c>W/2$, with exponential series at most
+$\exp(-W/2+e\lambda)$, or $h>W/2$, with a geometric tail.
+Both contributions are $o(m^{-100})$.
+\end{proof}
+
+\section{How conjugation restricts the patterns}\label{restrictions}
+We will show that all good outputs having a representation with at
+least one star have mass $o(e^A)$. By (1) and Lemma~\ref{weight},
+it suffices to prove that the total product weight of the possible
+starred multisets is $o(1)$. The restrictions we use are independent
+of the unstarred integer rows.
+
+\subsection*{Multiset estimate}
+If a class of types has weights $z_i\le\mu$ of total $Z$, then the
+weight of multisets of size $j$ is bounded by
+\[
+ [y^j]\prod_i(1-z_i y)^{-1}
+ \le \frac{Z(Z+\mu)\cdots(Z+(j-1)\mu)}{j!}.
+\]
+Indeed the logarithm on the left has coefficient
+$\sum_i z_i^a/a\le Z\mu^{a-1}/a$ at $y^a$. Compare coefficientwise
+after exponentiating, using finite truncation for countable classes.
+Thus for $s\ge1$ rows in $r$ classes of fixed sizes $s_i$ summing to
+$s$, the product weight is at most
+\[
+          (er)^s\prod_{i=1}^r(Z_i/s+\mu_i)^{s_i}.             \tag{2}
+\]
+This uses $s!/\prod s_i!\le r^s$ and $s!\ge(s/e)^s$. Empty classes
+contribute one. The same estimate works when later classes depend
+on earlier choices, provided the bounds are uniform after fixing
+those choices. Sum the last class first.
+
+Write $s$ for the number of starred rows and $E$ for the number of
+stars. If $E>30s$, use the weights $zm^{h/10}$ and multiply by
+$m^{-3s}$. By (2) and Lemma~\ref{single} these multisets have weight
+at most
+\[
+                [e m^{-3}(m^{1.91}/s+1)]^s.
+\]
+Their sum over $s\ge1$ is $o(1)$. Henceforth assume $E\le30s$.
+
+\subsection*{Wide rows and a sparse graph}
+Call a starred row wide if $w>W$. For a realization of the patterns
+let $Q$ be the Gram contribution of the wide rows alone. Take a finite
+Galois extension of $\Q$ containing the entries. For an automorphism
+$\sigma$ let $H$ be the set of unordered off-diagonal pairs at which
+$Q-\sigma Q$ is nonzero. The full Gram is rational, as are all
+unstarred rows. Thus each pair in $H$ must lie in the support of a
+nonwide starred row with a star at one of the two positions. In particular
+\[
+                         |H|\le WE.                          \tag{3}
+\]
+
+Once the wide patterns are fixed, there are at most $m^{o(s)}$ choices
+of $H$, uniformly in $s$. Indeed, write $Q$ as a polynomial matrix in
+the wide stars. The possible differences have the form $Q(X)-Q(Y)$,
+with at most $60s$ variables in total and degree at most two. For each
+attainable nonzero set of size at most $30Ws$, multiply the coordinate
+polynomials indexed by that set. Order sets by increasing size, breaking
+ties arbitrarily. Each product is nonzero at a representative of its
+own set and zero at representatives of earlier sets. Consequently the
+products are linearly independent. The number of choices is at most
+\[
+                    \binom{60Ws+60s}{60s}
+                    =\exp(O(s\log W))=m^{o(s)}.
+\]
+This counts all possible fields and automorphisms together.
+
+\subsection*{Vertices with many incidences}
+For vertex $i$ put
+\[
+ B_i=\sum_{r:\,i\in\supp r} w_r,\qquad
+ V_*=\{i:B_i>m e^{-10^6}\},
+\]
+where only nonwide starred rows are included. We have
+$\sum_iB_i\le W^2s$, hence $|V_*|\le e^{10^6}W^2s/m$.
+The number of possible sets is at most
+$\exp(O(W^2s\log m/m))=\exp(o(s))$, by listing the vertices.
+The neighbors of $i$ in $H$ are already contained in the union
+of the supports counted by $B_i$.
+
+Classify the nonwide starred rows with $c<k$ separately. In the
+remaining rows call the leftmost star the first star. For fixed $V_*$,
+the total weight of patterns whose first star lies in $V_*$ is at most
+\[
+          (|V_*|/m)\sum h z\le s m^{-0.18}.
+\]
+Indeed we can allow any star to be there, and the weights are symmetric
+in the positions. The bound follows from Lemma~\ref{single} and
+$W=O(\log m)$.
+
+\subsection*{The remaining rows}
+There are now $t$ rows to consider, with $w\le W$, $c\ge k$ and first
+star outside $V_*$. There exists a common $\sigma$ moving at least $t/2$
+of these first stars. Each is nonrational, so a uniform automorphism
+moves it with probability at least one half. Take $H$ for this $\sigma$.
+
+In any of these moved rows, let $i$ be the first star and $j$ any
+nonzero integer position. The change in its contribution to the
+$(i,j)$ entry is nonzero. Thus $\{i,j\}$ belongs to $H$ or some other
+nonwide starred row has both positions in its support. Otherwise
+the change could not be cancelled.
+
+Take the first $k$ integer positions with nonzero value in each moved row.
+For every pair outside $H$ select one such other row as witness.
+Color the $t$ rows independently red or blue with equal probabilities,
+leaving the other nonwide rows blue. Count positions only in red
+moved rows. Such a position counts if its pair belongs to $H$ or
+its witness is blue.
+Each counts with probability at least $1/4$. For some coloring the
+count is at least $kb/4$, where $b\ge t/2$ rows were moved among
+the $t$. Since each contributes at most $k$, at least $b/8$ of them
+contribute at least $k/8$ positions each. Retain just these rows as
+red, treating every other nonwide starred row as available for
+witnessing. In particular the number of retained rows is at least
+$t/16$. For $t=0$ take no red rows.
+
+Fix all nonred patterns and $H$. For each possible first star $i$ of
+a retained row define
+\[
+ U_i=\{j:\{i,j\}\in H\}\ \cup\
+       \bigcup_{r:\,i\in\supp r}\supp r ,
+\]
+where the union uses only nonred, nonwide starred rows. By (3) and
+its proof, $|U_i|\le B_i\le m e^{-10^6}$. When counting, disallow
+any first star failing this last size test on $U_i$.
+At least $k/8$ nonzero integer positions of the retained row must
+belong to $U_i$.
+
+Given $c,h$ and the star locations, the weights summed over integer
+values are uniform on the $c$-subsets of the remaining $m-h$ positions.
+As $m-h\ge m/2$, the fraction satisfying the test is at most
+\[
+           \binom{c}{k/8}(2e^{-10^6})^{k/8}
+           \le (16eW e^{-10^6}/k)^{k/8}\le m^{-1000}
+\]
+for large $m$. Thus the total weight for this last class is at most
+$m^{-100}$.
+
+\subsection*{Summing the five classes}
+First choose the wide multiset, then enumerate $H$ and $V_*$, then
+choose all other nonred patterns by class, and finally the retained
+red patterns. The sets may depend on the entire realization. We take
+a union over all the indicated choices in this order. Only the
+existence of the coloring was used. In particular there is no need
+to enumerate the individual witnesses.
+
+For (2), use the class total itself as the individual bound in classes one and five.
+\[
+\begin{array}{lcc}
+ \text{Class of starred rows}&Z_i&\mu_i\\ \hline
+ w>W & m^{-100}&m^{-100}\\
+ w\le W,\ c<k &m^{-0.12}&m^{-0.18}\\
+ w\le W,\ c\ge k,\ \text{first star in }V_*&s m^{-0.18}&m^{-0.18}\\
+ \text{Unretained among the }t&m^{1.81}&m^{-0.18}\\
+ \text{Retained red}&m^{-100}&m^{-100}
+\end{array}
+\]
+The last two classes give exponent at most
+$(15\cdot1.81-100)t/16<-4t$ for $t>0$, up to factors $2^t$.
+The first three contribute at most $(2m^{-0.12})^{s-t}$.
+By (2), including $(s+1)^5$ choices of
+sizes and $m^{o(s)}$ choices of $H,V_*$ costs at most $m^{o(s)}$.
+Thus the total is at most $m^{-0.1s}$ for large $m$, uniformly in $s$.
+Summing gives $o(1)$ as required.
+
+\section{Fixed lengths and subsets}
+\begin{proof}[Proof of Theorem~\ref{gram}]
+By (1) and Section~\ref{restrictions}, good outputs having an extra
+representation over $\TT$ have total mass $o(e^A)$. Thus with probability
+$1-o(1)$ the Poisson sample has a unique representation.
+
+This property passes to every subset of its rows. Any other representation
+of the partial Gram could be completed by the omitted rows, after
+which equivalence of full representations permits cancellation of
+the same multiset of rows modulo sign. Since the original rows are
+distinct up to sign, all subset Grams are distinct.
+
+Take the first $n=\lfloor A/2\rfloor$ rows of an independent row
+sequence stopped at $N$. With probability $1-o(1)$ there are at least
+$n$ rows and these first $n$ have full column rank modulo two.
+To see the rank claim, again remove the nonzero conditioning at bounded
+cost. For a fixed binary vector of weight $h\ge1$, one row has odd dot
+product with probability
+\[
+       (1-(1-2p)^h)/2\ge (1-e^{-2ph})/2 .
+\]
+When $2ph\le1$ this is at least $ph/2$. The union bound in this
+range is at most $\sum_{h\ge1}m^h e^{-nph/2}=o(1)$.
+The other vectors contribute at most
+$2^m\exp(-n(1-e^{-1})/2)=o(1)$. Full binary rank implies full
+rational rank. This proves the theorem.
+\end{proof}
+
+\section{A simultaneous specialization}\label{specialize}
+We prove Theorem~\ref{field} by adapting the Gram specialization of
+\cite{aff}. One common translation gives normal elements.
+
+Choose infinitely many odd primes of the same residue class modulo
+four whose square roots lie in $K$. For residue one put
+$\delta=1$ and $a=0$. For residue three reserve one prime $p_0$,
+and put $\delta=\sqrt{p_0}$ and $a=1$. Write
+\[
+                         D=2^{b+a},\qquad m=2^b.
+\]
+Take $U$ as in Theorem~\ref{gram}, with $n$ rows. We have
+$n\gg D^2/(\log D)^2$ as $m\ge D/2$. The subset Grams
+$G_I=\sum_{i\in I}U_i^{\mathsf T}U_i$, where $U_i$ denotes row $i$,
+are distinct and have unique representations over $\TT$.
+
+Choose a primitive integer column $v$ with first coordinate one such
+that all the numbers
+\[
+                        a_I=v^{\mathsf T}G_Iv
+\]
+are distinct. Indeed the finitely many nonzero homogeneous quadratic
+differences remain nonzero polynomials upon setting the first coordinate
+to one. Their product cannot vanish at every integer point. In particular
+$a_I>0$ for nonempty $I$. Multiply $U$ on the right by the unimodular
+matrix with columns $e_2,\ldots,e_m,v$. This preserves uniqueness for
+each subset by the inverse integral transformation.
+
+\subsection*{One step}
+Let $p$ be a fresh prime in the collection and $B$ the fixed field
+in $K$ of the sign change of $\sqrt p$ alone. This sign change exists
+by square class independence in the full prime radical field and
+restricts to $K$. We have
+\[
+ K=B(\sqrt p),\qquad
+ \OO_K=\OO_B\oplus\theta\OO_B,\qquad \theta=(\delta+\sqrt p)/2.
+\]
+In fact $B$ lies in the compositum of the other prime radical fields.
+Each finite subfield is unramified at $p$. Over each finite layer
+containing $\delta$ the displayed order is integral since
+$\delta^2\equiv p\bmod4$. The discriminant ideal $(p)$ is squarefree,
+so the index-discriminant formula gives maximality. Take the union.
+
+At a stage with $2l$ columns, write a chosen input representation as
+$(U',V')$ with entries in $\OO_B$, and put
+\[
+ t_j=\theta+\lfloor\sqrt p/2\rfloor+c_j+Z,\qquad
+ Y_j=U'_j+t_jV'_j\qquad(1\le j\le l),
+\]
+where subscripts now denote columns. Here the $c_j$ are ordinary
+integers and the same integer $Z$ will be used at every stage.
+Let $H\ge1$ bound the images of the input diagonal entries at all real
+places. Over a real place of $B$ label the two extensions by the sign
+of $\sqrt p$. Suppose that
+\[
+       |c_i-c_j|>2H\ (i\ne j),\qquad 1+|t_j^-|\le M,\qquad
+       s=\sqrt p>8HM.                                         \tag{4}
+\]
+Every representation of the input over $\OO_K$ then has its entries
+in $\OO_B$. Indeed if an entry is $u+\theta w$, both branch values
+have absolute value at most $\sqrt H$, so every conjugate of $w$ has
+absolute value at most $2\sqrt H/s<1$. Integrality forces $w=0$.
+
+The operation gives a bijection at each row count between the
+representations of the two Grams. For the inverse, expand any output
+representation uniquely, column by column, in $1,t_j$. Write
+$\Delta$ for a recovered inner product minus the corresponding
+input inner product. On the two branches the output columns have
+norm at most $\sqrt H(s+M)$ and $\sqrt H M$, respectively. Take
+the inner product of two branch differences, each equal to $s$ times
+a column of the second block. Same-branch inner products agree for
+the two output representations. The four cross terms give
+\[
+      |\Delta\langle V'_i,V'_j\rangle|\le 4HM(s+M)/s^2<1
+\]
+at every place. These differences vanish by integrality.
+
+Set $u=\Delta\langle U'_i,U'_j\rangle$,
+$v'=\Delta\langle V'_i,U'_j\rangle$ and
+$w=\Delta\langle U'_i,V'_j\rangle$. What remains is
+\[
+   u+t_iv'+t_jw=0,\qquad v'+w=0,\qquad u+(c_i-c_j)v'=0 .
+\]
+On the diagonal $v'=w$, hence all three differences vanish.
+In particular the first block norms have been recovered, so $|u|\le2H$
+at every place by Cauchy--Schwarz. For $i\ne j$ the spacing in (4)
+implies $|v'|<1$ everywhere. Integrality gives $v'=0$ and then $u=w=0$.
+This proves the inverse. Forward substitution depends only on the
+input inner products. Both maps commute with row signs and permutations
+and preserve zero rows in both directions.
+
+\subsection*{Uniform choices}
+Reserve $R=1+2b(D\,2^n+4^n)$ possible values $Z=0,\ldots,R-1$.
+At each stage take a common $H$ for all subsets and these finitely
+many translations, using the matrices formed in the preceding stages.
+Choose the spaced offsets, then $M$ independently of the new prime
+since $|\lfloor\sqrt p/2\rfloor-\sqrt p/2|<1$. Choose a new $p$ large
+enough for (4). The chosen input rows use only earlier primes and
+$\delta$, so they belong to the new $\OO_B$ as required.
+
+After $b$ steps the rows are scalars $u_i(Z)$ in the integer ring of
+\[
+                   F=\Q(\delta,\sqrt{p_1},\ldots,\sqrt{p_b}).
+\]
+Its degree is $D$. For each reserved value the simultaneous bijections
+show that all $S_I(Z)=\sum_{i\in I}u_i(Z)^2$ have unique representations
+over $\OO_K$, of their displayed nonzero lengths.
+
+\subsection*{Normality and distinct traces}
+View $Z$ as an indeterminate. In a row the term from the last input
+coordinate is that coordinate times a product of $b$ factors, one $t_j$
+from each stage. All other terms have fewer factors since their path
+uses the first block at least once. Hence the part of $S_I(Z)$ with
+$2b$ factors is $a_I$ times the square of this common product.
+
+Use the basis of products of distinct chosen square roots, including
+the auxiliary root if present. For a subset $J$ of those roots the
+coefficient polynomial of the corresponding basis element has degree
+at most $2b-|J|$. Indeed each required root uses at least one factor.
+Only the part with $2b$ factors can contribute at this degree.
+For $I\ne\varnothing$ its coefficient there is
+\[
+   \begin{cases}
+     a_I,&\text{if the auxiliary root is absent from }J,\\
+     a_I(2b-|J'|)/2,&\text{if it belongs to }J,
+   \end{cases}
+\]
+where $J'$ contains just the new roots in $J$. Each requested new root
+has two possible positions with coefficient $1/2$. The auxiliary root,
+if requested, can be taken from any remaining position. All other
+positions supply $Z$. These coefficients are positive.
+
+In particular the trace polynomial has leading coefficient $Da_I$ for
+each nonempty subset. All trace differences for distinct subsets
+are nonzero polynomials, including comparisons with the empty subset.
+There are fewer than $D\,2^n+4^n$ coordinate and trace-difference
+conditions, each excluding at most $2b$ values. Some reserved $Z$
+therefore works simultaneously.
+
+For this value each nonempty sum has every radical coordinate nonzero.
+Its conjugates in the radical basis form the character table of the
+sign group multiplied by a nonsingular diagonal matrix. Orthogonality
+of the sign characters gives a basis over $\Q$. Distinct traces also
+preclude conjugacy between different subsets. Varying the last prime
+gives infinitely many distinct fields, proving Theorem~\ref{field}.
+\hfill$\square$
+
+\subsection*{A further choice}
+One may require even $S_I-S_J$ to generate a normal basis whenever
+$I\ne J$. In the same leading coefficient calculation replace $a_I$
+by $a_I-a_J\ne0$, and reserve $1+2bD\,4^n$ translations from the start.
+The empty radical coordinate already separates the traces.
+
+The field hypothesis in Theorem~\ref{field} is used in the relative
+integral basis argument. The theorem does not give this growth rate
+for an arbitrary infinite real multiquadratic field, or uniformly for
+all number fields of degree $D$.
+
+\begin{thebibliography}{9}
+\bibitem{DG} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna,
+\href{https://doi.org/10.1007/s13163-026-00562-y}{\emph{Pythagoras
+numbers for infinite algebraic fields}}, Theorem 1.1 and \S4.
+\bibitem{KO} M.-H. Kim and B.-K. Oh,
+\href{https://www.math.snu.ac.kr/~bkoh/sos.pdf}{\emph{Representations
+of integral quadratic forms by sums of squares}}, Theorem 4.3.
+\bibitem{aff}
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-affine-shifts-v1/infinite-multiquadratic}{\emph{Gram specialization and multiquadratic fields}},
+earlier project draft, version mq-affine-shifts-v1.
+\bibitem{previous}
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-degree-growth-v1/infinite-multiquadratic}{\emph{An almost quadratic lower bound for integral sums of squares of
+linear forms}}, earlier project draft, version mq-degree-growth-v1.
+\end{thebibliography}
+\end{document}

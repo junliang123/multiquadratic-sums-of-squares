@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "script_sha256": "b5225506d21bddc20c7bd71ce19fe3abda58f3864b8140a0fe57e9d7dc789ea6",
+  "scope": "Finite combinatorics only. Blocks use positive integer weight partitions of totals 1 to 10 in at most six parts. The grid uses abstract four-tuples, without requiring a field realization.",
+  "blocks": {
+    "partitions": 124,
+    "marked": 10206,
+    "large_intersection": 4613,
+    "small_intersection": 7517,
+    "coincident_labels": 3166,
+    "translated_sets": 89344,
+    "tight_single": 518,
+    "tight_pair": 320,
+    "tight_mean": 100
+  },
+  "pairing": {
+    "grid_vectors": 508,
+    "cases": 258064,
+    "small_maximum": 130048,
+    "large_maximum": 128016,
+    "strict_cases": 129540,
+    "nonzero_translation": 191236,
+    "equality_cases": 252,
+    "threshold_example": {
+      "unit": 72,
+      "u": [
+        39,
+        39,
+        21,
+        21
+      ],
+      "w": [
+        44,
+        24,
+        24,
+        40
+      ],
+      "d": 6,
+      "shift": 1
+    }
+  },
+  "iteration": {
+    "steps": 100,
+    "fixed_absolute_margin": "1",
+    "last_normalized_margin_bound": "1/43544918892450806369272219717367791948089151964448135289323324704205250621396296082624966419581277563"
+  },
+  "coverage": {
+    "selected": 512,
+    "unselected": 4802,
+    "simultaneous_blocks": 6,
+    "simultaneous_main_words": 3
+  }
+}

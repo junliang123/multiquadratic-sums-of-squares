@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "script_sha256": "2878a2cb9363591f590b7719c546cb13a36df5037d71fde5019aec07fd70a13c",
+  "scope": "有限消元、格变换与区间计数。未检验任意次数代数整数上的全称结论。",
+  "eliminations": [
+    {
+      "parameters": [
+        1,
+        0,
+        2,
+        -1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        0,
+        -8,
+        0,
+        4
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        0,
+        -8,
+        0,
+        4
+      ]
+    },
+    {
+      "parameters": [
+        2,
+        -1,
+        5,
+        -1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        32,
+        -32,
+        -96,
+        64
+      ]
+    },
+    {
+      "parameters": [
+        2,
+        -1,
+        5,
+        1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        32,
+        -32,
+        -96,
+        64
+      ]
+    },
+    {
+      "parameters": [
+        5,
+        4,
+        0,
+        -1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        1280,
+        4800,
+        6000,
+        2500
+      ]
+    },
+    {
+      "parameters": [
+        5,
+        4,
+        0,
+        1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        1280,
+        4800,
+        6000,
+        2500
+      ]
+    },
+    {
+      "parameters": [
+        3,
+        2,
+        1,
+        -1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        72,
+        396,
+        648,
+        324
+      ]
+    },
+    {
+      "parameters": [
+        3,
+        2,
+        1,
+        1
+      ],
+      "lowest_t": 48,
+      "divided_coefficients": [
+        72,
+        396,
+        648,
+        324
+      ]
+    }
+  ],
+  "coupled": {
+    "rows": 100,
+    "substitutions": 24
+  },
+  "cramer": {
+    "independent": 12400,
+    "unequal_denominators": 3136
+  },
+  "bases": {
+    "bases": 5000,
+    "nonaxis_horizontal_preimages": 4900,
+    "translated_forms": 80000
+  },
+  "multi": {
+    "moduli": [
+      5,
+      13,
+      17
+    ],
+    "center": 242,
+    "witnesses": 84
+  },
+  "windows": {
+    "long_intervals": [
+      {
+        "T": 35,
+        "L": 12,
+        "start": 0,
+        "short": [
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "T": 35,
+        "L": 35,
+        "start": -12,
+        "short": [
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "T": 101,
+        "L": 21,
+        "start": 0,
+        "short": [
+          3,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "T": 101,
+        "L": 101,
+        "start": -34,
+        "short": [
+          7,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "T": 225,
+        "L": 31,
+        "start": 0,
+        "short": [
+          4,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "T": 225,
+        "L": 225,
+        "start": -75,
+        "short": [
+          13,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "T": 729,
+        "L": 55,
+        "start": 0,
+        "short": [
+          7,
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "T": 729,
+        "L": 729,
+        "start": -243,
+        "short": [
+          47,
+          11,
+          3,
+          0
+        ]
+      },
+      {
+        "T": 1009,
+        "L": 64,
+        "start": 0,
+        "short": [
+          8,
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "T": 1009,
+        "L": 1009,
+        "start": -337,
+        "short": [
+          59,
+          15,
+          3,
+          0
+        ]
+      },
+      {
+        "T": 1729,
+        "L": 84,
+        "start": 0,
+        "short": [
+          11,
+          6,
+          3,
+          1
+        ]
+      },
+      {
+        "T": 1729,
+        "L": 1729,
+        "start": -577,
+        "short": [
+          109,
+          27,
+          7,
+          1
+        ]
+      }
+    ],
+    "R": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "subsets": 110592
+  }
+}

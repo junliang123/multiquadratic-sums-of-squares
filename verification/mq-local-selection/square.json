@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "script_sha256": "a33a9490f914377809f6850a2148727351e83c3b04eb4adfbd5ebc1421df39b6",
+  "scope": "Integer weight partitions of totals up to 12 in at most seven parts. Auxiliary intersections, local valuations and symbolic log bounds only. These computations do not verify the infinite theorems.",
+  "masks": {
+    "partitions": 245,
+    "special": 3714,
+    "marked": 201,
+    "ordinary": 159555,
+    "second_used": 96996,
+    "second_flipped": 42782,
+    "first_pair_heavier": 93657,
+    "second_pair_heavier": 27160,
+    "largest_permitted_fractions": [
+      "1/2",
+      "2/3"
+    ]
+  },
+  "local_intersections": 100,
+  "power_cases": 18
+}

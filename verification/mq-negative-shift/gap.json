@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "script_sha256": "c14e70bd63da6f7a6326580b5e14492e1ac962fec819e63da3e3f60a9634ce6b",
+  "scope": "Finite exact examples only. No enumeration over fields of unbounded degree.",
+  "binary": {
+    "matrices_by_rank": [
+      1,
+      104,
+      624
+    ],
+    "denominators_squared": [
+      1,
+      2,
+      3
+    ],
+    "rational_nonzero": 2160,
+    "rational_zero": 24,
+    "algebraic_nonzero": 2160,
+    "finite_mu_tables": 6
+  },
+  "higher_rank_cases": 24,
+  "relative": {
+    "nonzero_relative_forms": 624,
+    "ratio_minimal_polynomial": [
+      -2,
+      0,
+      1
+    ],
+    "product_polynomial": [
+      576,
+      0,
+      -576,
+      0,
+      144
+    ],
+    "whole_field_extra_squared_residual": 2
+  },
+  "boundaries": {
+    "rational_equalities": 81,
+    "small_positive_embedding_upper_bound": "1/4096"
+  }
+}

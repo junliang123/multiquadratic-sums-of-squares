@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "script_sha256": "b7e700820dec456cfc938504c2ca845143e97532e0b8c20d69e2e57de4b775ee",
+  "scope": "Toy quadratic norms and rational weight models. No infinite field test.",
+  "limits": {
+    "reserve": "147671365097813244497/3000000000000000000",
+    "end_cases": 90,
+    "min_gap": "29/1250",
+    "third_gap": "1/300"
+  },
+  "choices": {
+    "third": 22,
+    "steps": 3847,
+    "fourth": 3,
+    "toggle": 21,
+    "single_prime_changes": 86,
+    "direct": 3801
+  },
+  "norms": {
+    "paired_quadratic_norms": 4375,
+    "zero": 7
+  }
+}

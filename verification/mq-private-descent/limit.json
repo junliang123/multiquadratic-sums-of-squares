@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "script_sha256": "f23ddb2830f70eb34311fd3e62b4d31ff8b2c8b47643dbfd7e0b4bb47b65ccf0",
+  "scope": "Finite prime products, rational inequalities and exponent models only.",
+  "sample": {
+    "indices": {
+      "start": 1,
+      "partner": 2,
+      "main": 5,
+      "auxiliary_pair": [
+        6,
+        8
+      ]
+    },
+    "prefix_bits": [
+      10,
+      98,
+      155,
+      10202,
+      30314,
+      40830,
+      51355,
+      426482
+    ],
+    "nonsuffix": [
+      2,
+      4,
+      5
+    ],
+    "selected_psi_at_most_one": true,
+    "strict_gap_tests": 8,
+    "auxiliary_shift_error_bits": 243750
+  },
+  "exponent_cases": {
+    "cases": 216,
+    "both_drops": 216
+  }
+}

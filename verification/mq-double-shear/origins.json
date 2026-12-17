@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "script_sha256": "84087da282c319e184fef7c5a423eee417c9ad70cde58c3d4771a2ad1632f25d",
+  "source_sha256": "59a3c9fba804702ba72eb11e15f1fa2b999055f51e407568ef836f3d96fd1abe",
+  "scope": "Finite gcd and lattice geometry checks only. No tests of admissibility.",
+  "local": {
+    "horizontal_minima": 1029,
+    "triple_products": 144060
+  },
+  "boundary": {
+    "two_bad": {
+      "modulus": 10002200057,
+      "first_twice_n": 16253587593,
+      "step": 1,
+      "span": 2,
+      "small_span": true,
+      "gcds": [
+        100003,
+        100019,
+        1
+      ],
+      "bad_indices": [
+        0,
+        1
+      ]
+    },
+    "three_outside_range": {
+      "modulus": 9,
+      "first_twice_n": 3,
+      "step": 1,
+      "span": 6,
+      "small_span": false,
+      "gcds": [
+        3,
+        1,
+        1,
+        9,
+        1,
+        1,
+        3
+      ],
+      "bad_indices": [
+        0,
+        3,
+        6
+      ]
+    },
+    "no_coprime": {
+      "modulus": 17000404569331243624069340506514978245081217,
+      "first_twice_n": 88941093159585629039099611592982436793161689,
+      "step": 3,
+      "span": 57,
+      "small_span": true,
+      "gcds": [
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197
+      ],
+      "bad_indices": []
+    }
+  },
+  "rotations": [
+    {
+      "old_positions": 513,
+      "first_shift": 64,
+      "twice_n": 590475906831,
+      "before": [
+        "-127/2",
+        "453"
+      ],
+      "after": [
+        "2/127",
+        "-1/453"
+      ],
+      "diameter": "1033/57531",
+      "diameter_reciprocal_floor": 55,
+      "last_below_one": 2,
+      "max_squared_length": "1024234/1096013",
+      "first_excluded_squared_length": "2049373/1096013"
+    },
+    {
+      "old_positions": 131073,
+      "first_shift": 16384,
+      "twice_n": 151126464284580837692009,
+      "before": [
+        "-65537/4",
+        "245763"
+      ],
+      "after": [
+        "4/65537",
+        "-1/245763"
+      ],
+      "diameter": "1048589/16106569731",
+      "diameter_reciprocal_floor": 15360,
+      "last_below_one": 4,
+      "max_squared_length": "1026788720770/1099559862701",
+      "first_excluded_squared_length": "1570383298765/1099559862701"
+    },
+    {
+      "old_positions": 3359233,
+      "first_shift": 419904,
+      "twice_n": 742640301163311343352019527491,
+      "before": [
+        "-1679617/4",
+        "14696641"
+      ],
+      "after": [
+        "4/1679617",
+        "-1/14696641"
+      ],
+      "diameter": "60466181/24684728066497",
+      "diameter_reciprocal_floor": 408240,
+      "last_below_one": 3,
+      "max_squared_length": "2159912478648965/3656163882019241",
+      "first_excluded_squared_length": "3671851246035850/3656163882019241"
+    },
+    {
+      "old_positions": 119537665,
+      "first_shift": 14942208,
+      "twice_n": 147980478060345632761788190262358893,
+      "before": [
+        "-119537665/8",
+        "119275521"
+      ],
+      "after": [
+        "8/119537665",
+        "-1/119275521"
+      ],
+      "diameter": "1073741833/14257917271998465",
+      "diameter_reciprocal_floor": 13278720,
+      "last_below_one": 8,
+      "max_squared_length": "928801483288215809/1152921549704003881",
+      "first_excluded_squared_length": "1171718792212906274/1152921549704003881"
+    }
+  ]
+}

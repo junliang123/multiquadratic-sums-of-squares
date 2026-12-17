@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "script_sha256": "d5424f01afb5ddb2c0d0573273d8d24c880a8c96bb138a5df30d926041b0bcb1",
+  "scope": "Exact finite projection, typed entries, inverse merges and growth tests only.",
+  "projection": {
+    "incidences": 64,
+    "inequalities": 3584,
+    "equal": 399,
+    "restricted_inequalities": 1792,
+    "supports": 255,
+    "maximal_terms": 369,
+    "nonmaximal_terms_remaining": 2,
+    "singleton_obstructions": 3
+  },
+  "field": {
+    "degree": 8,
+    "rows": 4,
+    "width": 8,
+    "type_checks": 84,
+    "nonintegral": 15,
+    "slope_denominators": [
+      1,
+      5,
+      13,
+      17,
+      85
+    ],
+    "inversions": 28,
+    "subsets": 16,
+    "all_coordinates_positive": 120
+  },
+  "scales": [
+    {
+      "primes": 42,
+      "private_bits": 348,
+      "prefix_bits": 10,
+      "shifts": 4
+    },
+    {
+      "primes": 919,
+      "private_bits": 11671,
+      "prefix_bits": 364,
+      "shifts": 2
+    },
+    {
+      "primes": 21744,
+      "private_bits": 385247,
+      "prefix_bits": 12039,
+      "shifts": 1
+    }
+  ]
+}

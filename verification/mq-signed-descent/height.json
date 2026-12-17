@@ -1,0 +1,258 @@
+{
+  "examples": [
+    {
+      "auxiliary_primes": [
+        3,
+        5
+      ],
+      "basis_L": [
+        10049,
+        235850965418288467
+      ],
+      "branch_M": [
+        800,
+        64000000
+      ],
+      "first_offsets": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "geometric_H": [
+        2,
+        768000000,
+        53687091200000000000000000000000000
+      ],
+      "integer_competitors": {
+        "after_cross_entry": 8,
+        "after_output_diagonals": 64,
+        "input_rows": [
+          [
+            1,
+            1,
+            -1,
+            0,
+            1,
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "norm_matched_matrices": 65536
+      },
+      "modular": [
+        {
+          "after_both": 1,
+          "after_linear": 441,
+          "box_size": 21,
+          "embedding_bounds_H": [
+            2,
+            2
+          ],
+          "quadruples_covered": 194481
+        },
+        {
+          "after_both": 1,
+          "after_linear": 361,
+          "box_size": 19,
+          "embedding_bounds_H": [
+            1,
+            4
+          ],
+          "quadruples_covered": 130321
+        },
+        {
+          "after_both": 1,
+          "after_linear": 361,
+          "box_size": 19,
+          "embedding_bounds_H": [
+            4,
+            1
+          ],
+          "quadruples_covered": 130321
+        }
+      ],
+      "new_primes": [
+        302921371,
+        278128389443693511257285776231761001
+      ],
+      "old_M1_TH_fails_gap": true,
+      "second_offsets": [
+        10049,
+        20098
+      ],
+      "second_spacing_below_2H1": true
+    },
+    {
+      "auxiliary_primes": [
+        5,
+        3
+      ],
+      "basis_L": [
+        9313,
+        310810650718583881
+      ],
+      "branch_M": [
+        800,
+        64000000
+      ],
+      "first_offsets": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "geometric_H": [
+        2,
+        768000000,
+        53687091200000000000000000000000000
+      ],
+      "integer_competitors": {
+        "after_cross_entry": 8,
+        "after_output_diagonals": 64,
+        "input_rows": [
+          [
+            1,
+            1,
+            -1,
+            0,
+            1,
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "norm_matched_matrices": 65536
+      },
+      "modular": [
+        {
+          "after_both": 1,
+          "after_linear": 961,
+          "box_size": 31,
+          "embedding_bounds_H": [
+            2,
+            2
+          ],
+          "quadruples_covered": 923521
+        },
+        {
+          "after_both": 1,
+          "after_linear": 961,
+          "box_size": 31,
+          "embedding_bounds_H": [
+            1,
+            4
+          ],
+          "quadruples_covered": 923521
+        },
+        {
+          "after_both": 1,
+          "after_linear": 961,
+          "box_size": 31,
+          "embedding_bounds_H": [
+            4,
+            1
+          ],
+          "quadruples_covered": 923521
+        }
+      ],
+      "new_primes": [
+        433655857,
+        289809781800328638730091778833494963
+      ],
+      "old_M1_TH_fails_gap": true,
+      "second_offsets": [
+        9313,
+        18626
+      ],
+      "second_spacing_below_2H1": true
+    }
+  ],
+  "scope": "Two explicit paired substitutions, quadratic coefficient boxes and two-row norm-matched integer competitors. Finite endpoint and color tests. No exhaustive search over the infinite ring or arbitrary row counts.",
+  "screening": [
+    {
+      "b": 3,
+      "candidate_pairs": 2,
+      "colors": 1,
+      "slot_counts_skip_first_second_both": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "words": 1
+    },
+    {
+      "b": 4,
+      "candidate_pairs": 3,
+      "colors": 1,
+      "slot_counts_skip_first_second_both": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "words": 1
+    },
+    {
+      "b": 5,
+      "candidate_pairs": 4,
+      "colors": 2,
+      "slot_counts_skip_first_second_both": [
+        244,
+        56,
+        224,
+        500
+      ],
+      "words": 256
+    },
+    {
+      "b": 6,
+      "candidate_pairs": 4,
+      "colors": 2,
+      "slot_counts_skip_first_second_both": [
+        208,
+        24,
+        72,
+        720
+      ],
+      "words": 256
+    },
+    {
+      "b": 7,
+      "candidate_pairs": 5,
+      "colors": 3,
+      "slot_counts_skip_first_second_both": [
+        52089,
+        23352,
+        49617,
+        170187
+      ],
+      "words": 59049
+    }
+  ],
+  "script_sha256": "d6bca76979e56fdb90ed1de7613572c23e2c07723e3f25226ecc8cd351ecb94a",
+  "size_endpoint_cases": 36,
+  "status": "PASS"
+}

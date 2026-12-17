@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "script_sha256": "03f43d678faae9bdf78ec3c695f3e5d2a6752397a46143e61ef709b8d5de3fba",
+  "scope": "Normalized integer weights. Exhaustive partitions up to total 18 with at most nine parts, five extra partitions and five equal-weight blocks by cardinality. This is not a field or full descent test.",
+  "profiles": {
+    "exhaustive_blocks": 1409,
+    "exhaustive_projections": 67956,
+    "class_6": 8322,
+    "unmarked": 216,
+    "empty": 1419,
+    "max_at_0.01": 100,
+    "max_at_0.15": 64,
+    "max_at_0.22": 16,
+    "max_at_1/3": 5832,
+    "second_at_0.42": 4,
+    "second_at_0.12": 32,
+    "outside_support": 27445,
+    "y_at_0.58": 1,
+    "class_4": 112,
+    "class_5": 22542,
+    "class_3": 25272,
+    "class_2": 9648,
+    "class_1": 2655,
+    "extra_blocks": 5,
+    "extra_projections": 180,
+    "uniform_blocks": 5,
+    "uniform_projections": 415,
+    "distinct_y": [
+      136,
+      104,
+      171,
+      37,
+      160,
+      85
+    ],
+    "distinct_z": [
+      481,
+      173,
+      204,
+      35,
+      165,
+      85
+    ]
+  },
+  "table": {
+    "I and II-IV larger": {
+      "beta": "7483/10350",
+      "gap": "83/41400"
+    },
+    "II smaller": {
+      "beta": "4286/5175",
+      "gap": "917/165600"
+    },
+    "III-V smaller": {
+      "beta": "182/207",
+      "gap": "2183/414000"
+    },
+    "V larger": {
+      "beta": "4154/5175",
+      "gap": "59/20700"
+    },
+    "VI": {
+      "beta": "182/207",
+      "gap": "91/207000"
+    },
+    "high successor": {
+      "beta": "182/207",
+      "gap": "4/5175"
+    }
+  },
+  "comparisons": {
+    "profile_pairs": 365685,
+    "swaps": 67135,
+    "parity_endpoint_checks": 1462740,
+    "minimum_low_gap_by_class_pair": {
+      "1 to 1": "3023/836280",
+      "1 to 2": "3023/836280",
+      "1 to 3": "3023/836280",
+      "1 to 4": "3023/836280",
+      "1 to 5": "7039/83628",
+      "1 to 6": "926081/4599540",
+      "2 to 2": "43/8280",
+      "2 to 3": "43/8280",
+      "2 to 4": "43/8280",
+      "2 to 5": "71/828",
+      "2 to 6": "173/1035",
+      "3 to 3": "43/8280",
+      "3 to 4": "43/8280",
+      "3 to 5": "71/828",
+      "3 to 6": "181/2070",
+      "4 to 4": "3223/29400",
+      "4 to 5": "181/2070",
+      "4 to 6": "181/2070",
+      "5 to 5": "59/20700",
+      "5 to 6": "181/2070",
+      "6 to 6": "1981/45540"
+    }
+  },
+  "startup": {
+    "prefix_checks": 18,
+    "bad_pairing_beta": "127/147",
+    "successor_exponent": "29/40",
+    "weak_prefix_bound": "99/100"
+  }
+}

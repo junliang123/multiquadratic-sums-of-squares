@@ -1,0 +1,735 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Degrees and unique sums of squares in infinite real multiquadratic fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{Tr}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.19}
+\raggedbottom
+\title[Degrees and unique sums of squares]{Degrees and unique sums of squares\\in infinite real multiquadratic fields}
+\date{16 December 2026}
+\thanks{AI-assisted research draft. Independent review is invited.}
+\begin{document}
+\begin{abstract}
+For every infinite real multiquadratic field we construct an infinite
+sequence of integers with unique subset sums of squares, allowing
+competitors in the whole field. Using a trace identity we
+obtain a sum of degree $2^b$ and length $b+1$. All the roots lie in
+an extension of its field of degree at most two. We use prescribed signs at four real
+places and a linear evaluation on an auxiliary integral basis at two.
+A quantitative condition on the splitting of square classes gives a
+near-quadratic lower bound in the degree by a separate transfer from
+integral quadratic forms. This includes composita of finite blocks
+with disjoint prime supports and arbitrary internal overlaps. For finite
+index subfields we also obtain completely normal sums sharing many
+initial power traces.
+\end{abstract}
+\maketitle
+
+\section{Degree bounds}
+Let $K$ be a subfield of $\Q(\sqrt p:p\text{ prime})$ of infinite
+degree over $\Q$. All roots in a representation must be algebraic
+integers in $K$. Equivalence allows permutations, independent signs
+and insertion or deletion of zeros. Write $\ell_K(S)$ for the smallest
+number of squares representing $S$. Its supremum over sums of squares
+is $P(\OO_K)$. For a finite subfield $F\subset K$ we allow all roots
+of a competing representation to lie outside $F$.
+
+\begin{thm}\label{univ}
+There are $x_1=1,x_2,\ldots\in\OO_K$ such that every finite subset
+sum $\sum_{i\in I}x_i^2$ has only the indicated representation up to
+equivalence, and
+\[
+ [\Q(x_1,\ldots,x_n):\Q]\le 2^{n+1}.
+\]
+In fact for $n\ge2$ the sum of the first $n$ squares generates a
+field of degree exactly $2^{n+1}$. The subset sums have distinct
+absolute traces when computed in a common finite field.
+\end{thm}
+
+Thus for each $b\ge3$ there is a field of degree exactly $2^b$
+inside $K$ containing a sum of length $b-1$ over $\OO_K$. We may
+choose the fields in an increasing tower. This quantifies the
+unboundedness problem discussed in \cite[\S4]{DG}. Our previous
+sequence argument \cite{inv} used a least trace outside a subfield
+without controlling the degree of the new root. The proofs of
+Theorems~\ref{univ} and \ref{gain} are independent of the probabilistic input below.
+Section~\ref{twoscales} improves the degree count and distinguishes
+the field of the sum from the field containing its roots.
+
+Let $V$ consist of the positive squarefree integers $d$ with
+$\sqrt d\in K$. Addition $\oplus$ means symmetric difference of prime
+supports. We use positive radicals in a fixed embedding. Put
+\[
+ M(d)=\min\{t:\ d=uv,\quad u,v>1,\quad (t,d)=1,\quad tu\in V\},
+\]
+with minimum $+\infty$ for the empty set. Then $tv\in V$ as well.
+
+\begin{thm}\label{blocks}
+Suppose $M(d)\ge d^\varepsilon$ for infinitely many $d\in V$, for
+some fixed $\varepsilon>0$. For every sufficiently large power of
+two $D$ there are infinitely many fields $F\subset K$ of degree $D$
+containing $n\gg_\varepsilon D^2/(\log D)^2$ integers $y_i$ such that
+every subset sum $S_I=\sum_{i\in I}y_i^2$ has length $|I|$ and a unique
+representation in $\OO_K$. For $I\ne J$ the conjugates of $S_I-S_J$
+over each intermediate field $E$ form an $E$-basis of $F$.
+\end{thm}
+
+Theorem~\ref{blocks} uses \cite[Theorem 2]{gram} only for the supply
+of matrices. For example, suppose $V$ is a direct sum of infinitely
+many nonzero finite spaces on pairwise disjoint sets of primes. Take
+$d$ least among the nontrivial words of a block. Both $tu$ and $tv$
+meet that block, so both are at least $d$. Hence $t^2d\ge d^2$.
+The ranks of the blocks need not be bounded.
+
+\section{Denominators and signs}
+The elements of $K$ have unique finite expansions $\sum_{e\in V} c_e
+\sqrt e$ over $\Q$. This follows by separating the sign characters in
+a finite compositum of prime radicals and taking invariants. Write
+$T$ for trace to $\Q$ divided by the degree of any containing finite
+field. Thus $T(x^2)=\sum e c_e^2$.
+
+\begin{lemma}\label{den}
+For $x\in\OO_K$ with $T(x^2)\le C d$, all its coefficients have
+one common power-of-two denominator $Q\le d^{o(1)}$ as $d\to\infty$,
+uniformly for fixed $C$.
+\end{lemma}
+\begin{proof}
+Work over $L=\Q(\zeta_8)=\Q(i,\sqrt2)$, where
+$\zeta_8=(1+i)/\sqrt2$. For the odd primes involved put
+$\xi_p=\sqrt p$ for $p\equiv1\bmod4$, and $\xi_p=i\sqrt p$
+otherwise. Put $w_p=(1+\xi_p)/2$. Products of distinct $w_p$,
+including the empty product, form an integral basis over $\OO_L$.
+Indeed each new prime is unramified in the preceding field, and
+the relative basis $1,w_p$ has squarefree discriminant ideal $(p)$,
+so every local index is trivial.
+
+The integral multilinear expansion in the $w_p$ has the same total
+degree $k$ as the expansion in the $\xi_p$, by invertible affine
+substitution. The latter coefficients are powers of $i$ times
+$c_f+c_{2f}\sqrt2$ for odd $f$. Multiplication by $2^k$ makes them
+integral, so $2^kc_e\in\Z$ by $\OO_{\Q(\sqrt2)}=\Z[\sqrt2]$.
+For a nonzero term involving $k$ odd primes, $k!/4^k\le e c_e^2
+\le Cd$, giving $k=O_C(\log d/\log\log d)$. The zero element needs
+no denominator.
+\end{proof}
+
+Fix a finite multiquadratic field $H\subset K$ generated by odd
+radicals and a sign function $\rho$ on $G=\Gal(H/\Q)$. Suppose
+each sign occurs on a proportion at least $\beta$ and that each
+of a set of generating flips changes the sign on a proportion at
+most $\theta$. Write $P$ for the finite prime support of $H$.
+Let $d\in V$ be odd, with a prime outside $P$. Write $d=d_0d'$,
+where $d_0$ is supported on $P$ and $(d',\prod_{p\in P}p)=1$.
+For a real embedding restricting to $\sigma$ on $H$, call the
+branch with sign $-\rho(\sigma)$ on $\sqrt d$ small.
+
+\begin{lemma}\label{small}
+Suppose $x\in\OO_K$ is bounded by $C\sqrt d$ at all real embeddings
+and by $C$ on all small branches. For each active radical $e$ of $x$
+write $e=a_0tu$ with $a_0$ supported on $P$, $u\mid d'$ and
+$t$ supported outside $P$ and $d$. Then
+\[
+ t\le d^{\max(1/2-\beta,\theta/2)+o(1)} .
+\]
+The bound is uniform for fixed $C,H,\rho$.
+\end{lemma}
+\begin{proof}
+Group radicals by cosets of $V_H+\langle d\rangle$, where $V_H$
+is the space for $H$. Each group separately satisfies the two
+bounds. Indeed, holding $H$ and $\sqrt d$ fixed, distinct cosets
+give distinct orthogonal characters on the remaining group of
+flips. The mean square is the sum of the group squares. One may
+work in a finite layer containing all terms.
+
+With $v=d'/u$, the group of $e$ has the form
+\[
+ \sqrt{a_0tu}\left(A+\frac{\sqrt d}{u} B\right),\qquad A,B\in H .
+\]
+The radicals of the two types have indices $atu$ and $atv$,
+respectively. Their factors in $A,B$ are
+$\sqrt{a/a_0}$ and $\sqrt{a/(a_0d_0)}$ times their rational
+coefficients. They lie in $H$ by the coset condition, even when
+$\sqrt{a_0}$ and $\sqrt{d_0}$ do not. By Lemma~\ref{den} a common
+integer $Q_0\le d^{o(1)}$ clears both denominators, since $a_0d_0$
+is bounded. The small branch, and the half sum and difference
+of the two bracketed values, give
+\[
+ \left|\sigma A-\rho(\sigma)\frac{\sqrt d}{u}\sigma B\right|
+ \le \frac C{\sqrt{tu}},\quad
+ |\sigma A|\le C\sqrt{\frac d{tu}},\quad
+ |\sigma B|\le C\sqrt{\frac ut}.
+\]
+If one coefficient vanishes, the first inequality and the norm
+of the other give $t\le d^{o(1)}$. If $A/B$ is nonzero rational,
+then on at least a fraction $\beta$ of the embeddings the terms
+inside the absolute value have opposite signs before subtraction.
+There both individual bounds improve by a factor $\sqrt d$.
+Taking norms gives $tu,tv\le d^{1-\beta+o(1)}$, proving the claim.
+
+Otherwise some generating flip $\tau$ gives
+$W=A\,\tau B-(\tau A)B\ne0$. At places where the sign function
+does not change, the leading terms cancel and
+$|\sigma W|\le 2C^2/t$. At the other places use
+$|\sigma W|\le 2C^2\sqrt d/t$. The norm of $Q_0^2 W$ now gives
+$t\le d^{\theta/2+o(1)}$.
+\end{proof}
+
+\section{One new square in an arbitrary field}
+For the universal statement take a biquadratic $H\subset K$ generated
+by odd radicals. Such radicals have infinite rank since the parity of
+the support at 2 imposes at most one linear condition. If $V$ has an
+odd word $r\equiv3\bmod4$, include one such $\sqrt r$ in $H$. Let
+$\rho$ be negative at one place and positive at the other three.
+Thus $\beta=1/4$ and $\theta=1/2$ in Lemma~\ref{small}.
+
+Given a finite list of previously represented sums $S$, let $P_0$
+tend to infinity, larger than all primes used by $H$ and the old
+roots. Take $d$ to be the least odd word of $V$ having some prime
+$p>P_0$. Fix one such $p$ and let $\tau$ flip just $\sqrt p$ in
+the full compositum, restricted to $K$. In particular $\tau$ fixes
+$H$ and the old sums. Take $\delta=1$ if $d\equiv1\bmod4$ and
+$\delta=\sqrt r$ otherwise. Choose $c\in\OO_H$ such that
+\[
+ \left|\sigma(\delta/2+c)-\rho(\sigma)\sqrt d/2\right|\le C_H,
+ \qquad x=(\sqrt d+\delta)/2+c .
+\]
+This is possible by rounding the coefficients in a fixed integral
+basis of $H$ in the real embedding space. The element $x$ is
+integral by the polynomial $X^2-\delta X+(\delta^2-d)/4$ before
+translation. The constant can absorb any bounded additional shifts
+in $\OO_H$. Write $a=\delta/2+c$.
+
+Consider any representation $Y\cdot Y=S+x^2$ and let
+$Z=Y-\tau Y$. On the small branch the Euclidean norm of $Y$ is
+$O(1)$, and on the other branch it is at most $\sqrt d+O(1)$.
+All implied constants are independent of the row count. Consequently
+\begin{equation}\label{upper}
+ T(Z\cdot Z)\le d+O(\sqrt d).
+\end{equation}
+Each entry of $Y$ satisfies Lemma~\ref{small}. The active radicals
+of $Z$ are precisely those involving $p$ in the corresponding
+component of $Y$, with their coefficients doubled.
+
+\begin{lemma}\label{odd}
+Write $Z_i=\sum_e b_{ie}\sqrt e$. Then
+$\sum_i\sum_{e\ {\rm odd}} b_{ie}^2\ge1$.
+\end{lemma}
+\begin{proof}
+In the auxiliary ring from Lemma~\ref{den},
+\[
+ \Big(\sum_i Z_i\Big)^2\equiv Z\cdot Z
+ \equiv (Y-\tau Y)\cdot(Y+\tau Y)
+ =(\delta+2c)\sqrt d\equiv1\pmod2.
+\]
+Indeed $\delta^2d\equiv1\bmod4$, so $(1+\delta\sqrt d)/2$ is
+integral. It follows that $(\sum_i Z_i-1)/(1+i)$ is integral,
+since its square is integral.
+
+For each choice of signs $\epsilon_p$, evaluate the unique
+multilinear expansion in $w_p$ at $(1+\epsilon_p)/2$.
+This is an $\OO_L$-linear map to $\OO_L$, sufficient to preserve
+the last divisibility. It need not preserve products.
+Now $\OO_L=\Z[i]\oplus\zeta_8\Z[i]$ by the integral power basis
+of $\zeta_8$ (translate $X^4+1$ at 2), and $\sqrt2=(1-i)\zeta_8$.
+The first component of each evaluation is a Gaussian integer
+\[
+ B_i(\epsilon)=
+ \sum_{e\ {\rm odd}} b_{ie}\,
+ i^{-\#\{p\mid e:p\equiv3\bmod4\}}
+ \prod_{p\mid e}\epsilon_p .
+\]
+Even radicals contribute only to the second component.
+Thus $\sum_i B_i(\epsilon)\equiv1\bmod(1+i)$ at every vertex.
+At each vertex $\sum_i |B_i(\epsilon)|^2\ge1$.
+Averaging and using orthogonality of the distinct sign characters
+proves the lemma.
+\end{proof}
+
+\subsection*{Forcing the single radical}
+All active odd $e$ in $Z$ satisfy $e\ge d$ by the choice of $p$.
+If $V$ contains even words, fix one $2r_0\in V$ and also take
+$P_0>2r_0$. For each active even $e$, the odd word $e\oplus(2r_0)$
+retains $p$, whence $e\ge d/r_0$. By Lemma~\ref{den}, every nonzero
+$b_{ie}$ has magnitude at least $d^{-o(1)}$. Since
+\[
+ \sum_{i,e\ {\rm odd}} e b_{ie}^2\ge d,
+\]
+the $O(\sqrt d)$ remainder in \eqref{upper} excludes all even terms.
+
+For an active odd $e=a_0tu$ as in Lemma~\ref{small}, write $d'=uv$.
+Then $d'\mid d$ and
+\[
+ \frac ed=\frac{a_0t}{d_0v}\ge1,\qquad
+ t\le d^{1/4+o(1)},\qquad d_0v\le a_0t .
+\]
+If $e>d$, the excess $e-d$ is at least $d/(d_0v)\ge d^{3/4-o(1)}$,
+again too large after multiplication by $b_{ie}^2$. Thus only $d$
+survives. Write $Z_i=b_i\sqrt d$. Since $d$ is squarefree, integrality
+gives $b_i\in\Z$. Lemma~\ref{odd} and \eqref{upper} give
+$\sum b_i^2=1$ for large $d$. Up to a permutation and sign,
+$Y_1-\tau Y_1=\sqrt d$ and the other entries are fixed.
+Subtracting the conjugate sum-of-squares identity gives
+$Y_1+\tau Y_1=2a$, hence $Y_1=x$. The other entries represent $S$.
+
+\subsection*{Iteration and degree}
+Start with $1$, whose only representation is trivial since the
+normalized trace of a nonzero integral square is at least one by
+the arithmetic-geometric mean inequality. Apply the preceding step
+to all previous subset sums at once. Choose $P_0$ anew each time.
+By increasing $d$ the normalized trace of the new square can exceed
+the sum of the preceding traces. This separates all finite subset sums.
+
+At each step one can arrange that $a$ has all four radical
+coordinates of $H$ nonzero. A bounded integral shift suffices,
+for instance one of five multiples of the sum of the four basis
+radicals. Each new $\sqrt d$ is independent of $H$ and its predecessors
+by its fresh prime. In $x^2=a^2+d/4+a\sqrt d$, the last summand
+has all four coordinates of the new coset. No other square in the
+sequence uses that coset. Thus an automorphism fixing the sum of
+the first $n\ge2$ squares must fix every one of those characters.
+They span the two directions of $H$ and all $n-1$ new directions.
+The same proof works for a sum of $1$ and any $n-1$ of the subsequent
+squares. Independence gives infinitely many distinct fields of that
+degree. This proves Theorem~\ref{univ}.
+
+
+
+\section{An exact trace identity}\label{twoscales}
+The four-place argument has the advantage that the sum generates a
+field containing its roots. We can improve the degree count by a
+separate argument using the same odd-coefficient lower bound.
+
+\begin{thm}\label{gain}
+In every $K$ as above there is a sequence $1,y_1,y_2,\ldots$ with
+unique representations for all finite subset sums of squares in
+$\OO_K$. For every nonempty finite $J$ of size $b$ put
+$S_J=1+\sum_{j\in J} y_j^2$. Then
+\[
+ \ell_K(S_J)=b+1,\qquad [\Q(S_J):\Q]=2^b,\qquad
+ [\Q(y_j:j\in J):\Q]\le 2^{b+1}.
+\]
+For every $b\ge2$ there are infinitely many subfields $F\subset K$
+of degree $2^b$ with $P(\OO_F)\ge b$, witnessed by sums generating
+$F$ that retain their lengths over $\OO_K$.
+\end{thm}
+\begin{proof}
+Use the least odd $d$ and fresh $p$ from the proof of
+Theorem~\ref{univ}, restricting the thresholds to an unbounded
+subsequence of one residue class of $d$ modulo four. Set $r=1$
+if this class is one. Otherwise fix an odd $r\in V$ congruent to
+three modulo four and take $p>r$. Put $g=d\oplus r$ and $m=\sqrt d$.
+For a positive odd $k$ with $0<k\sqrt r<m$, set
+\[
+ h=k\sqrt r+2l,\qquad y=(\sqrt d+h)/2,\qquad
+ \lambda=k\sqrt r/\sqrt d,\qquad l\in\{0,1\}.
+\]
+The element $y$ is integral as before. Fix any
+$0<\nu<1/2$. We claim that every such $k$ with
+\begin{equation}\label{band}
+          k\ge d^\nu,\qquad m-k\sqrt r\ge d^\nu
+\end{equation}
+forces $y$ up to sign in every representation of every $S+y^2$ in
+the finite batch, once $d$ is sufficiently large. In particular one
+may take the odd integer nearest to $m/(2\sqrt r)$.
+
+For a competing column $Y$ put $Z=Y-\tau Y$, $W=Y+\tau Y$ and
+$E=T(Z\cdot Z)-d$. Write
+\[
+ Z=\sum_{p\mid e} b_e\sqrt e,\qquad
+ W=\sum_{p\nmid f} c_f\sqrt f
+\]
+with rational vectors. We have $Z\cdot W=\sqrt d\,h$. Since
+$h\sqrt d\equiv1\bmod2$, the vertex argument of Lemma~\ref{odd}
+again gives $\sum_{p\mid e,\,e\ {\rm odd}}\|b_e\|^2\ge1$.
+Consequently
+\begin{equation}\label{excess}
+ E\ge \sum_{p\mid e,\,e\ {\rm odd}}(e-d)\|b_e\|^2+
+          \sum_{p\mid e,\,e\ {\rm even}} e\|b_e\|^2\ge0 .
+\end{equation}
+We have the exact identity
+\begin{equation}\label{gap}
+ T\big((W-\lambda Z)\cdot(W-\lambda Z)\big)
+           +(1-\lambda^2)E=4T(S)+4l^2 .
+\end{equation}
+Indeed $Z\cdot Z+W\cdot W=4S+d+h^2$, $\lambda^2$ is rational,
+and $h-\lambda\sqrt d=2l$.
+
+Let $C\ge1$ bound the right side in \eqref{gap}. Since the entries
+of $Y$ have size $O(\sqrt d)$ at all places, all the vector entries
+above have a common denominator $Q\le d^{o(1)}$ by Lemma~\ref{den}.
+The constant is uniform over $k,l$ and the row count.
+By \eqref{band} and \eqref{gap}, $E\le C m/d^\nu$. This excludes any
+active even $e$ by $e\ge d/r_0$ and \eqref{excess}. Suppose a moved
+odd $e\ne d$ occurs, and take a nonzero coordinate $b$ of $b_e$.
+Write $e=tv$, $f=e\oplus g=tu$, $uv=g$ and $a=(d,r)$.
+Then
+\[
+ e-d=\frac{v}{r}(rt-a^2u)\ge v/r ,
+\]
+since $e>d$. In $W-\lambda Z$ the corresponding coefficient at
+$\sqrt f$ comes from just this pair. For the corresponding coordinate
+$c$ of $c_f$, orthogonality and \eqref{gap} give
+\[
+ |c\sqrt f-bk\sqrt{re/d}|\le\sqrt C .
+\]
+The second term has magnitude at least $k/Q$, so $c\ne0$ under
+\eqref{band}. Also $|b|\le2$ from $T(Z\cdot Z)=d+E$.
+Using $\sqrt{f/e}=u/\sqrt g$ and $|c|\ge1/Q$ now gives
+$u\ll Qk$, with constants depending only on the fixed data.
+Thus $v=g/u\gg d/(Qk)$, and
+\[
+ E\ge(e-d)b^2\gg d/(Q^3 k).
+\]
+By \eqref{gap}, $d-k^2r\ll Q^3 k$, contradicting
+$m-k\sqrt r\ge d^\nu$. This proves that only $d$ survives.
+
+Integrality gives $b_d\in\Z^{\#\mathrm{rows}}$, and
+$\|b_d\|^2=1+E/d<2$. By Lemma~\ref{odd} there is a single unit
+entry up to sign. After signs and permutation we have
+$Z_1=\sqrt d$ and $W_1=h$ by $Z\cdot W=\sqrt d\,h$.
+Hence $Y_1=y$, proving the claim.
+
+Start with $1$, take $l=0$, and apply this step to all earlier
+subset sums. The words $g_j=d_j\oplus r$ are independent by their
+fresh primes. Each square $y_j^2$ has precisely the two radical
+coordinates $1,\sqrt{g_j}$, both nonzero. Thus
+$\Q(S_J)=\Q(\sqrt{g_j}:j\in J)$. The roots lie in this field after
+adjoining $\sqrt r$. When $r>1$, its class is independent of all
+$g_j$, and the automorphism over $\Q(S_J)$ flipping $\sqrt r$
+negates every $y_j$. Uniqueness in $\OO_K$ then precludes any
+representation in $\OO_{\Q(S_J)}$.
+
+For the assertion about $P(\OO_F)$ we want the same field to
+contain the roots and be generated by the sum. For $r>1$ run the
+construction with $l=1$ and use $b-1$ indices. Each square now has
+positive coefficients at $\sqrt r,\sqrt{d_j},\sqrt{g_j}$, so the
+sum generates the field of degree $2^b$ containing the roots.
+For $r=1$ use $l=0$ and $b$ indices. The resulting lengths
+are $b$ and $b+1$, respectively. Varying the indices gives
+infinitely many distinct fields by independence.
+\end{proof}
+
+\subsection*{Fixed translations}
+One can even fix a positive odd $k$ in advance. In this case
+\eqref{gap} gives $E=O(1)$ and $T(W\cdot W)=4T(S)+T(h^2)-E=O(1)$.
+The preceding cost argument again excludes moved even terms, and
+$\sum_{p\mid e}\|b_e\|^2=1$ exactly by the common denominator.
+Each active $e$ in $Z$ satisfies $e-d=O(Q^2)$. The radicals in $W$
+use a fixed finite set of primes $P_*$, which we enlarge to contain
+$2$ and the support of $r$. Indeed a bounded trace of a square
+bounds $k! / 4^k$ in the proof of Lemma~\ref{den}, with $k$ there
+the number of odd prime factors. This bounds all denominators and
+then all active indices.
+
+If $e\oplus d$ is supported on $P_*$ then necessarily $e=d$, since
+$e/d$ has bounded denominator and tends to one. Comparing the
+$\sqrt g$ coordinate of $Z\cdot W=h\sqrt d$ gives $b_d\ne0$,
+as only $e=d$ can contribute. In Lemma~\ref{odd} equality now holds.
+At every vertex the Gaussian vector has exactly one nonzero entry,
+a unit. Its row is determined by the signs in $P_*$, since the vertex
+evaluation and projection for $W$ agree with those for $Z$ modulo two.
+Holding these signs fixed, multiply the vector by
+$\prod_{q\mid d}\epsilon_q$ and average over all other signs.
+Only $e=d$ survives, giving the same nonzero vector at every choice
+of the fixed signs. Thus the unit occurs in a single fixed row.
+Orthogonality makes all other rows of $Z$ zero. In that row
+$Z_i=h\sqrt d/W_i$, so every active $e$ differs from $d$ only on
+$P_*$. Again only $d$ survives, proving the assertion.
+
+\section{Transferring matrices under the splitting hypothesis}
+Assume the hypothesis of Theorem~\ref{blocks}. Each fixed word $e\in V$
+is eventually coprime to the eligible $d$. Otherwise $(e,d)$ is a
+proper nontrivial divisor for large $d$, and $M(d)\le e$. This also
+excludes all sufficiently large even candidates by fixing one even word
+if there is one. Restrict to an infinite class modulo four. Choose an
+odd $h$ depending only on $\varepsilon$ so that
+\[
+ \theta=2^{1-h}\binom{h-1}{(h-1)/2}<2\varepsilon .
+\]
+Here the central binomial proportion tends to zero. Take $H$ generated
+by $h$ pairwise coprime radicals from this class and avoid their supports
+thereafter. On their $h$ signs use the majority function as $\rho$.
+Each sign occurs half the time and flipping one generator changes it
+on exactly the proportion $\theta$.
+
+Let $B$ be the subfield of $K$ generated by the radicals coprime to
+$d$. Every integral $x$ satisfying the bounds in Lemma~\ref{small}
+belongs to $B(\sqrt d)$ for all sufficiently large eligible $d$.
+Indeed, a proper split $d=uv$ with $u,v>1$ in that lemma would give
+$M(d)\le a_0t\le d^{\theta/2+o(1)}$, which is impossible. All
+radicals present therefore contain either none or all of the primes
+of $d$. Over $B$ we have
+\[
+ \OO_{B(\sqrt d)}=\OO_B\oplus\frac{\sqrt d+\delta}{2}\OO_B,
+\]
+where $\delta=1$ for residue one, and otherwise is one of the chosen
+generators of $H$ given by a radical. On finite layers of $B$
+containing $H$, the polynomial $X^2-\delta X+(\delta^2-d)/4$
+has squarefree discriminant ideal $(d)$ since the layers are
+unramified at every prime of $d$. Pass to the union.
+
+\subsection*{Recovering the input}
+Start with finitely many matrices over a fixed finite layer with
+columns paired as $U_j,V_j$. We may choose $d$ coprime to all old
+supports, so these matrices are over $B$. Let $H_0\ge1$ bound their
+squared column norms everywhere. Round in $H$ as before, put
+$x=(\sqrt d+\delta)/2+c$ and take
+\[
+ t_j=x+c_j+z,\qquad Y_j=U_j+t_jV_j,
+\]
+where the rational integers $c_j$ are separated by more than $2H_0$
+and $z$ runs over a fixed finite subset of $\OO_H$. Some fixed $R$
+bounds $1+|t_j|$ on the small branch, and $R+\sqrt d$ bounds it
+elsewhere. In particular all entries in any representation of
+either Gram satisfy the bounds for descent above, since their
+column norms are prescribed. Take $\sqrt d>8H_0R$. In an input
+representation each coefficient of $(\sqrt d+\delta)/2$ is
+integral and has all conjugates of size at most $2\sqrt{H_0/d}<1$
+by branch subtraction, so vanishes.
+
+At any row count decompose another output representation uniquely
+as $U'_j+t_j V'_j$ over $\OO_B$. Denote differences of inner products
+by $\Delta$. The differences between branches of the columns are
+$\pm\sqrt d\,V_j$, with sign independent of $j$, and likewise for the
+primed columns. In the inner product of these differences, the
+same-branch terms cancel under $\Delta$. The four remaining terms yield
+\[
+ |\Delta\langle V_j,V_k\rangle|\le4H_0R(R+\sqrt d)/d<1
+\]
+at every place. Hence these integral differences vanish. Put
+\[
+ (A,B_1,B_2)=\Delta(\langle U_j,U_k\rangle,\langle V_j,U_k\rangle,
+\langle U_j,V_k\rangle).
+\]
+Comparing coefficients gives
+$B_1+B_2=0$ and $A+(c_j-c_k)B_1=0$. On the diagonal $B_1=B_2$,
+so the norms of the $U'_j$ are recovered. Thus $|A|\le2H_0$
+everywhere. Off the diagonal this forces $|B_1|<1$ everywhere,
+so all three differences vanish. Consequently the substitution
+gives a bijection on representations at every row count, compatible
+with row signs, permutations and zero rows.
+
+\subsection*{Application and nonvanishing}
+Write $D=2^{h+b}$ and $m=2^b$. The matrix theorem
+\cite[Theorem 2]{gram} gives $n\gg m^2/(\log m)^2$ nonzero integral
+rows of width $m$, distinct up to sign, whose Gram has a unique
+representation over all totally real algebraic integers. Each
+subset Gram $G_I$ has the same uniqueness by adding back and then
+cancelling the omitted multiset. In particular they are distinct.
+Choose an integral column $v$ with $v_m=1$ separating the numbers
+$a_I=v^{\mathsf T}G_Iv$. The product of the quadratic differences
+is nonzero by homogeneity even on this slice and cannot vanish on
+the entire integer grid. Replace the last column by multiplication
+of the matrix by $v$, leaving the others fixed. This operation is
+unimodular and the last diagonal entries are $a_I$.
+
+Let $\eta$ be the sum of the positive basis radicals of $H$,
+including $1$. Use $z=Z\eta$ with $0\le Z\le2bD\,4^n$ integral.
+Merge matching columns of the first and second halves in $b$ rounds,
+with this same $Z$ throughout. At each stage fix the bounds and
+offsets for all subsets and all reserved parameters before choosing
+the next $d_j$. All new supports can be taken disjoint, so the
+resulting roots lie in $F=H(\sqrt{d_1},\ldots,\sqrt{d_b})$ of degree
+$D$. Uniqueness holds in $\OO_K$ for every choice of $Z$.
+
+Only the last original column uses a multiplier at every round.
+In $S_I-S_J$ its squared multiplier has coefficient $a_I-a_J$.
+For each $A\subseteq[b]$, the $H$-coordinate of
+$\prod_{j\in A}\sqrt{d_j}$ has degree at most $2b-|A|$ in $Z$.
+The coefficient at that degree comes only from this square and equals
+$(a_I-a_J)\eta^{2b-|A|}$, since either copy can supply
+$\sqrt{d_j}/2$ for each $j\in A$. This has no zero radical coordinate
+in $H$. At most $D\,4^n$ nonzero polynomials of degree at most $2b$
+must be kept nonzero, so one reserved $Z$ works for all of them.
+
+An element with every radical coordinate nonzero is completely normal.
+Indeed each sign character of $\Gal(F/E)$ extends to $\Gal(F/\Q)$
+by linear algebra over $\F_2$. The associated character projection
+is a nonempty sum of distinct rational radical terms, hence nonzero.
+These projections are independent over $E$ and lie in the span
+of the conjugates over $E$. Varying the last $d_j$ yields infinitely
+many distinct fields. This proves Theorem~\ref{blocks}.
+
+The splitting condition is sufficient. For example, if $V$ is
+generated by $d_j=p_j s_{j-1}s_j$ for distinct odd primes $p_j,s_i$
+with $\log d_{j-1}=o(\log p_j)$, each word $d$ with largest index
+$j\ge2$ meets $d_{j-1}$ at either $p_{j-1}$ or $s_{j-1}$, yet
+contains $p_j$. Thus $M(d)\le d_{j-1}=d^{o(1)}$. The first theorem
+still applies. We leave open the near-quadratic rate for arbitrary
+infinite $K$.
+
+
+\section{Small conjugates and matching power traces}
+Here we use another construction when $K$ has finite index in
+$\Omega=\Q(\sqrt p:p\text{ prime})$. Put $\gamma=\log_2\sqrt{12}<2$.
+\begin{thm}\label{height}
+For each sufficiently large power of two $D$, there is a subfield
+$F\subseteq K$ of degree $D$ containing $n\gg_K D^2/(\log D)^2$
+integers $y_i$ such that every subset sum $S_I$ has the indicated
+unique representation over $\OO_\Omega$, with
+\[
+ \log\big(2+\max_{\sigma,I}|\sigma(S_I)|\big)\ll_K D^\gamma\log D.
+\]
+Every nonempty sum is completely normal and no two are conjugate.
+Among those of length $\lfloor n/2\rfloor$ at least $2^{n/2}$ have
+identical traces of their first $k$ powers, where
+\[
+ k=\left\lfloor c_K D^{1-\gamma/2}/(\log D)^{3/2}\right\rfloor
+\]
+for some $c_K>0$. Their monic minimal polynomials of degree $D$
+agree in the first $k$ coefficients after the leading term.
+\end{thm}
+The trace separation in \cite{even} would force a largest conjugate
+of size at least $(2^n-1)/D$. Here we retain uniqueness while allowing
+collisions of the traces.
+
+\subsection*{Geometric means}
+We detail the changes to the prime construction of \cite{even}.
+Bound the squared column norms at each embedding $\sigma$ of the
+finite input layer by $H_\sigma\ge1$, and let $H$ bound their geometric
+mean. The bounds lift with the same mean to larger finite layers.
+Use a fresh odd prime $p$ and a previously fixed auxiliary odd prime
+$r\equiv p\bmod4$. Put
+\[
+ s=\sqrt p,\quad L=1+2\lfloor s/(2\sqrt r)\rfloor,\quad
+ x=(\sqrt p+L\sqrt r)/2,\qquad x^2=L\sqrt r\,x+(p-L^2r)/4 .
+\]
+As before $1,x$ is an integral basis over the layer omitting $\sqrt p$
+and containing the other prime radicals. Merge $U_j,V_j$ with multiplier
+$x+\lambda_j$ for nonnegative integer multiples $\lambda_j$ of $\sqrt r$.
+For $M\ge1+\sqrt r+\max\lambda_j$ require $s>8HM$.
+The small and large squared norms are bounded by $H_\sigma M^2$
+and $H_\sigma(s+M)^2$, so the new mean bound is $HM(s+M)$.
+
+At every step the competing entries use only finitely many radicals.
+We lift to a finite prime layer containing them. The same branch
+subtraction as above works by geometric means.
+An integral difference bounded by $C H_\sigma$ vanishes if $CH<1$,
+by its absolute norm. Thus the bounds $2\sqrt{H_\sigma}/s$ and
+$4H_\sigma M(s+M)/s^2$ still give descent of inputs and recovery of
+the $V$ block, respectively. We recover all input column norms and
+the relations
+\[
+ B_1+B_2=0,\qquad A+(\lambda_j-\lambda_k)B_1=0
+\]
+in the notation of the preceding section. Spacing greater than $2H$
+suffices to finish a single step.
+
+\subsection*{Using two primes together}
+Index the quantities for two successive primes by $1,2$. Merge four
+columns per index into
+\[
+ U_j=a_j+(x_1+\lambda_j)b_j,\qquad
+ V_j=c_j+(x_1+\widehat\lambda_j)d_j,\qquad
+ Y_j=U_j+(x_2+jL_1\sqrt{r_2})V_j .
+\]
+Take all first offsets separated by more than $2H$, with maximum
+$\Lambda$, $\lambda_j+\lambda_k>4H$ for $j\ne k$, and
+$L_1>4H(1+\Lambda)$. Both stages satisfy their branch bounds.
+At the second stage recover the $V$ block and individual $U$ norms.
+The remaining $A=\Delta\langle U_j,U_k\rangle$ for $j\ne k$ is
+divisible by $L_1$. Recover the four original column norms at the
+first stage by the diagonal argument alone. With $A_{uv}$ denoting
+the inner product differences from choosing $a$ or $b$ at $j,k$,
+each is bounded by $2H_\sigma$. In the integral basis $1,x_1$ both
+coefficients of
+\[
+ A=A_{00}+(x_1+\lambda_j)A_{10}+(x_1+\lambda_k)A_{01}
+       +(x_1+\lambda_j)(x_1+\lambda_k)A_{11}
+\]
+are divisible by $L_1$. Reducing the second coefficient gives
+$A_{10}+A_{01}+(\lambda_j+\lambda_k)A_{11}\equiv0\bmod L_1$.
+The geometric mean bound $4(1+\Lambda)H<L_1$ forces equality to
+zero. The offset sum forces $A_{11}=0$. Now
+$A=A_{00}+(\lambda_j-\lambda_k)A_{10}$ also has mean absolute value
+in the geometric sense less than $L_1$, so vanishes. The distinct
+second offsets recover all mixed terms. Apply single-step recovery
+to the first stage to complete the bijection.
+
+\subsection*{Selection and size}
+As in \cite{even}, color odd primes by residue modulo four and sign
+character on $\Gal(\Omega/K)$, with at most $R=2[\Omega:K]$ colors.
+Fix one auxiliary prime per nonempty color. Put $a=\max(2,\max_r\sqrt r)$
+and $T_0=100a^2D$. From a mean bound $H$ choose candidate pairs by
+Bertrand's postulate with
+\[
+ T_0H^2<s_1<2T_0H^2,\qquad
+ 32T_0^4H^6<s_2<64T_0^4H^6 .
+\]
+For the first offsets use consecutive positive multiples of
+$\lceil5H\rceil\sqrt{r_1}$, at most $D$ of them. Thus
+$\Lambda\le6aDH$, $L_1\ge s_1/a-1>4H(1+\Lambda)$ and $L_1<3T_0H^2$.
+Take $M_1=T_0 H/10$, $H_1=3T_0^2H^4$, $M_2=T_0^2 H^2$.
+These dominate the necessary bounds, with $8H_1M_2<s_2$.
+After the pair take $H'=200T_0^8H^{12}$, which bounds
+$H_1M_2(s_2+M_2)$. If only one prime is retained, use the first
+offset rule with its own auxiliary and $M_1$ for that single step.
+The same $H'$ suffices in every case. The intervals are disjoint,
+and even the largest squared column norm grows by a factor at most
+$(3T_0H^2)^2(65T_0^4H^6)^2\le(H')^2$ per pair.
+
+For $D=2^b$, start at $H_0=D^{10}$ and take $\lceil(b+R)/2\rceil$
+pairs, updating by this rule. Discard colors appearing once. Then
+discard one prime at a time from colors of size at least three
+until exactly $b$ remain, possible since $b>2R$. Use them in order,
+respecting the original pair boundaries. Let $h$ be the number of
+retained colors. With $m=2^{b-h}$ take the rows from \cite[Theorem 2]{gram},
+using $n=\lfloor e^{-10^7}m^2/(2(\log m)^2)\rfloor$.
+Choose $v_1=1$, $1\le v_j\le n+1$, with all $u_iv\ne0$ by the grid
+bound on the product of these linear forms. Multiply the rows by
+$(v,2v+e_2,\ldots,2v+e_m)$, a unimodular matrix. Row signs now
+make all entries positive, and the squared column norms are at most
+$n(2m(n+1)+1)^2\le H_0$.
+
+Index the $D$ positions by subsets of the $b$ primes and use only
+those meeting each color in an even number of indices. There are $m$
+such positions. Pad the rest by zero columns and pair by successive
+bits. Zero diagonals force zero columns. The parity argument of
+\cite{even} puts the roots in $F=\Q(\sqrt{p_j r_j}:1\le j\le b)$,
+where $r_j$ is the auxiliary of the corresponding color.
+Indeed each active multiplier expands into positive rational multiples
+of products of these generators indexed by subsets of the active
+position. The degree is $D$ by independence, and $F\subseteq K$
+by the color choice. Two active positions can cover all bits,
+since even in an odd color of size at least three we can take all
+but the first bit and the first two bits. Thus every nonempty sum
+has all radical coordinates positive, by expanding the square of each
+row. This gives complete normality, and only the identity embedding
+maximizes the absolute value. The sums are distinct by the bijections,
+hence pairwise nonconjugate.
+
+The logarithms of the successive bounds grow at least geometrically.
+Their sum is $O_K(12^{\lceil(b+R)/2\rceil}\log D)$, so the largest
+conjugate also satisfies the claimed estimate. Write $\mathcal H$
+for two plus this largest absolute value. The number of possible
+power trace vectors is at most $(2D)^k\mathcal H^{k(k+1)/2}$ by
+integrality. For sufficiently small $c_K$ this is at most $2^{n/4}$.
+There are at least $2^n/(n+1)$ subsets of size $\lfloor n/2\rfloor$.
+Pigeonholing and Newton's identities finish the proof.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{DG} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna,
+\href{https://doi.org/10.1007/s13163-026-00562-y}{\emph{Pythagoras
+numbers for infinite algebraic fields}}, \S4.
+\bibitem{inv}
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-involution-v1/infinite-multiquadratic}{Earlier project draft on infinite sequences with unique representations},
+version mq-involution-v1.
+\bibitem{gram}
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/papers/mq-exact-length/mq-exact-length.pdf}{\emph{Unique sums of squares and normal elements in real multiquadratic fields}},
+companion draft, version mq-exact-length-v1.
+\bibitem{even}
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-even-products-v1/infinite-multiquadratic}{\emph{Descent by even products for unique sums of squares}},
+companion draft, version mq-even-products-v1.
+\end{thebibliography}
+\end{document}

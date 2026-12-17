@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Selecting shifts for unique integral sums of squares in multiquadratic fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\hc}{\mathrm h}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.20}
+\raggedbottom
+\title[Selecting shifts for unique sums of squares]{Selecting shifts for unique integral sums\\ of squares in multiquadratic fields}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. The arguments and the separate quantitative matrix input await independent peer review and formal verification.}
+\begin{document}
+\begin{abstract}
+We transfer uniqueness of integral Gram representations to scalar
+sums of squares. Among the square classes using a chosen prime, we
+allow several of comparable size. A sublinear counting condition
+suffices, with an alternative criterion using a binary bilinear form.
+For a prescribed direction of the right congruence and character,
+a degree-$D$ field can use all $D$ input columns. The proof selects a
+scale at which a sequence of real spans stops growing, then separates
+bad shifts by a determinant estimate. A family with linear counts
+shows the limit of the support bound used here.
+\end{abstract}
+\maketitle
+\section{Hypotheses and length bound}
+Let $V$ be an infinite binary space of positive squarefree integers.
+Addition $\oplus$ is symmetric difference of prime sets, with zero $1$.
+Set $K=\Q(\sqrt d:d\in V)$, fix a finite-index subfield $K_*\subseteq K$,
+and let $B$ be any totally real algebraic field whose finite subfields
+are unramified at the odd primes used by $V$. One may take $B=\Q$.
+
+Choose disjoint finite sets $P_i$ of odd primes used by $V$.
+Let $C_i$ be the projection of $V$ to $P_i$. Choose $w_i\in C_i$
+and $p_i\mid w_i$ prime. Assume $w_iF_0\in V$ for a fixed squarefree
+$F_0$, discarding sets meeting $F_0$. In particular $F_0=1$ is allowed.
+For $x\ge1$ set
+\[
+ \T_i(x)=\{c\in C_i:p_i\mid c,\ c\le xw_i\},\qquad
+ N_*(x)=\sup_i|\T_i(x)|.
+\]
+Assume $c\ge\kappa w_i$ whenever $c\in C_i$ and $p_i\mid c$, with
+fixed $0<\kappa\le1$. No lower bound relative to $w_i$ is imposed
+on the other nonempty projections. Our first sufficient condition is
+\begin{equation}\label{count}
+                        N_*(x)=o(x).
+\end{equation}
+For the alternative, let $\hc(d)$ count prime divisors $3\bmod4$.
+Let $r_i(x)$ be the rank over $\F_2$ of the symmetric form
+$b(c,f)=\hc(\gcd(c,f))\bmod2$ restricted to the span of differences
+of elements of $\T_i(x)$. We also allow
+\begin{equation}\label{rank}
+ N_*(x)<\infty\text{ for each }x,\qquad
+              \lim_{x\to\infty}\sup_i 2^{r_i(x)}/x=0 .
+\end{equation}
+Both conditions hold for bounded $\dim C_i$. Neither the size
+of the primes in earlier sets nor the total degree of the ambient
+field enters the comparison.
+\newpage
+\begin{thm}\label{theorem}
+Under either \eqref{count} or \eqref{rank}, fix a sufficiently large
+power of two $D$. Take $m=D$ if infinitely many $w_i$ satisfy both
+$w_i\equiv1\bmod4$ and $\sqrt{w_i}\in K_*$. Otherwise take $m=D/2$.
+Subject to the matrix input below, there are infinitely many distinct
+degree-$D$ fields $F\subseteq K_*$, each containing
+\[
+             n=\left\lfloor e^{-10^7}m^2/(2\log^2m)\right\rfloor
+\]
+nonzero algebraic integers $y_j$ such that each
+$S_I=\sum_{j\in I}y_j^2$ has a unique integral representation over
+$BK$, up to signs, permutation and zeros. Its lengths over both rings
+are $|I|$, so $P(\OO_F)\gg D^2/\log^2 D$. The traces of all $S_I$
+are distinct. Every nonempty product of differences $S_I-S_J$
+with $I\ne J$ in each factor is completely normal in $F/\Q$.
+\end{thm}
+
+Completely normal means that over each intermediate field the
+relative conjugates form a basis. Our input from \cite[Section 1]{gram}
+is the existence of $n$ nonzero integer rows of width $m$ whose subset
+Gram matrices are distinct and whose indicated representations are
+unique over all totally real algebraic integers, allowing arbitrary
+finite row counts. The rest of this paper proves the transfer
+conditional on that input. For independent blocks of comparable
+size the earlier method \cite{packets} uses $m=D/16$ under its
+own hypotheses. Our improvement concerns the width, choice of
+directions and normality of products. It leaves the order of growth
+unchanged.
+
+\section{A finite list for one prime}
+Suppress the block index and write $P,C,w,p$. Let $E$ be $B$
+with $\sqrt2$ and the roots of all tower primes outside $P$ adjoined.
+Then $E$ is unramified at $P$, and $BK\subseteq E(\sqrt C)$.
+Each nontrivial class of $C$ has odd valuation at some unramified
+prime, so the full sign group $C^*$ acts over $E$. In particular
+$\tau_p$ changes the signs of the radicals using $p$. It preserves
+$BK$. All integrality and embedding arguments take place in finite
+fields of definition. Write $H$ for maximum absolute conjugate.
+
+\begin{lemma}\label{list}
+Fix $M$. For all integral $x=\sum_{c\in C}\sqrt c\,a_c$, $a_c\in E$,
+with $H(x)\le M\sqrt w$, the terms using $p$ belong to one list
+per block. Its size is bounded uniformly and it may include $w$.
+On the list $\kappa\le c/w\le C_M$ for a fixed $C_M$. The corresponding
+$a_c$ have a common power-of-two denominator independent of the block.
+\end{lemma}
+\begin{proof}
+At every odd place projection divides only by a power of two.
+At primes of $c$, unramifiedness of $E$ removes the possible
+half-step loss in passing to $a_c$. Thus all coefficients are
+integral at odd places.
+\newpage
+\noindent\emph{Counting proof.}
+Suppose there are $k>0$ active terms using $p$. In $(1-\tau_p)x$
+distinguish any one of them. For $l>1$ terms remaining, choose a
+uniform nonzero functional on their span and keep the side containing
+the distinguished term by applying $1+\tau$ or $1-\tau$.
+Any other term lies on the same side with probability strictly
+below $1/2$, since their difference is nonzero. The expected count
+is below $(l+1)/2$, so some choice retains at most $\lfloor l/2\rfloor$.
+Isolation in at most $\lfloor\log_2 k\rfloor$ steps shows that
+$2^{1+\lfloor\log_2 k\rfloor}a_c$ is integral for every active term
+using $p$. By averaging $x^2$ over signs and old embeddings, and
+using the norm bound for each nonzero cleared coefficient,
+\[
+ \sum_{p\mid c,\ a_c\ne0} c\le 4k^2 M^2 w,\qquad
+                     k/2\le N_*(8kM^2).
+\]
+Under \eqref{count} this bounds $k$ by some $k_0$. Thus
+$\T_i(\max(1,4k_0^2M^2))$ is a common list, including terms
+from different elements and arbitrarily many rows.
+
+\medskip
+\noindent\emph{Rank proof.}
+For a nonzero integral $x$ and $r$ the rank of $b$ on its support
+differences we claim
+\begin{equation}\label{house}
+             \min_{a_c\ne0}\sqrt c\le2^{r/2}H(x).
+\end{equation}
+Here words congruent to three modulo four are allowed.
+We include the dyadic argument extending \cite{walsh}.
+Use the vector of all sign conjugates $x_g$ with characters
+$\chi_g(c)=(-1)^{g(c)}$. For $q\in P$ put
+$u_q=\sqrt q$ or $\mathrm i\sqrt q$ according as $q$ is one
+or three modulo four. Translate $g$ by the incidence of $q$
+using $T_q$. Apply the commuting operators
+\[
+ \tfrac12(1+u_q^{-1})\mathrm{Id}+\tfrac12(1-u_q^{-1})T_q .
+\]
+These are integral at two since $u_q^2\equiv1\bmod4$ and $u_q$
+is a dyadic unit. The resulting vector has entries
+$\sum_c\chi_g(c)(-\mathrm i)^{\hc(c)}a_c$.
+
+The phase $\mathrm i^{\hc(c)}$ has polarization $(-1)^{b(c,f)}$
+by counting intersections. Restrict it to the affine hull of
+the support and pull back by an affine projection onto this hull.
+The new phase $F$ agrees on the support and its polar form $b'$
+has rank $r$. For $k_g=|C|^{-1}\sum_c F(c)\chi_g(c)$, squaring
+the modulus and grouping by differences gives
+\[
+ |k_g|^2=|C|^{-1}\sum_{v\in\mathrm{rad}(b')}
+             F(v)\overline{F(1)}\chi_g(v)\in\{0,2^{-r}\}.
+\]
+The summand is a character on the radical. Since $|C|k_g$ is a
+Gaussian integer and its nonzero norm is $|C|^2 2^{-r}$,
+$(1+\mathrm i)^r k_g$ is a Gaussian integer. Indeed an even norm
+allows division by $1+\mathrm i$ at every step.
+\newpage
+Convolution by this integral vector cancels the phase, showing
+that $(1+\mathrm i)^r z_g$ is integral at two for
+$z_g=\sum_c\chi_g(c)a_c$. Thus $2^r z_g^2$ is integral everywhere.
+For each nonzero $z_g$ its average square over old embeddings is at
+least $2^{-r}$. By Cauchy, averaging also over signs gives
+$\E|z|\le2^{r/2}\E z^2$. Pair the sign and embedding values of $x$
+with those of $z$. Orthogonality gives
+\[
+ H(x)\E |z|\ge\E(xz)\ge
+              \min_{a_c\ne0}\sqrt c\,\E z^2 .
+\]
+Cancel the positive mean square to obtain \eqref{house}.
+
+For nonzero $(1-\tau_p)x$ take the least $x_0\ge1$ for which its
+support lies in the affine hull of $\T_i(x_0)$. If $x_0>1$, take a
+sign difference killing the terms in the span of all words using
+$p$ strictly below $x_0w$ while retaining some term. This is possible
+since intersection of that span with the hyperplane using $p$ gives
+the affine hull. The retained differences still have rank at most
+$r_i(x_0)$. By \eqref{house},
+$x_0\le16 M^2 2^{r_i(x_0)}$. Thus \eqref{rank} bounds $x_0$.
+The resulting fixed affine hull has uniformly bounded dimension.
+Projection of $(1-\tau_p)x$ on this finite span clears each
+coefficient by a bounded power of two. Since
+$H(a_c)\le M\sqrt{w/c}$, the norm of the cleared coefficient bounds
+$c/w$ as required.
+\end{proof}
+
+\section{Competing columns}
+Choose a subsequence of common residue modulo four and common
+character of $\sqrt{w_i F_0}$ on the finite group
+$\mathrm{Gal}(K/K_*)$. Fix $W=w_j$ from an earlier member. Then
+$w_i W\equiv1\bmod4$ and $\sqrt{w_i W}\in K_*$ for all later members.
+We need $\sqrt W$ in $E$, and do not need it in $K$.
+In the full-width case take $W=1$.
+
+Say a column has type $S$ if each entry $x$ satisfies $Sx^2$
+integral. Take $S\in\{1,W\}$ and prescribed columns $X,Z$ in
+$E\cap BK$ of types $S,S\oplus W$ respectively, with squared norms
+at most $N\ge1$ at all embeddings. Put
+\[
+ g=\gcd(S,W),\qquad t=\sqrt{wW}/g,\qquad
+                Y=X+(s+t/2)Z .
+\]
+Write $t_+$ for the positive value. Take $2s$ a positive odd multiple
+of $W$. Then $Y$ has type $S$. Indeed $s$ clears the odd denominators
+of $Z$, and at $q\mid W$ one has
+$v_q(t)=1/2-{\bf1}_{q\mid S}$ with $v_q(q)=1$.
+At two $t$ is a unit and $t^2\equiv(2s)^2\equiv1\bmod4$, so the
+multiplier of $Z$ is integral by its trace and norm.
+\newpage
+Consider a finite collection of bands
+\[
+             -2L\le e=s-t_+/2\le-L,\qquad L\ge1.
+\]
+We will specify them using constants independent of their sizes,
+then take the block so late that $t_+\ge10L$ for all bands.
+Given any type-$S$ competitor $Y'$ over $BK$ with the same squared
+norm, put
+\[
+ U=(Y'+\tau_pY')/2,\quad A=(Y'-\tau_pY')/t,\quad
+ \Lambda=Z\cdot Z-A\cdot A,\quad R=U-sA .
+\]
+Both $U,A$ are fixed by $\tau_p$. Thus at every embedding
+$\|U\pm(t_+/2)A\|=\|X+(s\pm t_+/2)Z\|$. In particular
+$\|U-(t_+/2)A\|\le3L\sqrt N$. Subtract the branches and use
+the triangle inequality to get
+$t_+|\|A\|-\|Z\||\le6L\sqrt N$. Hence
+\begin{equation}\label{lambda}
+ \|A\|\le2\sqrt N,\qquad t_+H(\Lambda)\le18NL,\qquad
+ \|R\|^2=\|X\|^2+(t_+^2/4-s^2)\Lambda .
+\end{equation}
+The identity follows by comparing sums and differences of the
+two squared norms. We use bilinear self-products at real embeddings.
+
+Apply Lemma~\ref{list} to each entry of $WY'$. The same $M$ depending
+only on $N,W$ works for both types and all bands. Fix one ordered list
+$c_0=w,c_1,\ldots,c_k$ per block, inserting zeros at unused entries
+of a column. Put $f_j=c_j\oplus w$. If $\sqrt c\,b_c$ denotes the
+corresponding term of $Y'$, at old embedding $\sigma$ and relative
+sign $\chi$ the column $A$ has values
+\begin{equation}\label{A}
+ \sum_{j=0}^k\chi(f_j)\sqrt{c_j/w}\,\sigma D_j,\qquad
+                       D_j=2g b_{c_j}/\sqrt W .
+\end{equation}
+In particular $\sigma$ also acts on $\sqrt W$. All $D_j$ have
+a common bounded integer denominator. By sign orthogonality
+$\|\sigma D_j\|\le2\sqrt{N/\kappa}$, independently of the row count.
+
+Let $\sqrt{f_j}B_j$ be the corresponding term of $U$.
+For fixed bands the $B_j$ also have bounded denominators.
+Indeed any relative flip $\rho$ fixing all $f_j$ fixes $A$.
+Thus $2W(U-\rho U)$ is integral of house at most $12WL\sqrt N$
+entrywise, by the small branch at both embeddings.
+An integral element $z$ moving under the flip at $q\in P$ has
+$(z-\tau_q z)^2/q$ integral, since the fixed field is unramified
+there and an anti-invariant has valuation in $\tfrac12+\mathbb Z$.
+So $q\le4H(z)^2$. Every prime of $P$ eventually exceeds the bound,
+and $U-\rho U$ lies in $E$ and changes sign under $\rho$, hence is
+zero. Project $2WU$ on the bounded span of the $f_j$ to finish.
+\newpage
+\section{Finding a common scale}
+The bound on $\Lambda$ in \eqref{lambda} would only give
+$\|R\|=O(L)$. We need an error smaller than the spacing of the
+translations. Define
+\[
+ u=(Z\cdot Z,D_0\cdot D_0,\ldots,D_k\cdot D_k),\qquad
+ a=t_+(1,-c_0/w,\ldots,-c_k/w).
+\]
+Pad with zeros to a fixed dimension $m_0$. The coordinates of $u$
+have a common integer denominator and house bounded independently of
+the bands. By \eqref{lambda} and \eqref{A},
+\begin{equation}\label{form}
+       a\cdot\sigma u=t_+\E_\chi\Lambda,\qquad
+                |a\cdot\sigma u|\le18NL .
+\end{equation}
+The real coefficients in $a$ are held fixed when varying $\sigma$.
+
+\begin{lemma}\label{span}
+Consider a family of rows of totally real algebraic numbers, closed
+under conjugation, with common integer denominator $d$ and coordinates
+bounded by $H_0$. If $|a\cdot v|\le T$ on the family, then
+$|a\cdot v'|\le C_1 T$ for all real rows in its span bounded by
+$H_0$ coordinatewise. The constant depends only on $m_0,d,H_0$.
+\end{lemma}
+\begin{proof}
+Take an independent basis of rows from the family, of rank $r>0$.
+Choose a nonsingular $r$-column minor. After multiplication by $d^r$
+its determinant is a nonzero algebraic integer. Conjugate all the rows
+together so that the original determinant has modulus at least
+$d^{-r}$. The new rows are still members of the family and form
+another basis. Solve for the coefficients of $v'$ using those
+columns. The bounded cofactors give the assertion. The zero space
+is immediate.
+\end{proof}
+
+Take $2m_0+1$ scales starting at a sufficiently large $L_1$ and
+satisfying $L_{\nu+1}>(18NC_1L_\nu+1)^2$ with $C_1\ge1$.
+For a fixed late block and each type separately let $V_\nu$ be
+the real span of all rows $\sigma u$ from bands $1$ through $\nu$.
+Include \emph{all} allowed inputs in $E\cap BK$, shifts, competing
+columns and embeddings. Start with $V_0=0$. Each of the two chains
+can grow at most $m_0$ times. In some common band both are stationary.
+This is an existence argument with no enumeration of the field.
+
+Write $L=L_\nu$ in this band. By \eqref{form} the previous rows
+obey the bound $18NL_{\nu-1}$. Lemma~\ref{span} now gives
+$|a\cdot\sigma u|\le\sqrt L$ throughout the current band. If the
+first band is stationary the value is zero. Hence
+$\E_\chi\|R\|^2\le N+2L^{3/2}$ by \eqref{lambda}. Taking the
+individual character coefficients yields
+\begin{equation}\label{residual}
+ \left\|\sqrt{f_j}\,\sigma B_j-s\sqrt{c_j/w}\,\sigma D_j\right\|
+                        \le C_2 L^{3/4}.
+\end{equation}
+The constant is independent of the band sizes.
+\newpage
+\section{Excluding competitors one direction at a time}
+
+Fix a type and $j>0$. Suppose two shifts $s,s'$ in this band admit
+competitors with a nonzero entry at $D_j$. Inputs and row counts
+may differ. In each competitor take one such row, denoting the entries
+of $D_j,B_j$ by $d,b$ and $d',b'$ with $dd'\ne0$.
+Cross-multiplication in \eqref{residual} at the same old embedding gives
+\[
+ \left|\sqrt{f_j}\,\sigma(bd'-b'd)
+       -(s-s')\sqrt{c_j/w}\,\sigma(dd')\right|\le C_3 L^{3/4}.
+\]
+The shift difference is at most $L$ and $f_j$ is a nonempty word
+on primes tending to infinity. The denominator of $bd'-b'd$ is bounded
+for the entire fixed list of bands. The norm bound forces $bd'-b'd=0$
+once the block is sufficiently late. Now choose an embedding where
+$|\sigma(dd')|$ is at least the inverse square of the common integer
+denominator of the $D_j$. It follows that
+\begin{equation}\label{diameter}
+                         |s-s'|\le C_4 L^{3/4}.
+\end{equation}
+Here $C_4$ is independent of the sizes of the bands. Only the point
+at which the first determinant vanishes may depend on those sizes.
+
+For at most $D$ pairs, order the positive $t_+$ nonincreasingly.
+Allocate $k+1$ candidate shifts per pair in this order, with offsets
+proceeding from right to left in $[-2L,-L]$. Divide into $D(k+1)$
+equal intervals and take an admissible point in the middle third of
+each needed interval. The grid has spacing $W$. Taking $L_1$ sufficiently
+large using the uniform list bound ensures gaps larger than
+$\max(C_4L^{3/4},8WN)$. By \eqref{diameter} each nonprincipal
+direction excludes at most one option per pair. At least one option
+excludes every such direction simultaneously for all allowed inputs.
+These choices may be made separately for the different pairs.
+
+With this choice $A=D_0\in E$. Thus $\Lambda$ has a bounded denominator,
+so \eqref{lambda} forces $\Lambda=0$. The constant and radical parts
+then recover all three within-pair products for $R,A$. In particular
+$\|R\|=\|X\|$. The column $A$ has type $S\oplus W$. Division by $t$
+loses at most half a step at the primes of $w$, removed by
+unramifiedness of $E$. The valuations at primes of $W$ give exactly
+the required switch, and $t$ is a unit at two. Thus
+$R=Y'-(s+t/2)A$ has type $S$. Both recovered columns belong to $BK$
+by their formulas with $\tau_p$.
+
+The same selection works in $[L,2L]$ with offsets increasing.
+Then $|t_+^2/4-s^2|\le3Lt_+$ and one enlarges $C_2$ accordingly.
+The last section and the accompanying sign audit distinguish
+this existence statement from a rule taking a particular grid point.
+\newpage
+\section{Recovering the entire Gram matrix}
+
+For pairs $\nu<\mu$ write $\alpha,\beta,\gamma,\delta$ for the changes
+in the four mixed products, in order $XX,ZX,XZ,ZZ$.
+They have house at most $2N$ and are integral after multiplication
+by $W$. All four are fixed by $\tau_p$. Put
+$z=t_\mu/t_\nu\in\Q\cap(0,1]$. From the anti-invariant component
+of the output product we obtain
+\[
+ \beta+z\gamma+(s_\mu+zs_\nu)\delta=0 .
+\]
+As $s_\mu$ is large, $H(W\delta)<1$ and $\delta=0$. The fixed part
+gives $\alpha+(s_\mu-zs_\nu)\gamma=0$. For our negative shifts
+$s_\mu-zs_\nu=e_\mu-ze_\nu<-8WN$. Thus $\gamma=\alpha=\beta=0$.
+With increasing positive offsets the difference is greater than $8WN$.
+This proves recovery for every finite row count.
+
+First apply one unimodular change of columns to the integer matrix
+input to ensure all entries of each nonzero subset Gram difference
+are strictly of one sign. Take an integral $v$ with first coordinate
+one avoiding the zeros of all difference forms. The product is a
+nonzero homogeneous polynomial, so its restriction to this chart
+is nonzero. Use columns $v,Mv+e_2,\ldots,Mv+e_m$ for a large integer $M$.
+
+Index $D$ positions by binary strings of length $\log_2 D$.
+Give the even positions type $1$ and the odd positions type $W$,
+according to parity of the remaining bits. If $W=1$ place all $D$
+input columns. Otherwise assign the $D/2$ originals to the even
+positions and copy them bijectively to the odd positions.
+Merge along one bit at a time, taking the zero bit first.
+The two types are just $S,S\oplus W$, and the new type is $S$.
+Before each round bound the squared norms over all embeddings and
+row subsets of the prescribed columns, then choose a sufficiently
+late block. Their radicals lie outside it and hence in $E$.
+The final position has type one. Reverse the construction from
+any representation over $\OO_{BK}$. Each step allows competitors
+in the entire compositum subject only to the required types and Gram.
+At the end each copy equals its partner since their difference has
+squared norm zero. All columns are integral. Matrix uniqueness and
+the rowwise inverse operations now give scalar uniqueness, including
+nonvanishing on singletons.
+
+Each chosen root $\sqrt{w_i W}$ has a distinguishing prime $p_i$,
+giving the required degree in $K_*$. New ramification avoids any
+finite set of previous fields. All path coefficients are nonnegative
+in the positive radical product basis, and the path always taking
+the second column has every coordinate positive. Hence every subset
+difference has all coordinates strictly of one sign, preserved by
+products. Constant terms separate traces. Every character of a subgroup
+extends to the full group, so its projection contains a nonempty sum
+of independent basis terms. The projections lie in distinct eigenspaces
+over the fixed field and in the span of the conjugates. This proves
+complete normality and Theorem~\ref{theorem}.
+\newpage
+\section{A version counting words in the full field}
+
+One can omit the initial choice of blocks. Let $w_i$ be odd squarefree
+integers with $w_iF_0\in V$, where each fixed prime occurs in only
+finitely many $w_i$. Fix $p_i\mid w_i$. Impose the same lower bound
+$\kappa w_i$ and either \eqref{count} or \eqref{rank}, counting all
+words of $V$ using $p_i$. Theorem~\ref{theorem} still holds.
+
+Pass to disjoint $w_i$ and choose $W$ as before. In each round adjoin
+to the auxiliary base the prime roots from $2,F_0,W$ and all previous
+selected supports. Let $Q$ be the product of these distinct primes.
+Project onto the remaining primes and use late $w_i$ coprime to $Q$.
+The new lower bound is $\kappa w_i/Q$ and the new count at $x$
+is at most $N_*(Qx)$. Lift each projected word of cost at most $xw_i$
+using a word of $V$ of size at most $Qxw_i$. The new form pulled
+back to the span of the lifted differences differs from the restriction
+of the old form by at most $\omega(Q)$ rank-one terms. Thus the
+new rank at $x$ is at most $r_i(Qx)+\omega(Q)$, preserving
+\eqref{rank}. Lemma~\ref{list} uses only finite expansions even when
+the projected space is infinite.
+
+Within this round pass to a subsequence of fixed list length with
+every $f_j$ either fixed or tending to infinity. Adjoin the prime roots
+in the fixed $f_j$ to the base. Project the \emph{existing} list,
+merging duplicate projections. The $w_i$ eventually avoid the added
+primes. The lower bound only loses a fixed factor, and the common
+denominator follows by projecting the anti-invariant part on this
+bounded span. All remaining $f_j\ne1$ tend to infinity. Only now
+choose the bands.
+
+Outside the enlarged base there may still be small primes. For
+a term of $U$ outside the span of the $f_j$, choose a flip $\rho$
+killing that span and changing this term. It survives in
+$2W(U-\rho U)$, so every prime of its projected word is at most
+$4(12WL\sqrt N)^2$ by the same integral sign difference argument.
+Thus $U$ has support in a space of bounded dimension for all fixed
+bands. This suffices for the denominator bound on the $B_j$.
+The recovered $R$ need only be fixed by $\tau_p$ when comparing
+mixed products. In the next round it is the prescribed columns
+that have to be in the auxiliary base. This completes the proof
+of the version without blocks.
+
+\section{An example with a much smaller complementary word}\label{example}
+Use disjoint odd squarefree labels $a,b,c$ in $[T,2T]$ and $u_j$
+in $[4^jT,2\cdot4^j T]$ for $1\le j\le i$ in block $i$.
+Add a prime $p>T^{i+3}$, taking all the labels and $p$ congruent
+to three modulo four. All prime supports are pairwise disjoint.
+Use the even-weight space of these labels, including $p$ as a label.
+Take the direct sum over blocks, with $T$ increasing sufficiently fast.
+\newpage
+For existence, fix the number $k=i+3$ of composite or prime labels
+to be chosen before $p$, and an integer $M>10k^2$. Take independent
+uniform choices in the indicated intervals in progressions enforcing
+the residue modulo four and coprimality to old primes and primes up
+to $M$. For each remaining prime $q$ the proportions divisible by $q$
+or $q^2$ are bounded by $1/q+O(1/T)$ or $1/q^2+O(1/T)$ respectively.
+Summing the square exclusions to $O(\sqrt T)$ and pairwise common
+factor exclusions to $O(T)$ costs at most
+$(k+\binom k2)/M+o(1)<1$. All implied constants here may depend on
+the fixed block. A prime divisor congruent to three modulo four of
+$4n-1$, with $n$ divisible by all primes to avoid, supplies $p$.
+
+Prescribe $w=pa$. Each word containing $p$ is at least $pT$.
+A word in $\T_i(x)$ uses at most the three small labels and the
+additional labels with $4^j\le2x$, besides $p$. Thus $N_*(x)$ is
+finite and $r_i(x)\le3+\lfloor\log_4(2x)\rfloor$, giving \eqref{rank}.
+The rank on whole blocks is unbounded, since the dot product on
+the even-weight space has radical of dimension at most one.
+Here $pb$ is comparable to $w$, but its partner $ab$ is negligible
+relative to $w$. For $K_*=K$ the direction $pa$ allows $m=D$.
+The previous single-prime properness test \cite{walsh} fails even
+for alternative choices of pivots. In the block of any pivot, keep
+its label and pair it with a small label so as to change the word.
+This costs a factor of at most two, while the difference escapes
+every fixed support along late blocks.
+
+Replacing $4^j$ by $2^j$ throughout the label intervals gives
+\[
+ N_*(x)\le8(2x)^\alpha\prod_{j\ge1}(1+2^{-\alpha j})
+                 \qquad(\alpha>0).
+\]
+Indeed the product of the selected $2^j$ is at most $2x$.
+This proves \eqref{count}. Yet at $x=2^{i+1}$ all words consisting
+of $p$ and one other label occur. Their differences span the
+even-weight space on $i+3$ labels, of rank at least $i+1$.
+Thus \eqref{rank} fails in this version.
+
+\section{The linear counting boundary}
+The construction of \cite{bent} also gives a sharp obstruction to
+Lemma~\ref{list} under merely $N_*(x)=O(x)$. Use its even parameter
+$k$, $m=2^k$ and $L=m$, with auxiliary word $w=pS$ for a fresh prime
+$p$. Besides $w$, all $2^{k+1}-1$ words using $p$ have the form
+$w\oplus d_v$ with $(w\oplus d_v)/w=d_v/\gcd(S,d_v)^2>m$.
+Thus $N_*(x)\le1+2x$. Yet that construction gives $x_k$ with
+$Sx_k^2$ integral, $H(x_k)\le2$ and $m$ nonzero terms.
+Then $\sqrt w\,x_k$ is integral, has house at most $2\sqrt w$,
+and all $m$ terms use $p$. This concerns the support estimate only.
+\newpage
+\section{A warning about a prescribed shift}
+The existence of good shifts on either side does not make each
+grid point valid. Here is the two-term example from the sign audit.
+Fix $q\ge100$ integral, $u=1+6q$, $d=u^2-1$. Take large $h$ with
+$a=h-d$, $b=h-4$ such that $a,b,h$ are pairwise coprime squarefree
+integers congruent to one modulo four, and $h\equiv2\bmod3$.
+To arrange this, prescribe $h\equiv1\bmod4$ and $h\equiv2$ modulo
+three and all odd primes of $q$. For other primes dividing the
+pairwise differences or used previously, avoid all three zeros,
+possible for primes at least five. Outside this fixed modulus
+the three square exclusions cost at most
+$3\sum_{n\ge5}n^{-2}+o(1)<1$ as $h$ runs in a long interval.
+This also gives disjoint successive blocks.
+
+Put $w=ab$, $c=ah$, $f=bh$, and $2s=h-2$. Then
+\[
+ \left(\frac{h+\sqrt w}{2}\right)^2+1
+       =\left(\frac{\sqrt c+\sqrt f}{2}\right)^2+u^2 .
+\]
+This follows from $(h-a)(h-b)=4d$. Both halves are integral,
+the second by subtracting the two integral half-shifts with
+numerator $1+\sqrt c$ and $1-\sqrt f$. The common sum has norm
+congruent to two modulo three from $\Q(\sqrt w)$, since
+$w\equiv2\bmod3$. If its square root were in any real multiquadratic
+extension, the root would lie on a single relative character line
+over $\Q(\sqrt w)$. It would therefore be an element of this quadratic
+field times a rational radical, forcing the norm of the sum to be a
+rational square. Thus these are two inequivalent shortest representations.
+In this example $s-\sqrt w/2>d/4$ by the arithmetic-geometric mean.
+
+The original columns $(1,1)^{\mathsf T},(1,0)^{\mathsf T}$ have
+unimodular change to the identity. Over totally real integers,
+a column of squared norm one has just one entry $\pm1$, by taking
+average squares and using the norm. Orthogonality then gives
+uniqueness for the original pair. A fixed positive offset rule
+can therefore lose uniqueness. The accompanying audit verifies
+a negative window in the same family. The general selection
+argument above needs no assumption that every negative shift works.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}, Section 1.
+\bibitem{packets} Project note,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-balanced-gaps-v1/infinite-multiquadratic/research/open-directions/mq-minimum-packets.md}{\emph{Minimal projections in multiquadratic packets}}.
+\bibitem{walsh} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-walsh-descent-v1/infinite-multiquadratic/papers/mq-walsh-descent/mq-walsh-descent.pdf}{\emph{A two-prime test for long sums of squares}}.
+\bibitem{bent} Project note,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-walsh-descent-v1/infinite-multiquadratic/research/open-directions/mq-walsh-obstruction.md}{\emph{Sharpness and failure of the single-radical test}}, Sections 2--4.
+\end{thebibliography}
+\endgroup
+\end{document}

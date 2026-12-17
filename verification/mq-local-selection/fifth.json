@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "script_sha256": "5825e530e2ff15fc5983b1540059523f57c1dc2c62a4d5d45e16a10fcc5f7ffe",
+  "scope": "Integer weight partitions up to total 18 and nine parts. Power inequalities on synthetic scales. No enumeration of algebraic integers, prime towers or infinite families.",
+  "masks": {
+    "partitions": 1409,
+    "single_projection_cases": 68121,
+    "two_projection_cases": 620075,
+    "heavy_empty_masks": 1394,
+    "largest_permitted_fractions": [
+      "1/2",
+      "5/6"
+    ]
+  },
+  "powers": {
+    "skipped_levels": 54,
+    "merge_and_final_bounds": 9,
+    "weaker_first_jump_bound_insufficient": true
+  }
+}

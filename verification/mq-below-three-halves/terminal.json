@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "script_sha256": "058d7fa7217a1f187f4774e985c8116a027a7d5afb7d680b102b8d1288405ed9",
+  "scope": "Exact exponent comparisons and finite abstract transitions after the eighth skipped level. No existence or uniqueness test for number-field representations. Ordinary control failures concern the sufficient numerical estimate only.",
+  "bounds": {
+    "gamma": "29/20",
+    "log_gap_minimum": 10000,
+    "reserve_over_log_q": "33232930569601/256000000000",
+    "ordinary_margin": "1/3000",
+    "terminal_ordinary": "109/180",
+    "terminal_large_b_first_input": "259/450",
+    "a_exponent": "303/500",
+    "diagonal_Q_exponents": [
+      "-133/1500",
+      "-3/1000"
+    ],
+    "diagonal_q_exponents_at_minimum_gap": [
+      "-2633/3",
+      "-15"
+    ],
+    "weighted_norm_q_exponent": -85,
+    "shift_Q_exponent": "-1/8",
+    "auxiliary_output_q_exponent": "-9899/100"
+  },
+  "transitions": {
+    "input_vectors": 1563,
+    "block_vectors": 9,
+    "b_values": [
+      "29/20",
+      "3/2",
+      "1999/1000",
+      "2",
+      "2001/1000",
+      "3",
+      "10",
+      "1000000"
+    ],
+    "counts": {
+      "ordinary": 112536,
+      "terminal": 112536,
+      "low_b": 56268,
+      "high_b": 56268,
+      "large_weight_to_second": 25008,
+      "changed_translation": 41144,
+      "ordinary_exceeds_0609_on_first": 2756
+    },
+    "largest_first_ratio": "5449/9000",
+    "largest_first_ratio_without_terminal_choice": "2000001449/3000003000"
+  },
+  "control": {
+    "label_encoding": "j1+2*j2",
+    "b": 10,
+    "ordinary_t": 3,
+    "terminal_t": 2,
+    "ordinary_first_ratio": "2141/3300",
+    "terminal_first_ratio": "1141/3300"
+  }
+}

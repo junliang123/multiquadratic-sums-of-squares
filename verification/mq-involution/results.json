@@ -1,0 +1,264 @@
+{
+  "status": "PASS",
+  "script_sha256": "00334c9fce86ae7c68188857e9bc71e00e03291475e50d926343738cb49224a4",
+  "small_field": {
+    "basis": [
+      "1",
+      "sqrt(3)",
+      "sqrt(2)",
+      "(sqrt(2)+sqrt(6))/2"
+    ],
+    "trace_bound": 10,
+    "integral_roots_including_zero": 191,
+    "roots_with_odd_h_coordinate": 104,
+    "distinct_sums_including_zero": 669,
+    "root_multisets_including_empty": 3382,
+    "cases": [
+      {
+        "name": "opposite",
+        "old_field": "Q(sqrt(3))",
+        "z": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "minimum": 2,
+        "t": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "S": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          4,
+          1,
+          0,
+          2
+        ],
+        "forced": true,
+        "representations": [
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "small_layer",
+        "old_field": "Q(sqrt(3))",
+        "z": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "minimum": 2,
+        "t": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "S": [
+          4,
+          -2,
+          0,
+          0
+        ],
+        "target": [
+          7,
+          -1,
+          0,
+          2
+        ],
+        "forced": false,
+        "representations": [
+          [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              -1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              -1
+            ],
+            [
+              0,
+              0,
+              1,
+              -1
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              -1,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "same_sign",
+        "old_field": "Q(sqrt(2))",
+        "z": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "minimum": 2,
+        "t": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "S": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          6,
+          3,
+          0,
+          0
+        ],
+        "forced": false,
+        "representations": [
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "large_prime": {
+    "p": 149,
+    "w": "(1+sqrt(149))/2",
+    "new_root_form": "a+w*b",
+    "C": 3,
+    "target": "1+(sqrt(2)+w)^2",
+    "four_times_trace": 162,
+    "four_times_minimum": 150,
+    "new_roots_up_to_sign": 20,
+    "representations": [
+      {
+        "a": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "b": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "old_roots": [
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "elimination": {
+    "zero_leading": 252,
+    "nonzero_mixed": 1080,
+    "nonzero_leading": 1260
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "script_sha256": "02f73c9d598e8d05a84643ea3906df279311b59e686179c652a81c48b87e75ea",
+  "abstract_cube": {
+    "product_rule_instances": 320,
+    "bessel": {
+      "dimension": 5,
+      "degree": 3,
+      "tested_t": "1/9 through 8/9",
+      "mixed_energy_upper": "3/4",
+      "bound": 500
+    }
+  },
+  "multiquadratic": {
+    "blocks": [
+      [
+        3,
+        19
+      ],
+      [
+        5,
+        23
+      ],
+      [
+        7,
+        29
+      ],
+      [
+        11,
+        31
+      ]
+    ],
+    "d": [
+      57,
+      115,
+      203,
+      341
+    ],
+    "m": [
+      8,
+      11,
+      14,
+      18
+    ],
+    "a": [
+      10,
+      7,
+      5,
+      4
+    ],
+    "L": 2788,
+    "support": [
+      1,
+      57,
+      115,
+      203,
+      341,
+      1155,
+      3255,
+      4785,
+      5313,
+      6555,
+      7315,
+      33649,
+      94829,
+      139403,
+      1330665,
+      2235255
+    ],
+    "anchors": [
+      1,
+      7315
+    ],
+    "k": 3,
+    "embeddings": 256,
+    "conditional_mixed_moments": 96,
+    "product_rule_instances": 192,
+    "probabilities": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1/3",
+        "2/3"
+      ]
+    ],
+    "max_anchor_flips_positive_probability": 4,
+    "q": "2",
+    "Q": "3",
+    "u_upper": "267618552486770861261/201290871332318627233792",
+    "bessel": {
+      "dimension": 4,
+      "degree": 3,
+      "tested_t": "1/9 through 8/9",
+      "mixed_energy_upper": "64840578953585964230722747575/6111807306942648748613828608",
+      "bound": 400
+    },
+    "expected_mixed_energy_upper": "1399699129898076849182408009035/48894458455541189988910628864",
+    "first_bound_upper": "3321566995535744120218829/1572584932283739275264",
+    "last_bound": "2824"
+  },
+  "families": {
+    "n": 6,
+    "prime_interval": [
+      4096,
+      8192
+    ],
+    "clique_edges": 78,
+    "clique_rank": 12,
+    "private_per_selected_vertex": 7,
+    "cyclic_rank": 6,
+    "cyclic_labels": 72,
+    "paired_flips_tested": 216
+  }
+}

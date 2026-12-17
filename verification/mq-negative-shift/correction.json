@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "script_sha256": "ac26e5e4fea261b07ea404261d5a2dd83f05b9846b7372f67c4a5416cfee93d9",
+  "scope": "Exact finite examples of the correction, old signs, negative shifts and small-offset competitors. No certification of infinite limits, rigidity, or uniqueness over all totally real extensions.",
+  "index_four": {
+    "blocks": [
+      [
+        5,
+        7,
+        11
+      ],
+      [
+        17,
+        19,
+        23
+      ],
+      [
+        41,
+        43,
+        47
+      ],
+      [
+        101,
+        103,
+        107
+      ],
+      [
+        377,
+        379,
+        383
+      ]
+    ],
+    "character_sizes": {
+      "0": 256,
+      "1": 256,
+      "2": 256,
+      "3": 256
+    },
+    "distinct_classes": 1024,
+    "one_pivot_checks": 8192,
+    "distinct_local_witnesses": 15,
+    "bad_values_by_squared_ratio": {
+      "1": [],
+      "5/7": [
+        35
+      ],
+      "7/5": [
+        35
+      ],
+      "17/19": [
+        323
+      ],
+      "19/17": [
+        323
+      ],
+      "2": [],
+      "41/43": [
+        1763
+      ]
+    }
+  },
+  "small_offsets": {
+    "counts": {
+      "branch_checks": 160,
+      "distinct_scalar_identities": 16,
+      "negative_sign_controls": 16,
+      "shift_cases": 24,
+      "signed_identity_checks": 40
+    },
+    "first_examples": [
+      {
+        "W": 1,
+        "a": 53,
+        "b": 57,
+        "c": 59,
+        "g": 1,
+        "2s": 53,
+        "X_first": 6,
+        "Z_first": 2,
+        "Delta": 4
+      },
+      {
+        "W": 35,
+        "a": 41,
+        "b": 1439,
+        "c": 1441,
+        "g": 1,
+        "2s": 1435,
+        "X_first": 6,
+        "Z_first": 2,
+        "Delta": 4
+      },
+      {
+        "W": 35,
+        "a": 41,
+        "b": 1439,
+        "c": 1441,
+        "g": 35,
+        "2s": 35,
+        "X_first": 216,
+        "Z_first": 70,
+        "Delta": 4900
+      }
+    ]
+  },
+  "large_offsets": [
+    {
+      "W": 1,
+      "w_primes": [
+        13,
+        17,
+        29,
+        37,
+        41,
+        53,
+        61,
+        73,
+        89,
+        97,
+        101,
+        109,
+        113,
+        137,
+        149,
+        157
+      ],
+      "B1": 801,
+      "B2": 13634,
+      "twice_shifts": [
+        281027927495181,
+        281027927493577,
+        281027927491973,
+        281027927490369,
+        281027927488765,
+        281027927487161
+      ],
+      "mixed_checks": 15
+    },
+    {
+      "W": 35,
+      "w_primes": [
+        13,
+        17,
+        29,
+        37,
+        41,
+        53,
+        61,
+        73,
+        89,
+        97,
+        101,
+        109,
+        113,
+        137,
+        149,
+        157,
+        11
+      ],
+      "B1": 98001,
+      "B2": 1666612,
+      "twice_shifts": [
+        5514166117428465,
+        5514166117232395,
+        5514166117036325,
+        157547602576525,
+        157547602380455,
+        157547602184385
+      ],
+      "mixed_checks": 15
+    }
+  ]
+}

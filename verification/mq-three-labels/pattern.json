@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "script_sha256": "0e027aac1a4f4fa972687c05d2f7ab675c63bd5970a67936c6a41ca3ea347934",
+  "scope": "Finite arithmetic and exponent checks only.",
+  "lattice": {
+    "triples": 296400,
+    "nonzero": 224352,
+    "recenterings": 8892
+  },
+  "operator": {
+    "variable_input_tests": 9375,
+    "nonzero_operator_cases": 5000
+  },
+  "characters": {
+    "character_rows": 243000,
+    "integral_gram": 3744,
+    "integral_with_negative_L": 3528,
+    "coupled": 1728
+  },
+  "powers": {
+    "twice_error_exponents": {
+      "volume": -2,
+      "mixed": -44,
+      "horizontal": -2,
+      "bottom": -12,
+      "middle": -2,
+      "first_cramer": -4,
+      "second_cramer": -2
+    },
+    "count_exponent": 13,
+    "length_exponent": 14
+  },
+  "direct_sum": {
+    "single_block_sizes": [
+      1,
+      12,
+      12,
+      120,
+      12,
+      120,
+      120,
+      960
+    ],
+    "distinct_grams": 64,
+    "ordered_pairs": 1841449,
+    "orthogonal_pairs": 291793
+  }
+}

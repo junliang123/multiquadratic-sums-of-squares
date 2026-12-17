@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "script_sha256": "1df111fd235a844f6e7dd5ac45963bffa4896a06487e68792fc3b58f440691c2",
+  "scope": "有限整数盒、频率和区间检验。没有验证无限族、隐常数或平方和转移。",
+  "frequencies": [
+    {
+      "d": 3,
+      "H": null,
+      "R": 2,
+      "checked": 27,
+      "support": 7,
+      "middle_zero": 2,
+      "determinant_zero": 2,
+      "determinant_nonzero": 4,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 5,
+      "H": null,
+      "R": 3,
+      "checked": 125,
+      "support": 21,
+      "middle_zero": 4,
+      "determinant_zero": 8,
+      "determinant_nonzero": 12,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 9,
+      "H": null,
+      "R": 5,
+      "checked": 729,
+      "support": 61,
+      "middle_zero": 8,
+      "determinant_zero": 24,
+      "determinant_nonzero": 36,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 15,
+      "H": null,
+      "R": 8,
+      "checked": 3375,
+      "support": 147,
+      "middle_zero": 14,
+      "determinant_zero": 34,
+      "determinant_nonzero": 112,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 21,
+      "H": null,
+      "R": 11,
+      "checked": 9261,
+      "support": 301,
+      "middle_zero": 20,
+      "determinant_zero": 60,
+      "determinant_nonzero": 240,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 25,
+      "H": null,
+      "R": 13,
+      "checked": 15625,
+      "support": 521,
+      "middle_zero": 24,
+      "determinant_zero": 88,
+      "determinant_nonzero": 432,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 27,
+      "H": null,
+      "R": 14,
+      "checked": 19683,
+      "support": 547,
+      "middle_zero": 26,
+      "determinant_zero": 82,
+      "determinant_nonzero": 464,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 35,
+      "H": null,
+      "R": 18,
+      "checked": 42875,
+      "support": 903,
+      "middle_zero": 34,
+      "determinant_zero": 122,
+      "determinant_nonzero": 780,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 45,
+      "H": null,
+      "R": 23,
+      "checked": 91125,
+      "support": 1281,
+      "middle_zero": 44,
+      "determinant_zero": 148,
+      "determinant_nonzero": 1132,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 63,
+      "H": null,
+      "R": 32,
+      "checked": 250047,
+      "support": 2623,
+      "middle_zero": 62,
+      "determinant_zero": 230,
+      "determinant_nonzero": 2392,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 125,
+      "H": 5,
+      "R": 6,
+      "checked": 1331,
+      "support": 27,
+      "middle_zero": 10,
+      "determinant_zero": 26,
+      "determinant_nonzero": 0,
+      "large_q_nonzero": 0
+    },
+    {
+      "d": 343,
+      "H": 7,
+      "R": 12,
+      "checked": 12167,
+      "support": 75,
+      "middle_zero": 22,
+      "determinant_zero": 66,
+      "determinant_nonzero": 8,
+      "large_q_nonzero": 8
+    },
+    {
+      "d": 729,
+      "H": 9,
+      "R": 20,
+      "checked": 59319,
+      "support": 187,
+      "middle_zero": 38,
+      "determinant_zero": 126,
+      "determinant_nonzero": 60,
+      "large_q_nonzero": 60
+    },
+    {
+      "d": 1331,
+      "H": 11,
+      "R": 30,
+      "checked": 205379,
+      "support": 267,
+      "middle_zero": 58,
+      "determinant_zero": 242,
+      "determinant_nonzero": 24,
+      "large_q_nonzero": 24
+    },
+    {
+      "d": 2197,
+      "H": 13,
+      "R": 42,
+      "checked": 571787,
+      "support": 399,
+      "middle_zero": 82,
+      "determinant_zero": 362,
+      "determinant_nonzero": 36,
+      "large_q_nonzero": 36
+    }
+  ],
+  "averages": {
+    "periods": 965,
+    "nonzero_n": 348516
+  },
+  "prefixes": [
+    {
+      "primes": 30,
+      "Y": 31610054640417607788145206291543662493274686990,
+      "prefix": 9699690,
+      "tail": 22,
+      "divisors": 256
+    },
+    {
+      "primes": 42,
+      "Y": 5397346292805549782720214077673687806275517530364350655459511599582614290,
+      "prefix": 200560490130,
+      "tail": 31,
+      "divisors": 2048
+    }
+  ],
+  "intervals": [
+    {
+      "L": 15,
+      "H": 15,
+      "start": -21,
+      "T": 45,
+      "triples": 29790,
+      "positions": 46,
+      "pairs": 97244,
+      "by_content": {
+        "1": 79584,
+        "3": 11904,
+        "5": 4560,
+        "15": 1196
+      },
+      "cases": {
+        "full": 29790
+      }
+    },
+    {
+      "L": 105,
+      "H": 8,
+      "start": 7,
+      "T": 104,
+      "triples": 4912,
+      "positions": 105,
+      "pairs": 5316,
+      "by_content": {
+        "1": 4548,
+        "3": 336,
+        "5": 180,
+        "7": 252
+      },
+      "cases": {
+        "short": 4736,
+        "full": 176
+      }
+    },
+    {
+      "L": 385,
+      "H": 6,
+      "start": -153,
+      "T": 37,
+      "triples": 2196,
+      "positions": 36,
+      "pairs": 230,
+      "by_content": {
+        "1": 216,
+        "5": 14
+      },
+      "cases": {
+        "short": 2196
+      }
+    },
+    {
+      "L": 1155,
+      "H": 7,
+      "start": -583,
+      "T": 1154,
+      "triples": 3374,
+      "positions": 1015,
+      "pairs": 5596,
+      "by_content": {
+        "1": 4300,
+        "3": 576,
+        "5": 300,
+        "7": 420
+      },
+      "cases": {
+        "full": 176,
+        "short": 3198
+      }
+    },
+    {
+      "L": 15015,
+      "H": 15,
+      "start": 205,
+      "T": 502,
+      "triples": 29790,
+      "positions": 351,
+      "pairs": 1402,
+      "by_content": {
+        "1": 948,
+        "3": 218,
+        "5": 96,
+        "7": 56,
+        "11": 30,
+        "13": 30,
+        "15": 24
+      },
+      "cases": {
+        "short": 29790
+      }
+    }
+  ],
+  "splitting": {
+    "L": 1021090952484265,
+    "primes": [
+      5,
+      13,
+      17,
+      29,
+      37,
+      41,
+      53,
+      61,
+      73,
+      89
+    ],
+    "roots": 1024
+  }
+}

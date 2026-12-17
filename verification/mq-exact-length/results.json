@@ -1,0 +1,407 @@
+{
+  "status": "PASS",
+  "script_sha256": "8b2268d513941c295fd3d0d33aaa1565a191d64ae0b05343f99b4992f3bec3d3",
+  "decoding": {
+    "scope": "toy; relaxed cutoff; only the decoding step",
+    "m": 21,
+    "k": 8,
+    "max_missing_pairs": 2,
+    "tested_subsets": 203490,
+    "dense_cores": 55,
+    "long_widths": [
+      8,
+      9,
+      10
+    ],
+    "pair_majorities": 109,
+    "short_widths": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "canceled_pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        15,
+        16
+      ]
+    ],
+    "canonical_rows": [
+      [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "integer_full_uniqueness": {
+    "scope": "all integral rows modulo signs, permutations and zeros",
+    "gram": [
+      [
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ]
+    ],
+    "row_types": 40,
+    "trace_upper_bound_on_rows": 8,
+    "counts_by_length": {
+      "5": 1
+    },
+    "solutions": [
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "integer_shortest_only": {
+    "scope": "all integral rows modulo signs, permutations and zeros",
+    "gram": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "row_types": 13,
+    "trace_upper_bound_on_rows": 6,
+    "counts_by_length": {
+      "3": 1,
+      "4": 1
+    },
+    "solutions": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    ]
+  },
+  "multiset_series": {
+    "m": 2,
+    "degree_limit": 16,
+    "nonzero_row_types": 24,
+    "types_by_cost": {
+      "1": 2,
+      "2": 2,
+      "4": 2,
+      "5": 4,
+      "8": 2,
+      "9": 2,
+      "10": 4,
+      "13": 4,
+      "16": 2
+    },
+    "multisets": 8748,
+    "coefficients": [
+      1,
+      2,
+      5,
+      8,
+      16,
+      28,
+      48,
+      76,
+      120,
+      186,
+      290,
+      430,
+      638,
+      924,
+      1344,
+      1920,
+      2712
+    ]
+  },
+  "stars": {
+    "field": "Q(sqrt(2))",
+    "pattern": "***+",
+    "rows": 4,
+    "k": 8,
+    "assignments": 4096,
+    "balanced_assignments": 216,
+    "integral_grams": 11,
+    "identity_matrix_entries": 121,
+    "difference_zero_patterns": 8,
+    "single_block_dimension_bound": 9585345
+  },
+  "red_blue": {
+    "scope": "abstract incidence test",
+    "candidate_rows": 8,
+    "positions_per_row": 8,
+    "colorings": 256,
+    "mean_witnessed": "18",
+    "best_retained": 6
+  },
+  "exponents": {
+    "scope": "rational comparisons of leading exponents only",
+    "log_q": -10000000,
+    "k_over_log_m_limit": "1/100",
+    "width_factor": 65536,
+    "repetition_upper": "-2495193/1600",
+    "dense_core_upper_per_k_squared": "-5496797/32",
+    "short_row_upper": "-193/100",
+    "short_pair_overlap_upper": "-43/50",
+    "wide_row_upper": "-16284/25",
+    "star_low_upper": "-13/100",
+    "star_generic_upper": "9/5",
+    "star_wide_upper": "-8047/25",
+    "star_red_upper": "-498549/800"
+  }
+}

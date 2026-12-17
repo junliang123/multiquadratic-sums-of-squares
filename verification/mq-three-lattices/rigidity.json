@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "script_sha256": "3b503d4cd4ef4cff81df1dd66a3bd6724c7e677a88d7104527cb1fc00819abb3",
+  "scope": "整数多项式逐系数比较与有限正性样例，不核验无限域转移。",
+  "symbolic": {
+    "leading": {
+      "terms": 3,
+      "difference_terms": 0
+    },
+    "mixed_derivative": {
+      "terms": 7,
+      "difference_terms": 0
+    },
+    "square_completion": {
+      "terms": 15,
+      "difference_terms": 0
+    },
+    "active_square": {
+      "terms": 15,
+      "difference_terms": 0
+    },
+    "two_leading": {
+      "terms": 4,
+      "difference_terms": 0
+    },
+    "two_discriminant": {
+      "terms": 27,
+      "difference_terms": 0
+    },
+    "orientation": {
+      "terms": 4,
+      "difference_terms": 0
+    }
+  },
+  "single": {
+    "positions": 1400,
+    "with_inactive": 700,
+    "psd_positions": 50
+  },
+  "double": {
+    "positions": 3360,
+    "psd_positions": 240,
+    "nonzero_rank_one": 240
+  },
+  "boundaries": {
+    "rank_one_at_zero": [
+      "0",
+      "0",
+      "3/4"
+    ],
+    "insufficient_two_samples": [
+      [
+        12,
+        -4,
+        3
+      ],
+      [
+        12,
+        4,
+        3
+      ],
+      [
+        20,
+        12,
+        -5
+      ]
+    ]
+  }
+}

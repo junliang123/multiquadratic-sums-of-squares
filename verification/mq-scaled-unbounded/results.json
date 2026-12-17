@@ -1,0 +1,315 @@
+{
+  "status": "PASS",
+  "script_sha256": "8d6770fb602813e45991d641b0ea65e56405637f004685179f8ef663535e9126",
+  "scope": "Finite arithmetic checks only, not a proof of the asymptotic statements.",
+  "parameters": {
+    "parameter_sets": 30,
+    "cubic_comparisons": 120,
+    "equality_at": "n=1024*M^2*r^3",
+    "example": {
+      "r": 11,
+      "M": 4,
+      "n": 43614208,
+      "growth_factor": 991232
+    },
+    "euler_constant_upper": "5056/3",
+    "trace_ball_constant_upper": 1690
+  },
+  "polarization": {
+    "field": "Q(sqrt(5))",
+    "basis": [
+      "1",
+      "(1+sqrt(5))/2"
+    ],
+    "n": 3,
+    "M": 4,
+    "X": 4096,
+    "Y": 1024,
+    "tags": [
+      1,
+      8,
+      64
+    ],
+    "large_ball_size": 11525,
+    "small_ball_size": 2881,
+    "packing": [
+      [
+        23,
+        -57
+      ],
+      [
+        52,
+        -51
+      ],
+      [
+        -13,
+        -47
+      ],
+      [
+        68,
+        -33
+      ],
+      [
+        16,
+        -29
+      ],
+      [
+        -45,
+        -25
+      ],
+      [
+        -20,
+        -15
+      ],
+      [
+        35,
+        -13
+      ],
+      [
+        66,
+        -6
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -65,
+        4
+      ],
+      [
+        -40,
+        14
+      ],
+      [
+        33,
+        14
+      ],
+      [
+        -3,
+        28
+      ],
+      [
+        -39,
+        40
+      ],
+      [
+        17,
+        43
+      ]
+    ],
+    "distinct_labels": 4096,
+    "positive_images": 4096,
+    "negative_images": 4096,
+    "collision_at_base_2_for_two_digits": [
+      [
+        33,
+        0
+      ],
+      [
+        -33,
+        33
+      ]
+    ]
+  },
+  "square_class_spaces": {
+    "logarithm_base": 2,
+    "sample_columns": [
+      "t",
+      "N(t)",
+      "rank(t)",
+      "rank(2t)-rank(t)",
+      "N(3t)"
+    ],
+    "cases": {
+      "full": {
+        "generators": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ],
+        "words": 512,
+        "greedy_basis": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23
+        ],
+        "radii_tested": 28,
+        "jump_sizes": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "max_jump_example": [
+          3,
+          6,
+          4,
+          5,
+          89
+        ]
+      },
+      "even_weight": {
+        "generators": [
+          6,
+          10,
+          14,
+          22,
+          26,
+          34,
+          38,
+          46,
+          58
+        ],
+        "words": 512,
+        "greedy_basis": [
+          6,
+          10,
+          14,
+          22,
+          26,
+          34,
+          38,
+          46,
+          58
+        ],
+        "radii_tested": 33,
+        "jump_sizes": [
+          0,
+          3,
+          4,
+          6,
+          8
+        ],
+        "max_jump_example": [
+          3,
+          2,
+          1,
+          8,
+          49
+        ]
+      },
+      "simplex": {
+        "generators": [
+          2569288370,
+          6022953885,
+          52171688569,
+          1204461778591
+        ],
+        "words": 16,
+        "greedy_basis": [
+          741422598,
+          828177882,
+          878824518,
+          966217070
+        ],
+        "radii_tested": 41,
+        "jump_sizes": [
+          0,
+          4
+        ],
+        "max_jump_example": [
+          15,
+          1,
+          0,
+          4,
+          16
+        ]
+      },
+      "layered": {
+        "generators": [
+          2,
+          3,
+          35,
+          2431,
+          7429,
+          63392725189
+        ],
+        "words": 64,
+        "greedy_basis": [
+          2,
+          3,
+          35,
+          2431,
+          7429,
+          63392725189
+        ],
+        "radii_tested": 55,
+        "jump_sizes": [
+          0,
+          1,
+          2
+        ],
+        "max_jump_example": [
+          7,
+          7,
+          3,
+          2,
+          28
+        ]
+      }
+    }
+  },
+  "chord_descent": {
+    "prime_labels": [
+      5,
+      13,
+      17
+    ],
+    "M": 4,
+    "shifts": [
+      -1,
+      0,
+      1
+    ],
+    "initial_offset": "4*((1+sqrt(5)+sqrt(13)+sqrt(17))/3)^2",
+    "initial_offset_fixed": false,
+    "steps": [
+      {
+        "d": 17,
+        "family_size": 27,
+        "cross_shift_ordered_pairs": 486,
+        "same_shift_ordered_pairs": 216,
+        "input_point_span_dimension": 4,
+        "input_chord_dimension": 3,
+        "same_shift_chord_dimension": 2
+      },
+      {
+        "d": 13,
+        "family_size": 9,
+        "cross_shift_ordered_pairs": 54,
+        "same_shift_ordered_pairs": 18,
+        "input_point_span_dimension": 2,
+        "input_chord_dimension": 2,
+        "same_shift_chord_dimension": 1
+      },
+      {
+        "d": 5,
+        "family_size": 3,
+        "cross_shift_ordered_pairs": 6,
+        "same_shift_ordered_pairs": 0,
+        "input_point_span_dimension": 1,
+        "input_chord_dimension": 1,
+        "same_shift_chord_dimension": 0
+      }
+    ],
+    "varying_invariant_offsets_after_projection": [
+      4,
+      12,
+      20
+    ]
+  }
+}

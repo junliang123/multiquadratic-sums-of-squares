@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "script_sha256": "b8d869fddc87c3696ce9af74bdaa88b8a0a20babc2eb3ef655f81324c7f62a9a",
+  "scope": "Finite tower, inequalities and exact row identities only.",
+  "sample": {
+    "blocks": 9,
+    "degree": 4,
+    "word_sha256": "2bdea97150a394511567bed0cb50a25499e60aff6707f44614a878d4c9b41d67",
+    "block_bits": [
+      9,
+      18,
+      33,
+      8923,
+      9124,
+      9138,
+      9141,
+      9152,
+      254256
+    ],
+    "reused_products": [
+      13,
+      17,
+      2173,
+      29,
+      1,
+      61,
+      1,
+      5,
+      1
+    ],
+    "start_q": 481,
+    "start_norm_bound": 9,
+    "partner_private_product": 2306669,
+    "gap_checks": 9,
+    "unsplit_partner_bound_fails": true,
+    "auxiliary_trials": 13,
+    "extra_factor_after_auxiliary": 5,
+    "excluded_at_partner_t": true,
+    "row": {
+      "input_row": [
+        1,
+        1
+      ],
+      "old_type_needed": true,
+      "integral_output": true,
+      "exact_inverse": true,
+      "norm_coefficients_checked": 2
+    }
+  }
+}

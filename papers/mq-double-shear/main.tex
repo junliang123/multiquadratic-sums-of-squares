@@ -1,0 +1,784 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Two integral shears and sums of squares along prescribed radicals}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\operatorname{Gram}}
+\newcommand{\tr}{\mathsf T}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.13}
+\raggedbottom
+\title[Two integral shears and sums of squares]{Two integral shears and sums of squares\\ along prescribed radicals}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. The arguments and the separate asymptotic matrix input await external peer review and formal verification.}
+\begin{document}
+\begin{abstract}
+Let $\Omega$ be the maximal real multiquadratic field.
+From disjoint blocks of boundedly many odd primes with product
+$w=aJ\equiv1\bmod4$, we select fields using only the prescribed
+radicals $\sqrt w$. It suffices that the distinguished prime $J$
+satisfy $J/a\to\infty$. The other primes can be comparable.
+For any power of two $D\ge2$, infinitely many selected fields of
+degree $D$ realize all lengths through $3D/2$ with uniqueness
+even over $\OO_\Omega$. A separate matrix input gives order
+$D^2/\log^2D$ for large $D$. We prove a two-parameter avoidance
+theorem for finitely many binary lattices. Rotating after the
+first shear brings the short directions close together, allowing
+an error estimate relative to the actual positive residual.
+\end{abstract}
+\maketitle
+
+\section{Prescribed radicals}
+
+Put $\Omega=\Q(\sqrt n:n\ge1)$. For a totally real algebraic
+field $F$, let $\ell_F$ be length as a sum of squares in its ring
+of integers. Let $P(\OO_F)$ be the supremum of the finite lengths.
+Uniqueness allows permutation, individual changes of sign and
+insertion or deletion of zero terms.
+
+\begin{thm}\label{main}
+Take disjoint nonempty blocks of odd primes with a fixed upper
+bound on block size. In each block distinguish one prime $J$ and
+let $a$ be the product of the others, possibly one. Assume
+\begin{equation}\label{hyp}
+                  w=aJ\equiv1\bmod4,\qquad J/a\to\infty .
+\end{equation}
+For every $D=2^d\ge2$ one can select $d$ prescribed radicals
+$\sqrt w$ generating a field $F$ of degree $D$ with $n=3D/2$
+nonzero integers $y_j$ such that each $S_I=\sum_{j\in I}y_j^2$
+has only the prescribed representation in $\OO_\Omega$. Thus
+\[
+    \ell_F(S_I)=\ell_\Omega(S_I)=|I|,\qquad P(\OO_F)\ge 3D/2.
+\]
+The absolute traces of these sums are distinct. Every nonempty
+finite product of nonzero differences $S_I-S_{I'}$, allowing
+repetitions, is completely normal in $F/\Q$, meaning its
+relative conjugates form a basis over every intermediate field.
+Infinitely many different fields $F$ can be chosen for each $D$.
+
+With the separate asymptotic matrix input of
+\cite[Section 1]{matrix}, for all sufficiently large powers of
+two $D$ one may also take
+\[
+  n=\left\lfloor e^{-10^7}D^2/(2\log^2 D)\right\rfloor,\qquad
+                       P(\OO_F)\gg D^2/\log^2D .
+\]
+The two choices of $n$ may use different fields.
+\end{thm}
+
+For $a=ABC$ with primes $A<B<C$ the earlier sufficient condition
+was $J\gg aB$ in \cite{seven}. For general bounded blocks the
+uniform condition in \cite{shear} was $J\gg a^{5/3}$. The new
+proof permits arbitrarily slow divergence of the ratio in
+\eqref{hyp}. Instead of restricting to the earlier family of
+merges, we introduce a second integer parameter in the expression
+\begin{equation}\label{merge}
+                  X+(n+\sqrt w/2)(Z+tX).
+\end{equation}
+Here and below $n$ as a shift is local notation independent of
+the row count. We use a single choice of shifts for all row
+subsets at a given pair of columns. The resulting improvement
+concerns the fields accessible to the construction. It leaves
+open the optimal growth of lengths with the degree.
+
+\section{A two-parameter lattice theorem}
+
+Write
+\[
+ U_x=\begin{pmatrix}1&x\\0&1\end{pmatrix},\qquad
+ L=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \A_P H=P H P^\tr .
+\]
+For an odd positive integer $T$ and $n\in\frac12\Z$ put
+\[
+ \Lambda_T(n)=T^{-1/2}\{(r,h)^\tr\in\Z^2:r+nh\equiv0\bmod T\},
+\]
+using the inverse of two. Fix $m$ moduli $T_j$, a bound $N\ge1$
+and a positive integer step $W$. Take oriented bases $P_j$ of
+$L\Lambda_{T_j}(n)$, written in columns, with determinant one.
+Call $(n,t)$ admissible if there is a decomposition
+\begin{equation}\label{dec}
+    \A_{U_{-t}}H=\sum_{j=1}^m\A_{P_j}C_j,\qquad
+                  H_{11}\le N,\qquad 0<H_{22}\le N.
+\end{equation}
+All matrices are symmetric with totally real algebraic integer
+entries. They are positive semidefinite and satisfy the bounds at
+every embedding. The witness field may depend on the position.
+An integral unimodular change of basis preserves admissibility.
+
+\begin{thm}\label{avoid}
+Fix $m,N,W$ and $0<\eta\le1$. There are integers $R,T_0$ such
+that if $\min T_j\ge T_0$, the following holds. In any progression
+of $R$ half-integers of step $W$, starting anywhere in
+$\frac12\Z$, retain any subset of size at least $\eta R$.
+One can select a retained $n$ satisfying
+\begin{equation}\label{gcd}
+            g_j=\gcd(2n,T_j)\le T_j^{2/5}\quad(1\le j\le m)
+\end{equation}
+and $t\in\{W,2W,\ldots,RW\}$ for which \eqref{dec} is impossible.
+\end{thm}
+
+In particular, as both side lengths and the smallest modulus
+tend to infinity, the proportion of first positions for which
+no such choice is possible in the positive second prefix tends
+to zero. Partition the first progression into intervals of the
+fixed length for each $\eta$, discarding a final incomplete
+interval. This counts first positions and gives no rate or
+bound on the proportion of all admissible pairs.
+
+\section{The first choice and the rotation}
+
+Suppose the theorem fails and take counterexamples with
+$R_i\to\infty$ and $\min T_j>(2WR_i+1)^{20}$. Take subsequences
+freely. For any one modulus $T$ at most two first positions fail
+\eqref{gcd}. Indeed the product of three offending gcds would
+exceed $T^{6/5}$, whereas it is at most
+$T\prod_{l<k}|2n_l-2n_k|\le T(2WR_i)^3$ by their least common
+multiple and pairwise gcds. The shortest nonzero horizontal
+length after rotation is $\sqrt T/\gcd(2n,T)$, which will
+therefore tend to infinity.
+
+We recall an interval estimate from \cite[Section 3]{shear}.
+Suppose in a unimodular plane lattice every nonzero vector after
+$U_{-x}$ has maximum length at least $b$, with $0<b<1$, on a
+real interval. The relative open intervals where individual
+primitive vectors up to sign have length below $b$ are disjoint
+by area. Each has a point in its closure attaining $b$. The part
+below $\epsilon<b$ has length at most $2\epsilon/b$ times the
+interval length. Indeed if that part has length $l>0$, the speed
+of the affine vector is at most $2\epsilon/l$, and reaching $b$
+from $\epsilon$ costs at least $(b-\epsilon)l/(2\epsilon)$.
+Summing gives the same bound for the union. At step-$W$ points
+one can replace $\epsilon$ by $\epsilon/(1+W)$, since the whole
+half-step neighborhood is then below $\epsilon$, with the two
+endpoints counted separately.
+
+Write $\Lambda_T(n_0+x)=U_{-x}\Lambda_T(n_0)$ from the first
+position $n_0$. For each lattice consider the minimum over
+nonzero vectors of the maximum length on the entire real window.
+Split according as this quantity tends to zero or stays bounded
+below. In the first group take a primitive minimizing vector.
+It cannot be horizontal, since nonzero horizontal lengths are
+at least $\sqrt T$. Its slope means first coordinate divided by
+second. Avoiding a radius $\sqrt{R_i}$ around each initial slope
+costs $o(R_i)$ positions. For the other group use the interval
+estimate with a common $b$, taking $\epsilon$ small enough to
+lose fewer than $\eta R_i/2$ positions in total. We can thus
+choose a retained $n$ satisfying \eqref{gcd} for which the
+second group has shortest lengths bounded below and all first
+group slopes have absolute values tending to infinity.
+
+Now apply $L$. The selected short vectors have slopes tending
+to zero. Take a prefix $t=W,\ldots,L_iW$ of step $W$, with
+$L_i\le R_i$ tending to infinity sufficiently slowly that these
+vectors after $U_t$ remain uniformly short, meaning their
+maximum lengths tend to zero throughout this real window.
+No new such vectors occur in the second group since at $t=W$
+the inverse shear is bounded. In the first group any further
+such vector must be parallel to the one selected in its lattice
+by area. Write $k=-t$. Changing the origin of $k$ subtracts the
+same number from every slope. Consequently the diameter of the
+short slopes satisfies
+\begin{equation}\label{diam}
+                             \delta_i=o(1)
+\end{equation}
+through all subsequent changes of origin. Use zero diameter for
+an empty set. A counterexample gives admissibility on this whole
+progression of second positions.
+
+\section{A finite set of actual positions}
+
+We give the reduction of \cite[Sections 3--5]{shear} in detail.
+The rotated lattices have area one, their basis congruence actions
+are rational, and their nonzero horizontal lengths tend uniformly
+to infinity by \eqref{gcd}. These are the required lattice
+hypotheses.
+
+First use the interval estimate in the middle half of the second
+progression, also avoiding neighborhoods of radius the square
+root of the span around the short slopes. Rounding to a step
+point costs a bounded factor. At the new origin the short
+directions tend to the horizontal. The other lattices have
+bounded bases. Indeed a shortest vector of length $l$ is bounded
+below and a second basis vector reduced along it has length at
+most $(l^{-2}+l^2/4)^{1/2}$ and at least $l$. Take limits of
+the bases.
+
+We can arrange for every one of these limiting lattices to have
+a nonzero horizontal vector. Work first with the limiting
+lattices. If one has no such vector, the ratio of its two basis
+heights is irrational. Take primitive vectors of arbitrarily
+small nonzero height by the pigeonhole principle and shear them
+to zero first coordinate. Along these times split the limiting
+lattices according as shortest lengths tend to zero or stay
+bounded below. A lattice already having a horizontal vector
+stays in the latter group since the other heights are bounded
+away from zero. Among the former choose a shortest vector in each
+and let $d_i$ be the smallest absolute height among these
+vectors. On the following interval of length $1/d_i$, each
+chosen vector changes first coordinate by at least one.
+Independent vectors already have a lower bound at the starting
+point by area. Hence every vector has a uniform maximum lower
+bound in all the limiting lattices. Apply the interval estimate
+again, rounding to a multiple of $W$. A vector attaining $d_i$
+still has bounded length and height tending to zero. In new
+bounded bases its integral coordinates are bounded. After taking
+limits we have at least one more lattice with a horizontal
+vector, and the original horizontal vectors persist.
+
+To return to the original runs, first fix a shift and the
+corresponding integral basis changes. Take a sufficiently late
+run so the bases approximate the new ones to within $1/i$, the
+distances to the endpoints exceed $iW$ and the absolute short
+slopes exceed $i$. This is possible for each fixed shift.
+Iterate at most $m$ times. In the second group $\mathcal J$
+we now have oriented bases
+\[
+ P_{j,i}\to B_j=\begin{pmatrix}h_j&g'_j\\0&1/h_j\end{pmatrix},
+ \qquad h_j>0 .
+\]
+The actual first columns have nonzero second coordinate.
+
+Every fixed positive $k\in W\Z$ is eventually admissible in
+these coordinates. In a short lattice use the primitive short
+vector $v$ as first basis vector. The bottom right entry of its
+$C_j$ pairs that contribution against $(-v_2,v_1)$ on both
+sides. By positivity it is $O_{k,N}(\|v\|^2)$ on every conjugate,
+so vanishes by integrality. The contribution is a nonnegative
+multiple of $vv^\tr$ with bounded entries for fixed $k$. Its
+$12,22$ entries tend to zero. Thus $\mathcal J$ is nonempty by
+the norm of $H_{22}$.
+
+Put $\alpha_j=1/h_j^2$, $b_j(k)=\lfloor k\alpha_j\rfloor$,
+$C'_j=\A_{U_{-b_j(k)}} C_j$. The conjugate rows of
+$Y=(H,(C'_j)_{j\in\mathcal J})$ are bounded independently of
+$k$ for all sufficiently late runs depending on $k$. This follows
+from domination by the total matrix and
+\[
+ U_{-b_j(k)}P_{j,i}^{-1}U_k\to U_{k\alpha_j-b_j(k)}B_j^{-1}.
+\]
+For one witness take the real span of all these rows. Fix a basis
+of conjugate rows and take maximal minors on different column sets
+of this same basis. Nonzero minor ratios are rational since
+conjugation in a normal closure changes the row basis by a common
+matrix. A ratio in lowest terms has numerator and denominator
+dividing the respective minors in the ring of integers.
+The norm and the uniform conjugate bounds give finitely many
+possibilities. Normalizing on pivot columns therefore gives
+finitely many rational row spaces. A nonzero maximal minor has some
+conjugate of absolute value at least one. The corresponding
+basis on the pivot columns has uniformly bounded inverse, so
+absolute bounds on linear forms on all conjugates transfer to
+a fixed basis of their span up to a uniform factor.
+
+Take a diagonal subsequence stabilizing the space at each fixed
+$k$ and color $k$ by this space. There is an infinite monochromatic
+set $\mathcal K$ with common space $V$ such that, writing $M(k,b)$
+for the vector of all monomials of degree at most two,
+\begin{equation}\label{line}
+ M(k+x,b(k)+x\alpha)\in
+ \operatorname{span}_{\R}\{M(l,b(l)):l\in\mathcal K\}
+ \qquad(k\in\mathcal K,\ x\in\R).
+\end{equation}
+Here the second variable moves affinely without taking floors again.
+
+For completeness, restrict to multiples of a common multiple of
+$W$ and the rational coordinate denominators. Drop the rational
+coordinates whose errors are zero. If none remain, take any
+infinite color. Otherwise the remaining errors $b(k)-k\alpha$
+lie in the open box $(-1,0)^s$. Every tail is dense there in
+the closed additive group generated by the integer lattice and
+the negative step times $\alpha$, restricted to the box.
+Indeed the pigeonhole principle gives arbitrarily late returns
+modulo one approaching zero and thus approximates negative
+multiples as well. The group is locally an affine plane. Take
+a vector subspace of maximal dimension inside it. The orthogonal
+complement meets the group discretely, since integer multiples
+of elements tending to zero along a limiting unit direction
+would supply an additional line. On a relative open patch away
+from the boundary the finitely many closed tail limit sets of
+the colors cover the patch. Some color therefore contains a
+smaller open patch in its tail limit set. Keep just that color
+with errors in the smaller patch. For any vanishing polynomial
+write it as $\sum k^j Q_j(b-k\alpha)$, divide by the highest
+power and take limits at each point of the patch. The top
+coefficient vanishes on the patch. Descend in degree. This
+proves \eqref{line} by applying the assertion to linear
+functionals on the monomial vectors.
+
+\section{An estimate relative to the residual}
+
+Fix a finite $\mathcal E\subset\mathcal K$ whose evaluations
+span the space in \eqref{line}. Include two points so far apart
+that every $b_j$ changes between them. On the same sufficiently
+late run we need witnesses only at this finite set. For $Y\in V$
+put
+\[
+ X_0=\A_{U_k}H,\qquad G_j=\A_{B_jU_{b_j(k)}}C'_j,\qquad
+ D_j=P_{j,i}B_j^{-1}.
+\]
+The vanishing short $22$ entries and the inverse minor bound
+give the exact limiting relation
+\begin{equation}\label{mass}
+                      f=(X_0)_{22}=\sum_j(G_j)_{22}.
+\end{equation}
+Indeed the linear form with actual bases tends uniformly to
+zero on the conjugate rows for each fixed $k$. Its limit
+therefore vanishes on the whole fixed space. Define
+\begin{equation}\label{F}
+ F(x)=\A_{U_x}X_0-\sum_{j\in\mathcal J}\A_{D_jU_x}G_j .
+\end{equation}
+Since $B_jU_{x\alpha_j}=U_xB_j$, this evaluates the original
+residual at \eqref{line}.
+
+For each run choose one actual short slope $r$, or zero if there
+are none. Write $p_l=(l,1)^\tr$ and $n_r=(1,-r)$. On the chosen
+actual rows and their conjugates at the points of $\mathcal E$,
+\[
+ F(0)=\sum_l\lambda_l p_l p_l^\tr,\qquad
+                   \lambda_l\ge0,\qquad |l-r|\le\delta_i.
+\]
+Let $M_i$ be the maximum of $F_{22}(0)$ on these rows. Then
+\[
+ |n_r F(0)e_2|\le\delta_i M_i,\qquad
+ |n_r F(0)n_r^\tr|\le\delta_i^2 M_i .
+\]
+First transfer both bounds to a fixed basis of $V$ at each
+position. Next express the linear and quadratic coefficients
+of \eqref{line} as fixed linear combinations of the finite set
+of evaluations. Finally return to the bounded actual rows at
+each position. We obtain
+\begin{align}
+ \epsilon_1&=[x^2]n_r F(x)n_r^\tr=O(\delta_i^2 M_i),\notag\\
+ \epsilon_2&=[x]n_r F(x)e_2=O(\delta_i M_i).\label{errors}
+\end{align}
+Throughout we interpolate the scalar pairings themselves. The
+constants are independent of $i$ and of the possibly very large
+$r$. No positivity along the real lines is required.
+
+At an actual row write
+\[
+ f_j=(G_j)_{22},\quad q_j=e_2^\tr D_j,\quad a_j=n_rD_j,\quad
+                  \nu_j=a_je_1,\quad z_j=q_je_1\ne0 .
+\]
+From \eqref{F} and \eqref{errors},
+\[
+ \sum_j\nu_j^2 f_j=f-\epsilon_1,\qquad
+ \sum_j(\nu_j q_j+z_j a_j)G_je_2=f-\epsilon_2 .
+\]
+The determinant identity $\nu_j q_j-z_j a_j=e_2^\tr$ and
+\eqref{mass} give $2\sum_j\nu_j q_j G_je_2=2f-\epsilon_2$.
+Completing squares,
+\begin{equation}\label{square}
+ 0\le\sum_j(q_j-\nu_j e_2^\tr)G_j(q_j-\nu_j e_2^\tr)^\tr
+                    =-F_{22}(0)+\epsilon_2-\epsilon_1 .
+\end{equation}
+At a row attaining $M_i$, we have
+$M_i\le O(\delta_i+\delta_i^2)M_i$. Hence $M_i=0$ eventually
+by \eqref{diam}. This avoids any need for a uniform arithmetic
+lower bound on a positive $M_i$.
+
+Equality holds termwise in \eqref{square} at all chosen rows,
+giving the linear identity
+\[
+               z_j(G_j)_{12}+((D_j)_{22}-\nu_j)(G_j)_{22}=0
+\]
+on the whole space $V$ at each of these positions. But
+\[
+ (G_j)_{12}=(C'_j)_{12}+(b_j(k)+g'_j/h_j)(C'_j)_{22},
+ \qquad (G_j)_{22}=(C'_j)_{22}/h_j^2 .
+\]
+Subtract at the two distant points for the same $Y\in V$.
+Every $(C'_j)_{22}$ vanishes on $V$ since $z_j\ne0$ and each
+$b_j$ changes. This contradicts \eqref{mass} on an actual row
+with $f>0$ and proves Theorem~\ref{avoid}.
+
+\section{From a competing column to the rotated lattices}
+
+In $\Omega$ let $\tau$ change the sign of $\sqrt J$ and fix
+the other prime radicals. Let $\mathcal G$ be generated on its
+fixed field by the remaining block sign changes. For
+Theorem~\ref{main} take $W=S=S'=1$. We use notation allowing
+also the extension in Section~\ref{extension}. Take a fixed odd
+squarefree $W$ coprime to the block, with $wW\equiv1\bmod4$.
+Put $S=1$ or $W$, $S'=W/S$. A column has type $S$ if each
+entry $v$ has $Sv^2$ integral. Write
+\[
+  z=\sqrt{wW}/S,\qquad z_+=|\sigma z|,\qquad
+  D_t=Z+tX,\qquad Y=X+(n+z/2)D_t.
+\]
+The input columns $X,Z$ have types $S,S'$, are fixed by the
+block changes and have squared norms at most $N_1$ at all
+embeddings. Take $2n$ a positive odd multiple of $W$ with
+$0<n-z_+/2=O(1)$ and $t$ a bounded positive multiple of $W$.
+All bounds are fixed before choosing the block. Then $D_t$
+has type $S'$ and $Y$ has type $S$. At the primes of $W$ use
+$v_p(z)=1/2-\mathbf1_{p\mid S}$, normalizing $v_p(p)=1$.
+At two the trace and norm of $n+z/2$ are integral locally
+since $z^2\equiv(2n)^2\equiv1\bmod4$.
+
+Let $Y'$ be any competing column of type $S$ and the same
+squared norm, of any finite length. Set
+\[
+ U=(Y'+\tau Y')/2,\quad A=(Y'-\tau Y')/z,\quad
+                    R_0=U-nA,\quad Z'=A-tR_0 .
+\]
+The local comparison of \cite[Section 3]{descent} gives types
+$aS',aS$ for $A,R_0$. Indeed at primes of $w$ the possible
+loss is a half-step, removed at $J$ by invariance and
+unramifiedness. At primes of $W$ the valuation of $z$ gives
+the switch of types and $n$ clears a possible denominator.
+At two use that $z$ is a unit and $R_0=Y'-(n+z/2)A$.
+
+Pairing the two real signs of $z$ gives
+\[
+ \|R_0+(n\pm z_+/2)A\|=\|X+(n\pm z_+/2)D_t\|.
+\]
+With $E=1+(n-z_+/2)(1+t)$ the negative branch has norm at most
+$\sqrt{N_1}E$. Subtract the two vectors on each side and use
+the triangle inequality to get
+$z_+|\|A\|-\|D_t\||\le 2\sqrt{N_1}E$. Thus the algebraic
+integer $aS'(A\cdot A-D_t\cdot D_t)$ has conjugates at most
+$4N_1\sqrt{aW/J}\,E(1+t+E/z_+)$ in absolute value. This
+tends to zero. Comparing the two squared equations and undoing
+the integral shear now gives
+\begin{equation}\label{gram}
+ \G(R_0,A)=\G(X,D_t),\qquad
+ \G(Z',-R_0)=\G(Z,-X).
+\end{equation}
+The second bound is independent of $n,t$.
+
+Project onto the characters of $\mathcal G$, using subscript
+zero for the constant component. Each nontrivial character
+$\chi$ has label $T_\chi$ equal to the product of the remaining
+block primes at which it is negative. In $\Omega$ these are
+exactly the divisors of $a$ greater than one. Write
+$d_0=W|\mathcal G|$ and $G_\chi=\G(Z'_\chi,-R_{0,\chi})$.
+Averaging \eqref{gram} gives
+\[
+ H=d_0^2\big(\G(Z,-X)-G_0\big)=d_0^2\sum_{\chi\ne0} G_\chi .
+\]
+The constant columns multiplied by $d_0$ are integral, since
+at primes of $a$ invariance removes the half-step denominator
+and all other denominators have been cleared. Thus $H$ is
+integral and positive semidefinite, with diagonal entries at
+most $N=d_0^2N_1$.
+
+For a nontrivial character with label $T$ form, row by row,
+\[
+             (r,h)^\tr=d_0\sqrt T\,(R_{0,\chi},A_\chi)^\tr.
+\]
+One may temporarily adjoin $\sqrt T$. Both entries are integral
+by invariance at primes of $a/T$ and the factor $\sqrt T$ at
+primes of $T$. Further $r+nh=d_0\sqrt T\,U_\chi$ is divisible
+locally by each prime of $T$, since $U_\chi$ is integral and
+anti-invariant there. The coordinates in any oriented basis of
+$\sqrt T\,\Lambda_T(n)$ are integral, as seen using
+$(T,0)^\tr,(-n\bmod T,1)^\tr$.
+
+If $H_{22}=0$, every nonconstant $R_{0,\chi}$ vanishes.
+Then $h$ is divisible by $T/g_j$ for $T=T_j$, giving
+$d_0 A_\chi=(\sqrt T/g_j)\beta$ with $\beta$ integral.
+Since $A_\chi=Z'_\chi$ here, its scaled column $\beta$ has
+squared norm at most $N g_j^2/T$ at every embedding. Under
+\eqref{gcd} this tends to zero and forces vanishing.
+Otherwise $H_{22}>0$. The identity
+\[
+        L(R_{0,\chi},A_\chi)^\tr
+                  =U_{-t}(Z'_\chi,-R_{0,\chi})^\tr
+\]
+and the sums of outer products of the integral coordinates give
+\eqref{dec}. Consequently a choice in Theorem~\ref{avoid}
+removes every nonconstant component and restores the old types.
+
+\section{Choosing parameters and recovering all products}
+
+At a given level first bound the prescribed columns at all
+embeddings and on all row subsets by a common squared norm
+bound $N_1$. Choose $R$ from Theorem~\ref{avoid} for
+$N=d_0^2 N_1$ and $\eta=1$, using a common upper bound for
+the finitely many group sizes. With no nontrivial character
+use $t=W$ directly. Then put $N_2=N_1(1+RW)^2$, a bound for
+the squared norms of $X,D_t$. In order of nonincreasing $z_+$
+assign increasing disjoint positive offset intervals to the
+pairs, each with $R$ candidates for $n$ of step $W$. Leave
+the first offset and all gaps larger than $8WN_2$. The number
+of pairs is fixed, so all offsets are still bounded independently
+of the new block. Finally choose the block sufficiently late.
+The comparison giving \eqref{gram} holds throughout the candidate
+set. Each pair admits a choice simultaneously for all subsets
+and competitors.
+
+Suppose the merged columns have the prescribed joint Gram
+matrix. For two pairs indexed by $\nu<\mu$ let
+$\alpha,\beta,\gamma,\delta$ be the changes in the $XX,D_tX,
+XD_t,D_tD_t$ products of their recovered columns. These are
+fixed by $\tau$, have absolute conjugates at most $2N_2$ and
+become integral on multiplication by $W$. With
+$q=z_\mu/z_\nu\in\Q\cap(0,1]$, the anti-invariant equation is
+\[
+                 \beta+q\gamma+(n_\mu+qn_\nu)\delta=0 .
+\]
+Since $n_\mu\to\infty$, taking norms gives $\delta=0$. The
+invariant equation is now $\alpha+(n_\mu-qn_\nu)\gamma=0$.
+The offset gap gives $n_\mu-qn_\nu>8WN_2$, so $W\gamma=0$
+and the remaining changes vanish. Undoing the shear recovers
+all original products.
+
+For the elementary input take $D/2$ diagonal blocks with rows
+$(1,0),(0,1),(1,1)$. The three selection bits are recoverable
+from the Gram entries. As in \cite[Section 8]{three}, every
+subset has only its prescribed representation over any totally
+real ring of integers. To recall the proof, a nonzero totally
+real integer has mean squared conjugate at least one, with
+equality only for $\pm1$. Single rows and pairs reduce by
+unimodular operations to unit columns. For a full block both
+columns have squared norm two and inner product one. A single
+entry $\pm\sqrt2$ is impossible since the other column would
+need a nonintegral entry $\pm1/\sqrt2$. Thus both columns have
+two signed unit entries and overlap once. After signs and
+permutation any external column restricts to $(-x,-x,x)^\tr$
+on these rows. Its squared norm bound two forces $x=0$.
+On smaller blocks use full row rank. Thus the supports are
+disjoint. The larger input comes separately from \cite{matrix}.
+
+For either input make an integral unimodular column change
+putting each nonzero difference of subset Gram matrices strictly
+of one sign entrywise. Take an integer first column $v$ of
+first coordinate one avoiding the finitely many difference
+quadrics, then columns $Mv+e_j$, $j\ge2$, with $M$ large.
+Index columns by $d$ bits and merge one bit at a time with a
+new block. Reversing from a scalar competitor recovers the
+entire leaf Gram matrix. Its uniqueness and forward recombination
+give scalar uniqueness.
+
+The disjoint supports give degree $D$. Both multipliers
+$1+t(n+z/2)$ and $n+z/2$ have nonnegative radical coefficients.
+The path always taking the second column has every coefficient
+positive. The radical monomial basis has positive multiplication
+factors. Thus all coordinates of each nonzero difference of
+subset sums have strictly one sign, separating traces by the
+constant coordinate. This property persists under products.
+Every character of a subgroup extends to the full group and
+its projection retains a nonempty set of basis terms. The
+projections are independent and belong to the span of the
+relative conjugates, proving complete normality. Avoiding any
+finite list of previous ramified supports gives infinitely many
+different fields. This proves Theorem~\ref{main}.
+
+\section{Comparable primes with an arbitrarily slow main ratio}
+
+Fix $l\ge2$ and any nondecreasing function $f(x)\to\infty$.
+There are disjoint blocks of $l+1$ primes satisfying \eqref{hyp}
+in which the $l$ primes of $a$ are comparable and
+$J/a\le f(a)$.
+
+Indeed the number of primes in $[16^u,16^{u+1})$ tends to infinity.
+For a short proof let $\vartheta(x)=\sum_{p\le x}\log p$. The
+upper bound on central binomial coefficients, summed at dyadic
+endpoints, gives $\vartheta(x)\le4x\log2$. For
+$n=\lfloor x/2\rfloor$ the central binomial coefficient is at least
+$4^n/(2n+1)$, and the exponent of each prime is at most the number
+of its positive powers up to $2n$ by the factorial formula.
+Counting higher powers with bases up to $\sqrt x$ gives
+\[
+         \vartheta(x)+O(\sqrt x\log^2 x)\ge 2n\log2-\log(2n+1).
+\]
+Thus $\vartheta(x)\ge x(\log2)/2$ eventually, sufficient for
+the assertion.
+
+Choose integers $s(u)\to\infty$ with
+$16^{s(u)+1}\le f(16^{lu})$ for large $u$.
+Take a prime $J$ in $[16^{lu+s(u)},16^{lu+s(u)+1})$ and allow
+any $l$ primes from $[16^u,16^{u+2})$. We have
+$16^{s(u)-2l}<J/a\le16^{s(u)+1}$. If every sufficiently large
+$u$ failed to give $aJ\equiv1\bmod4$, then every small-prime
+window would contain just one residue class. Otherwise keep
+$l-1$ other primes and switch the remaining choice between the
+two classes. Consecutive windows share a prime, so eventually
+all primes would be in one class. Primes of both classes are
+infinite by taking factors of $(2M)^2+1$ and $4M-1$ for any
+product $M$ of previously used primes. Choose successive
+successful windows avoiding all earlier supports.
+
+\section{Bounded remaining rank}\label{extension}
+
+Use the more general setting of \cite[Sections 1 and 3]{descent}.
+Let $K$ be a real multiquadratic field, $K_*$ any finite-index
+subfield and $B_0$ a totally real field unramified at the relevant
+odd primes in each finite subfield. We allow competitors in
+$B_0K$. Take disjoint odd squarefree words $w$ with
+$\sqrt{wF_0}\in K$ for a fixed squarefree $F_0$, avoiding its
+support. Each block prime gives the sign change of radicals
+containing that prime, acting trivially on $B_0$. The fixed field
+of this change is unramified there and a nonzero anti-invariant
+element has half-integral nonintegral valuation. To see these
+facts one can first adjoin all other prime radicals and then
+the radical of the prime itself. All local calculations may
+be made in finite subfields.
+
+Choose a main change $\tau$ and let $J$ be the product of all
+primes of $w$ giving that same change. Write $a=w/J$. Assume
+$J/a\to\infty$ and that the group $\mathcal G$ generated by
+the remaining changes on the fixed field of $\tau$ has bounded
+rank. The number of prime factors may be unbounded. The labels
+of the nontrivial characters are distinct, greater than one,
+and their minimum tends to infinity. Thus the preceding argument
+applies.
+
+If infinitely many $w$ are one modulo four with $\sqrt w\in K_*$,
+use $W=1$ with the full input width. Otherwise fix a common
+residue class modulo four and common character of $\sqrt{wF_0}$
+on $\operatorname{Gal}(K/K_*)$ on an infinite subsequence.
+Use one earlier word for $W$. Then $\sqrt{wW}\in K_*$ for every
+later word. Use input width $D/2$ with the original columns at
+even-parity leaves and one copy of each at the odd leaves.
+Types are $1,W$ according to the parity of the remaining bits.
+Merge the zero bit as $X$ and the one bit as $Z$. In reverse
+the recovered Gram matrix forces the squared norm of each copy
+minus its original to be zero, so copies too are integral.
+This gives $3D/4$ rows for $D\ge4$ or the asymptotic count with
+$D/2$ in place of $D$. The selected fields lie in $K_*$.
+
+The ordinary elimination steps of \cite{descent} can be included
+using larger disjoint blocks avoiding $W,F_0$. Before the main
+comparison one may successively fix nonzero changes trivial on
+$\sqrt{wF_0}$ if the product $G$ of auxiliary primes of each
+current class satisfies $\min G/\sqrt w\to\infty$. Recompute
+$J,a$ in the quotient and still require $J/a\to\infty$.
+After \eqref{gram} one may further fix changes on $R_0,Z'$.
+If the current denominator is $a'$ and the class contains
+the part $L'$ of it and auxiliary product $G$, require
+$\min G/(a'/L')\to\infty$. Each step removes $L'$ from the
+denominator. Use current classes throughout.
+
+Indeed for a column $V'$ of type $TL'$ with invariant squared
+norm $g$ and $Tg$ integral, its negative component $V'_-$
+satisfies $2T\|V'_-\|^2/G$ integral, as in \cite[Section 3]{descent}.
+At primes of $L'$ the positive part is integral by invariance,
+so orthogonality gives integrality of the negative squared norm.
+At primes of $G$ use the positive half-step and at two use
+$2\|V'_-\|^2=g-V'\cdot\rho V'$ for the change $\rho$.
+A nonzero component forces $G$ at most $2T$ times the geometric
+mean of the conjugates of $g$. Before the comparison take
+$L'=1,T=S$ and use the two branches of squared norms $O(w),O(1)$.
+Afterwards take $T=(a'/L')S$ or $(a'/L')S'$ and use the fixed
+bounds in \eqref{gram}. This is uniform in the number of steps.
+Only the final denominator primes need generate a group of
+bounded rank. Use those primes for the character labels and
+the final group for $d_0$.
+
+\section{An explicit change in uniqueness}
+
+Here is a finite certificate independent of the unknown constants
+in Theorem~\ref{avoid}. Set
+\[
+ \begin{gathered}
+ (k_1,\ldots,k_7)=(121,151,172,175,228,262,37177),\qquad
+      p_i=k_i2^{96}+1,\qquad a=\prod p_i,\\
+ m=2^{40},\quad J=m^2 a+1,\quad w=aJ,\quad
+          2n=ma+1,\quad\theta=n+\sqrt w/2 .
+ \end{gathered}
+\]
+For each $i$ the certificates in \cite{finite} verify
+$b^{(p_i-1)/2}\equiv-1\bmod p_i$, with $b=7$ at $i=5$ and
+$b=3$ elsewhere. Each prime factor exceeds $2^{96}$ by the
+order of $b$, proving primality. For $J$ the base three has full order $J-1$ modulo
+each prime factor by the power and gcd tests for the complete
+factorization $J-1=2^{80}a$. Thus $J$ too is prime.
+
+Take $X=(0,1,1)^\tr$, $Z=(1,-2,-1)^\tr$. The three entries
+of \eqref{merge} are
+\[
+               \theta,\qquad 1+(t-2)\theta,\qquad 1+(t-1)\theta.
+\]
+Let $u=11\cdot2^{48}$, so $p_1=1+u^2$. At $t=0$ the second
+entry $s=1-2\theta$ satisfies $s^2=q^2+(uq)^2$ with
+$q=s/\sqrt{p_1}=-m(a/p_1)\sqrt{p_1}-\sqrt{w/p_1}$ integral.
+At $t=1$ the first pair gives
+\[
+ \xi=\theta^2+(1-\theta)^2=
+        ((1-q)/2)^2+((1+q)/2)^2+(uq/\sqrt2)^2.
+\]
+These three entries are nonzero and integral since
+$w/p_1\equiv1\bmod4$ and $m,u$ are even. The length is exactly
+two. Its quadratic norm is $m^2a^2+((1+a)/2)^2\equiv2\bmod3$.
+If $\xi=y^2$ in $\Omega$, take an involution $\sigma$ reversing
+$\sqrt w$ in a finite multiquadratic field containing $y,\sqrt w$.
+Every automorphism fixing $\sqrt w$ acts by the same sign on
+$y$ and $\sigma y$. Thus $y\sigma y$ is rational, contradicting
+the nonsquare norm.
+
+For \emph{every} integer $111\le t\le524288$ all row subsets have
+unique representations in $\OO_\Omega$. In fact
+$0<e=n-\sqrt w/2<1/2$ and with $D_t=Z+tX$ on any subset we have
+$\|D_t\|\le\sqrt2(t-1)$ and
+$E_0=\|X\|+e\|D_t\|<\sqrt2(t+1)/2$. The arithmetic comparison
+before \eqref{gram} gives
+\[
+ a\,|A\cdot A-D_t\cdot D_t|
+   \le4\sqrt{a/J}\,E_0(\|D_t\|+E_0/\sqrt w)
+            <4t^2/m\le1
+\]
+at every embedding, using $E_0^2/\sqrt w<1$. Hence \eqref{gram}
+holds. Now $N=6\cdot128^2=98304$ and every $g_j=1$.
+The case $H_{22}=0$ works directly since $N/p_1<1$.
+
+For each nontrivial $T\mid a$ take the basis $(-1,2)^\tr,
+(-(T+1)/2,1)^\tr$ before normalization and rotation. After $L$
+and $U_t$ the first column is $(t+2,1)^\tr/\sqrt T$.
+In \eqref{dec} undo the shear and pair with $(-1,t+2)/\sqrt T$.
+Each $C_{22}$ is bounded by $N(t+3)^2/T<1$ and vanishes.
+Thus $H$ is $H_{22}$ times the outer square of $(t+2,1)^\tr$.
+In this actual decomposition $H_{22}/2$ is integral. At two use
+\[
+       H_{22}=128^2\|X\|^2-\Big\|\sum_{g\in\mathcal G}g R_0\Big\|^2 .
+\]
+The final squared norm is congruent modulo two to $128\|X\|^2$.
+At odd primes use integrality of $H_{22}$. Pairing against
+$(2,-3)$ gives
+\[
+     (2t+1)^2 H_{22}\le128^2\|2Z+3X\|^2\le98304 .
+\]
+If nonzero, some conjugate of $H_{22}$ is at least two, impossible
+as $2\cdot223^2=99458$. The recovered integral columns have
+the required uniqueness since the first two rows form a
+unimodular matrix and the third is their sum. Ordering the rows
+by mask weights $1,2,4$ gives nondecreasing subset sums of
+$X^2,XD_t$ and strictly increasing subset sums of $D_t^2$.
+Both radical coordinates of the subset sums of squares increase
+strictly. This again gives trace separation and complete normality
+of the difference products.
+
+This example changes the second parameter with the first fixed.
+We do not assert that the interval is maximal. The general cases
+of unbounded block size in $\Omega$ under \eqref{hyp} alone,
+of bounded main ratios, and of the same order of field selection
+in arbitrary infinite real multiquadratic fields remain open.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{matrix} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}.
+\bibitem{seven} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-four-primes-v1/infinite-multiquadratic/papers/mq-four-primes/mq-four-primes.pdf}{\emph{Four-prime radicals and seven binary lattices}}.
+\bibitem{shear} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-lattices-v1/infinite-multiquadratic/papers/mq-three-lattices/mq-three-lattices.pdf}{\emph{Simultaneous shears of binary lattices and multiquadratic sums of squares}}.
+\bibitem{descent} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-gram-descent-v1/infinite-multiquadratic/papers/mq-gram-descent/mq-gram-descent.pdf}{\emph{Gram descent and quadratic congruences for sums of squares in multiquadratic fields}}.
+\bibitem{three} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-labels-v1/infinite-multiquadratic/papers/mq-three-labels/mq-three-labels.pdf}{\emph{Four shifts and integral sums of squares along prescribed three-prime directions}}.
+\bibitem{finite} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-double-shear-v1/infinite-multiquadratic/verification/mq-double-shear/example.json}{prime certificates and bounds} and
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-double-shear-v1/infinite-multiquadratic/verification/mq-double-shear/example.py}{verification code}.
+\end{thebibliography}
+\endgroup
+\end{document}

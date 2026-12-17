@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Paired generators and a linear growth condition for long sums of squares}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\geo}{H_{\rm geo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.082}
+\raggedbottom
+\title[Paired generators and long sums of squares]{Paired generators and a linear growth condition\\ for long sums of squares}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. Neither the transfer nor its separate quantitative matrix input has received independent peer review or formal verification.}
+\begin{document}
+\begin{abstract}
+Consider an infinite real multiquadratic tower in which, eventually,
+the product of primes introduced at each step is at least a fixed
+positive multiple of the product of all primes seen earlier.
+We construct selected subfields of degree $D$ with integral sums
+of squares of length $\gg D^2/\log^2D$ that remain uniquely
+represented over the entire tower. Pairing two generators cancels
+a long initial segment. In each intervening interval there are now
+just two denominator sets to split. One exceptional block requires
+a partition estimate for a sequence of weighted finite sets.
+\end{abstract}
+\maketitle
+
+\section{Statement and input}
+Let $K=\Q(\sqrt{w_i}:i\ge1)$ be infinite, where the $w_i$ are
+positive squarefree integers. Write
+\[
+ Q_0=1,\qquad P_i=w_i/\gcd(w_i,Q_{i-1}),\qquad Q_i=Q_{i-1}P_i .
+\]
+Thus $P_i$ is the product of the new primes at level $i$.
+Let $K_*\subseteq K$ with $[K:K_*]<\infty$. Let $B$ be totally
+real algebraic, with every finite subfield unramified at all odd
+primes in the $w_i$. Both $K_*=K$ and $B=\Q$ are allowed.
+For a totally real algebraic field $L$ let $\ell_L(g)$ denote the
+shortest length of a sum of squares for $g$ over $\OO_L$, when
+representable. Its supremum is the Pythagoras number $P(\OO_L)$.
+
+\begin{thm}\label{main}
+Suppose that for some fixed $\kappa>0$ and all sufficiently large $i$,
+\begin{equation}\label{linear}
+                 P_i\ge\kappa Q_{i-1}.
+\end{equation}
+For each sufficiently large power of two $D$ there are infinitely
+many different degree-$D$ fields $F\subseteq K_*$, each with
+$n\gg D^2/\log^2D$ nonzero $y_j\in\OO_F$ such that for every
+$I\subseteq\{1,\ldots,n\}$ the displayed expression
+$S_I=\sum_{j\in I}y_j^2$ is unique over $\OO_{BK}$ up to signs,
+permutation and zero terms. Thus
+\[
+ \ell_F(S_I)=\ell_{BK}(S_I)=|I|,\qquad P(\OO_F)\ge n .
+\]
+The traces of the $S_I$ in $F$ are pairwise distinct. Every nonempty
+product of differences $S_I-S_J$ with $I\ne J$ is completely normal
+in $F/\Q$. The implied constant is absolute.
+\end{thm}
+
+Here complete normality means that the conjugates over each
+intermediate field form a basis over that field. The preceding
+bound \cite{dual} used exponent $(\sqrt{13}-1)/2$ in
+\eqref{linear} and $m=D/8$ input columns. We use $m=D/2$.
+In particular the fields of \cite{examples} with exponent one
+are covered even though no presentation achieves any larger power.
+
+\subsection*{Matrix input}
+The sole quantitative input is the project manuscript
+\cite[\S1]{gram}. For sufficiently large $m$ it supplies
+\[
+ n=\left\lfloor e^{-10^7}m^2/(2\log^2m)\right\rfloor
+\]
+nonzero integer rows of width $m$ with pairwise distinct subset
+Gram matrices $G_I$. Each such Gram matrix has only the original
+rows as a representation over any totally real ring of algebraic
+integers, up to the stated equivalences. One may read the argument
+as a transfer theorem conditional on these rows.
+
+A simultaneous unimodular change makes all entries of each
+$G_I-G_J$, $I\ne J$, strictly of the same sign. Choose an integer
+vector $v$ with first coordinate one for which $v^{\mathsf T}G_Iv$
+are distinct. The product of their pairwise differences is a nonzero
+homogeneous polynomial, still nonzero on setting the first variable
+to one, and cannot vanish on the whole integer grid. Use columns
+$v,Tv+e_2,\ldots,Tv+e_m$ for sufficiently large $T$. Their leading
+terms give the assertion. Let $N_0$ bound the squared column norms.
+
+\section{Local operations}
+We include the transfer details from \cite{boundary,dual} since
+the exponents used there need to be replaced. Identify squarefree
+words with prime sets and write $\oplus$ for symmetric difference.
+By adding earlier words we may suppose that after a fixed $r_0$
+all words are odd, congruent to one modulo four, and have radical
+in $K_*$. Indeed first remove the even coordinate using the first
+even word if necessary. The map on odd words given by residue
+modulo four and restriction of the radical's sign character to
+$\operatorname{Gal}(K/K_*)$ has finite image, realized on a finite
+prefix. Such triangular operations preserve all prefix fields
+and all $P_i$. Further reductions will add only words above $r_0$.
+Take $0<\kappa\le1$. Enlarge $r_0$ so that \eqref{linear} holds
+and $P_i>1$ at every later step.
+
+Write $E_i=B(\sqrt{w_1},\ldots,\sqrt{w_i})$. Each later step is
+quadratic by unramifiedness at the new odd primes. For an odd
+squarefree $S$ let $M_i(S)=\gcd(S,Q_i)$. A column of type $S$
+at level $i$ has entries $x\in E_i$ with $M_i(S)x^2$ integral.
+The condition restricts to the corresponding type at earlier
+levels since the intervening new primes are unramified there.
+Take all local calculations and norms in finite fields of
+definition. Write $H(g)=\max_\sigma|\sigma g|$ and
+$\geo(g)=|\operatorname N_{L/\Q}g|^{1/[L:\Q]}$, independent of $L$.
+
+\begin{lemma}\label{desc}
+Suppose a column $X$ of type $S$ at level $v>r_0$ has
+$g=X\cdot X\in E_{v-1}$ and $M'g$ integral with $M'=M_{v-1}(S)$.
+If $X$ does not descend to $E_{v-1}$, then
+\[
+        P_v/\gcd(P_v,S)\le4M'\geo(g)\le4M'H(g).
+\]
+\end{lemma}
+\begin{proof}
+For the involution $\tau$, let $Z=X-\tau X$ and $W=X+\tau X$.
+As $W$ has the earlier type, $M'Z\cdot Z=4M'g-M'W\cdot W$
+is a nonzero integer of the field. At each new prime outside
+$S$ every nonzero entry of $Z$ is integral with a nonintegral
+half-integer valuation, being an old element times the radical.
+Thus the scalar is divisible by the whole product on the left.
+At each embedding it lies between zero and $4M'\sigma g$.
+Taking norms proves the claim.
+\end{proof}
+
+\subsection*{The merge}
+At levels $l<i$ use $q=Q_l$, $Q=Q_{i-1}$, $P=P_i$,
+and a word $d_i=PW$ obtained from $w_i$ by adding earlier words,
+still odd and one modulo four. Pair input columns $U,V$ at $l$
+of types $S,S\oplus d_i$, respectively. For each pair put
+\[
+ a=\gcd(S,Q),\quad h=\gcd(S,P),\quad f=\gcd(a,W),\quad
+ C=aW/f^2,\quad t=\sqrt{d_i}/(hf).
+\]
+Then $t^2=PC/(ah^2)$. The input type products through $i-1$ are $a,C$.
+Assume $q\ge100D$, take $N=q^3$ bounding squared input norms
+at each embedding, and put $T=q^6$.
+Order the pairs by nonincreasing $t$. Choose $s$ for each pair
+with $2s$ a positive odd multiple of the odd part of $q$ and
+$e=s-t/2>8Nq$ in the positive embedding. Require consecutive
+increases of $e$ larger than $8Nq$, with $1+e\le T$. The step
+in choosing $s$ is at most $q$, and there are at most $D$ pairs.
+The output is
+\[
+              Y=U+(s+t/2)V,\qquad g=Y\cdot Y .
+\]
+It has type $S$ at $i$. The two branches have norm at most
+$\sqrt N\,T$ and $\sqrt N(t+T)$, hence
+\begin{align}
+ ahH(g)&\le 2N(ahT^2+PC/h),\label{max}\\
+ ah\geo(g)&\le N(ahT^2+T\sqrt{PaC}).\label{geo}
+\end{align}
+The second bound pairs the two extensions of each old embedding.
+
+Here are the conditions we will check for inversion.
+For every pair require
+\begin{equation}\label{error}
+       4q^9\big(\sqrt{aC/P}+q^6ah/P\big)<1
+\end{equation}
+and for each input require that its type and squared norm force
+descent from $E_{i-1}$ to $E_l$ by Lemma~\ref{desc}.
+The original inputs supply the integrality hypothesis at every
+intervening step.
+
+For a competing output write $Y'=A'+tV'/2$, with
+$V'=(Y'-\tau Y')/t$ and $U'=A'-sV'$ in $E_{i-1}$.
+At odd primes the type condition on $Y'$ gives precisely the
+valuation bounds for $A',V'$ with products $a,C$. Indeed at old
+primes the valuation of $t$ is $\frac12{\bf1}_{p\mid W}-
+{\bf1}_{p\mid f}$, while at new ones it is $1/2$ or $-1/2$
+and old elements have integer valuations. At two, $t$ is a unit
+and $s+t/2$ is integral since its trace is $2s$ and its norm
+is $((2s)^2-t^2)/4$. Thus $V',U'$ are integral there.
+These checks in reverse give the forward type assertion since
+$sV$ is integral at odd primes.
+
+Write $A=U+sV$, $D_a=A'\cdot A'-A\cdot A$,
+$D_v=V'\cdot V'-V\cdot V$. Constant terms give
+$4aD_a+(P/h^2)CD_v=0$. Both $4aD_a$ and $CD_v$ are integral,
+so $CD_v/h$ is integral by coprimality of $P/h$ and $h$.
+On squaring the difference of the two branches, the same-branch
+terms cancel in the comparison. Each cross product is bounded
+by $NT(t+T)$, giving
+\[
+ H(CD_v/h)\le 4NT(C/h)(t+T)/t^2
+       =4q^9\big(\sqrt{aC/P}+q^6ah/P\big).
+\]
+Hence $D_v=0$. First descend $V'$ to $E_l$. Now $sV'$ clears
+the odd denominators, so $U'$ has the required type. The radical
+and constant coefficients recover $U\cdot V$ and $U\cdot U$.
+Descend $U'$ as well.
+
+For two pairs $\nu<\mu$, put $z=t_\mu/t_\nu\in\Q$, $0<z\le1$.
+Denote the differences in the four mixed products of
+$(U_\nu,U_\mu),(V_\nu,U_\mu),(U_\nu,V_\mu),(V_\nu,V_\mu)$
+by $\alpha,\beta,\gamma,\delta$. They have height at most $2N$
+and become integral on multiplication by $q$. Comparing radical
+coefficients gives
+$\beta+z\gamma+(s_\mu+zs_\nu)\delta=0$.
+Since $s_\mu+zs_\nu>8Nq$, we get $H(q\delta)<1$ and $\delta=0$.
+The constant coefficient gives $\alpha+(s_\mu-zs_\nu)\gamma=0$.
+Here $s_\mu-zs_\nu=e_\mu-ze_\nu>8Nq$, so $\gamma=\beta=\alpha=0$.
+This proves a bijection at each row count, compatible with row
+permutations, signs and zero rows.
+
+\section{A partition lemma for paired words}
+For $v>r_0$ give the primes of $P_v$ weights $\log p/\log P_v$
+and let $p_v$ denote the largest weight. In each block mark a
+prime of largest weight. Normalize every higher word to avoid
+it, processing blocks in descending order by adding an earlier
+word when needed. This preserves the properties in Section 2.
+Put $\pi=\liminf p_v$.
+
+\begin{lemma}\label{pair}
+Suppose $\pi<1$. Fix a sufficiently late level $l$, $q=Q_l$.
+Choose $k>l$ with $R=Q_k\ge q^{1000/(1-\pi)}$.
+There are arbitrarily large $s>k$ and, after choosing $s$,
+arbitrarily large $i>s$ such that $d_i=w_s\oplus w_i$ avoids
+every prime through level $k$. In each block $l<v<i$, partition
+the primes of $d_i$ there into two sets with products $h_{v,0},h_{v,1}$.
+These partitions can be chosen so that for $j=0,1$
+\begin{equation}\label{pay}
+ B_{v,j}:=\frac{\kappa q}{4}\prod_{l<u<v} h_{u,j}
+                 <P_v/h_{v,j},\qquad
+ \prod_{l<v<i} h_{v,0}h_{v,1}\le Q_{i-1}/R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The word $d_i$ avoids every intervening mark except possibly
+at $s$. We first identify an infinite set of suitable indices $s$.
+On that set choose an infinite subset on which the words agree
+through $k$ and take $s<i$ from it. The product bound in
+\eqref{pay} then follows immediately.
+
+Let $\delta_v$ be the least absolute difference of the two
+weights in a partition of the entire block $P_v$. Greedily
+placing each prime on a lighter side shows $\delta_v\le p_v$.
+For a subset omitting the mark, the same rule gives maximum
+weight at most $1/2$ and lighter weight at most $(1-p_v)/2$.
+
+We claim that on the chosen infinite set of indices,
+$\theta_s=(1-\delta_s)/2\ge (1-\pi)/4$ and every subset
+omitting the mark in every block $k<v<s$ can be partitioned
+with weights at most $\theta_s,1/2$ in this order.
+If $\pi=0$, use successive strict record minima of $p_s$, starting
+late enough that $p_s\le 1/2$. If $\liminf\delta_v<\pi$, choose
+a number strictly between them and take $\delta_s$ below that
+number. In both cases $p_v\ge\delta_s$ for all intervening
+blocks once $l$ is large, and the greedy rule suffices.
+
+Suppose now that $\liminf\delta_v=\pi>0$.
+On any subsequence with $p_v\to\pi$, we have $\delta_v\to\pi$.
+In an optimal partition every prime on the heavier side weighs
+at least $\delta_v$, since moving a smaller one would improve
+the partition. If that side has $n_v$ primes, then
+\[
+ \frac{1+\delta_v}{2p_v}\le n_v\le
+ \frac{1+\delta_v}{2\delta_v}.
+\]
+Thus $n_*=(1+\pi)/(2\pi)$ is an integer at least two,
+$n_v=n_*$ eventually on the subsequence, and
+$\delta_v\le 1/(2n_*-1)=\pi$ there. Use a tail of such a
+subsequence for $s$. At any intervening block with $p_v\ge\pi$
+the greedy rule works. Along \emph{all} blocks with $p_v<\pi$,
+if infinitely many, we again have $p_v,\delta_v\to\pi$.
+After omitting the mark, at least $n_*-1$ primes have weight
+at least $\delta_v$. Put up to $n_*-1$ largest members of the
+given subset on side zero. They weigh at most
+$(n_*-1)\pi\le\theta_s$. The remaining members weigh at most
+\[
+       1-p_v-(n_*-1)\delta_v\ \longrightarrow\
+             (1-\pi)/2<1/2 .
+\]
+Indeed deleting the largest $n_*-1$ members of a subset leaves
+no more weight than doing so on the full unmarked set.
+This proves the claim in the last case.
+
+Until $k$ both parts are empty and the comparisons are strict.
+In the blocks $k<v<s$ use the claim. For $k<v\le s$ put
+$\theta_0=\theta_s,\theta_1=1/2$. We have
+\[
+ B_{v,j}\le(\kappa q/4)(Q_{v-1}/R)^{\theta_j}
+        <(\kappa Q_{v-1})^{\theta_j}\le P_v^{\theta_j},
+\]
+since $R^{\theta_j}\ge q^{250}$. This proves \eqref{pay}
+before $s$. At $s$, restrict an optimal partition of the
+\emph{entire} block to the primes of $d_i$, giving side zero
+the part of weight at most $1-\theta_s$ and side one the part
+of weight at most $\theta_s$. The same comparisons are strict.
+
+For $s<v<i$, induction gives
+\[
+ B_{v,j}<P_{v-1}<\kappa Q_{v-1}\le P_v,\qquad
+ B_{v,0}B_{v,1}\le(\kappa q/4)^2 Q_{v-1}/R<P_v .
+\]
+The capacities $T_j=\log(P_v/B_{v,j})$ are positive, with
+$T_0+T_1>\log P_v$. Let $W_v$ be the log product of the primes
+to be assigned and $a_v$ the log of the marked prime.
+We have $T_0+T_1-W_v>a_v$. Assign to side zero a subset with
+log product strictly between $W_v-T_1$ and $T_0$. If the lower
+endpoint is negative use the empty set. Otherwise add primes
+until first strictly crossing it, which is possible and overshoots
+by at most $a_v$. This proves \eqref{pay} with no upper bound
+on $P_s$.
+\end{proof}
+
+\section{Pairwise coprime main words and one auxiliary radical}
+Assume $\pi<1$ and let $D=2^b$. Choose an initial level $r$ sufficiently large
+for all preceding estimates, with $Q_r\ge100D$ and
+$N_0\le\kappa Q_r/100$. Starting at $l=r$, use Lemma~\ref{pair}
+successively to obtain $b-1$ main levels $i$, each becoming
+the next $l$. The resulting words $d_i$ are pairwise coprime,
+since each avoids the entire previous prefix.
+Write $\Lambda$ for the product of all the $h_{v,0}$ from all
+these gaps, using no prime of any main block.
+Index the $m=2^{b-1}$ input columns by all subsets $J$ of the
+main levels. Use the types
+\[
+                 S(J)=\Lambda\oplus\bigoplus_{j\in J}d_j.
+\]
+At $r$ all columns are required to be integral.
+
+At $i$, merge $J,J\cup\{i\}$ for every subset $J$ of the
+remaining higher indices, with output type $S(J)$.
+In its gap the two types use precisely sides zero and one of
+\eqref{pay}. At the main block $h=1$.
+With $q,Q,P$ as in Section 2 and $R$ as in Lemma~\ref{pair},
+\begin{equation}\label{saving}
+      aC\le q^2Q/R\le Qq^{-998},\qquad a,C\le Qq^{-998}.
+\end{equation}
+Here both inputs were charged the entire prefix $q$.
+Maintain $M_l(S)H(g)\le\kappa q/100$ for the prescribed
+squared norms. Then \eqref{pay} excludes every intervening
+level by Lemma~\ref{desc}, applied at the least level of definition
+of a competing input above $l$. The recovery error \eqref{error}
+is at most $4q^9(\kappa^{-1/2}q^{-499}+\kappa^{-1}q^{-992})<1$.
+The output satisfies, by \eqref{max},
+\[
+ aH(g)\le2q^3 Qq^{-998}(q^{12}+P)<\kappa QP/100.
+\]
+These estimates hold for all row subsets with the same choices.
+At the last main level $l$ we are left with a single column
+$X$ of type $\Lambda$, where $\Lambda\mid q=Q_l$.
+
+\subsection*{Clearing the final type}
+Use a separate normalization of the original corrected words.
+At every old block above $r_0$ take the lighter of the projection
+and its complement, again working downwards. Choose two of
+these words at $l<s<i$ agreeing through $l$, with
+$Q=Q_{i-1}\ge Q_s^{10}$ and $Q\ge q^{1000}$.
+Add their symmetric difference to the sum of all the main words
+to obtain $d_i=PW$, $P=P_i$. Then
+\begin{equation}\label{auxsize}
+ \Lambda\mid W,\qquad W\le Q_s(Q/Q_s)^{1/2}\le Q^{.55}.
+\end{equation}
+Indeed the main words are disjoint and the first two words
+cancel through $l$. Above $s$ only the last word contributes
+to the old part.
+
+Put $g=X\cdot X$, $R_0=\max(1,\Lambda H(g))\le\kappa q/100$.
+Choose an odd positive $c$ with $\gcd(c,W)=\Lambda$ and
+$|c-\sqrt{PW}|\le\Lambda Q^{.1}$. For $c=\Lambda(2k+1)$
+the $t_0$ primes of $W/\Lambda$ each forbid one residue.
+By inclusion-exclusion, in any interval of $n$ consecutive
+integers $k$ at least $n2^{-t_0}-2^{t_0}$ are admissible.
+Take $n=2\cdot4^{t_0}$ just above the target. This suffices
+as $(t_0+1)!\le Q$ implies $4^{t_0}=Q^{o(1)}$.
+The output $Y=(c+\sqrt{PW})X/2$ is integral by the type of $X$
+and by the residue modulo four.
+
+For any integral competing $Y'$ at level $i$, set
+$Z=Y'+\tau Y'$, $V=(Y'-\tau Y')/\sqrt{PW}$.
+Then $Z$ is integral and $V$ has type $W$ at $i-1$, using
+unramifiedness at the new primes. Compare the two coefficients
+of the squared norm:
+\[
+ Z\cdot Z+PW V\cdot V=(c^2+PW)g,\qquad Z\cdot V=cg.
+\]
+For $D'=V\cdot V-g$, positivity of the Gram determinant at
+each embedding gives $D'((c^2-PW)g-PW D')\ge0$.
+Thus $WD'$ is integral and
+\[
+ H(WD')\le R_0|c^2-PW|/(\Lambda P)
+       \le 3qQ^{.1}\sqrt{W/P}<1 .
+\]
+Consequently $D'=0$ and $Z=cV$. Since $\gcd(c,W)=\Lambda$,
+$V$ has type $\Lambda$. All intervening $P_v$ are at least
+$\kappa q>4R_0$, so Lemma~\ref{desc} descends $V$ to $E_l$.
+This proves the required bijection. Finally
+$H(Y\cdot Y)\le4PWq<\kappa QP/100$ by \eqref{auxsize}.
+Lemma~\ref{desc} excludes all higher levels as well.
+
+\section{Dominant primes and the conclusion}
+It remains to handle $\pi=1$. Use the marked normalization and
+take $r_0$ so late that $p_v\ge.9$ afterwards. Thus \emph{any}
+sum of strictly higher words has weight at most $.1$ in block $v$.
+Choose $r$ large with $Q_r\ge100D$ and
+$4N_0 Q_{r_0}\le Q_r^{.5}$. Take $b$ main indices above $r$ with
+the same projection through $r$, each so far out that
+$Q=Q_{i-1}\ge q^{1000}$, $q=Q_l$, for the preceding selection
+$l$ starting with $r$. Use $d_i=w_i$, no auxiliary and
+$\Lambda=1$ in the formula for $S(J)$.
+
+There are now $2m$ positions. Put the $m$ input columns at the
+even subsets and repeat them at the odd subsets by any matching.
+The even positions have trivial type at $r$. In every competing
+representation the copies agree by the zero squared norm of
+their difference. Thus the initial problem is still integral.
+
+At the start of each gap maintain
+\[
+         4M_l(S)\geo(g)\le q^{.6},\qquad H(g)\le q^3 .
+\]
+Initially $M_r(S)\le Q_{r_0}Q_r^{.1}$. At any intervening
+$v$ the same prescribed input has
+\[
+ 4M_{v-1}(S)\geo(g)\le q^{.6}(Q_{v-1}/q)^{.1}
+       \le Q_{v-1}^{.6}<P_v^{.9}\le P_v/\gcd(P_v,S).
+\]
+At a main block $h\le P^{.1}$ and $a,C\le qQ^{.1}$.
+The left side of \eqref{error} is therefore at most
+$4q^{10}Q^{.1}(P^{-1/2}+q^6P^{-.9})<1$.
+Equations \eqref{max} and \eqref{geo} give
+\[
+ ahH(g)\le 4q^{16}Q^{.1}P,\qquad
+ 4ah\geo(g)\le 8q^{16}Q^{.1}\sqrt P\le(QP)^{.6}.
+\]
+These are enough to continue. The final type is trivial and
+the same descent estimate excludes all higher levels.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+In either case the $b$ selected radicals, including the auxiliary
+when used, give independent square classes by their new primes.
+They generate $F\subseteq K_*$ of degree $D$. All prescribed
+entries use only these radicals and rational numbers, and the
+final entries are integral. The inverse operations take every
+competing representation back to the same initial Gram problem.
+The construction commutes with restricting rows. Uniqueness at
+all row counts therefore follows from the matrix input, including
+nonvanishing of every root by considering singletons.
+
+In the product basis of the selected radicals all path
+coefficients from the initial columns to the output are
+nonnegative. The path choosing the second input in every merge
+has strictly positive coefficients at every basis monomial,
+since the constant and radical parts of each multiplier are
+positive. The same holds after the auxiliary multiplication.
+Products of basis elements are positive rational multiples of
+basis elements. Thus each nonzero subset difference has strictly
+one sign in every basis coordinate by the initial change of
+columns. Nonempty products preserve this property.
+The constant coordinates separate the traces. For each subgroup
+of the Galois group every sign character occurs among the basis
+monomials. Its projection is nonzero by their independence over
+$\Q$. These different character components are independent over
+the fixed field and lie in the span of the orbit. This proves
+complete normality.
+
+Increasing the initial level past all previous selections gives
+different fields by ramification at a new odd prime. This proves
+the theorem.
+\end{proof}
+
+The argument requires no upper bound on $P_i$. It does not yield
+the same quantitative conclusion for every prescribed subfield of
+degree $D$, or establish that the linear condition is necessary.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{dual} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-dual-height-v1/infinite-multiquadratic/papers/mq-dual-height/mq-dual-height.pdf}{\emph{Two heights for long sums of squares in multiquadratic towers}},
+version \texttt{mq-dual-height-v1}, 2026.
+\bibitem{boundary} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-square-boundary-v1/infinite-multiquadratic/papers/mq-square-boundary/mq-square-boundary.pdf}{\emph{Long sums of squares under a three-halves growth condition on multiquadratic towers}},
+version \texttt{mq-square-boundary-v1}, 2026.
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}},
+version \texttt{mq-exact-length-v1}, 2026.
+\bibitem{examples} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-square-boundary-v1/infinite-multiquadratic/research/open-directions/mq-critical-examples.md}{\emph{Multiquadratic fields with prescribed growth exponent}},
+version \texttt{mq-square-boundary-v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

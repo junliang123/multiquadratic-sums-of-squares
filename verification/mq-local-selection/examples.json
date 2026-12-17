@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "script_sha256": "176b68889f51add1d083de67e0f8ec9a59030b91521ab8fa4a87b5b60c058644",
+  "scope": "Finite checks for the third example only. The small symbolic queue tests incidence, not the prime sizes. Infinite growth and the nonexistence of alternative infinite presentations are not tested.",
+  "integer_tower": {
+    "blocks": [
+      {
+        "index": 1,
+        "new_primes": 60,
+        "largest_prime": 283,
+        "new_product_bits": 391,
+        "word_bits": 391,
+        "cumulative_product_bits": 391
+      },
+      {
+        "index": 2,
+        "new_primes": 126,
+        "largest_prime": 1117,
+        "new_product_bits": 1180,
+        "word_bits": 1184,
+        "cumulative_product_bits": 1570
+      },
+      {
+        "index": 3,
+        "new_primes": 416,
+        "largest_prime": 4441,
+        "new_product_bits": 4711,
+        "word_bits": 4724,
+        "cumulative_product_bits": 6280
+      },
+      {
+        "index": 4,
+        "new_primes": 1416,
+        "largest_prime": 17569,
+        "new_product_bits": 18843,
+        "word_bits": 18867,
+        "cumulative_product_bits": 25123
+      },
+      {
+        "index": 5,
+        "new_primes": 4926,
+        "largest_prime": 70099,
+        "new_product_bits": 75371,
+        "word_bits": 75407,
+        "cumulative_product_bits": 100493
+      }
+    ],
+    "prefix_subspaces": 67,
+    "bounds_after_first_block": "U^3 <= P, P^2 <= U^7, w^2 <= U^9 < U^10",
+    "counts_by_first_incomplete_block_1_to_5": [
+      45,
+      8,
+      5,
+      1,
+      8
+    ],
+    "prefixes_with_nine_halves_power_test": 22
+  },
+  "symbolic_queue": {
+    "total_blocks": 96,
+    "dequeues": 95,
+    "completed_blocks_with_full_projection": 26
+  }
+}

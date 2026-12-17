@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=29mm,right=29mm,top=28mm,bottom=28mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Linear lower bounds for scaled sums of squares in real multiquadratic fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Om}{\Omega}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Scaled sums of squares]{Linear lower bounds for scaled sums of squares\\in real multiquadratic fields}
+\date{16 December 2026}
+\thanks{AI-assisted working draft. Independent review is invited.}
+\begin{document}
+\begin{abstract}
+We construct sums of $n$ integral squares that still require a positive
+proportion of $n$ squares after multiplication by a square and extension
+to the compositum of all real quadratic fields. The sufficient condition
+uses the total weight of prime factors supporting suitable sign changes.
+We group the radical terms of a representation by square classes modulo
+the target classes. A bound on mixed differences controls the cost of
+restoring the common sign of each group.
+\end{abstract}
+\maketitle
+
+\section{A criterion in terms of prime factors}
+Put $\Om=\Q(\sqrt p:p\text{ prime})$. For a subfield $K$ let $\ell_K(U)$
+denote the least number of squares of elements of $\OO_K$ summing to $U$,
+when such a representation exists. Daans, Gajovi\'c, Man and Yatsyna
+\cite[Theorem 1.1 and Section 4]{DGMY} studied unbounded lengths in
+infinite multiquadratic fields. A separate working note \cite{rigid}
+treats unscaled lengths in the given field. Here the same target must
+survive both scaling and enlargement of the field.
+
+Let $d_1,\ldots,d_n\ge4n$ be positive squarefree integers, $D=\max_i d_i$.
+Use nearest integers, with either choice in a tie, and put
+\[
+ m_i=\operatorname{round}(\sqrt{d_i}),\qquad
+ a_i=\operatorname{round}(4\sqrt{D/d_i}),\qquad
+ S=\sum_{i=1}^n a_i^2(m_i+\sqrt{d_i})^2 .
+\]
+A private prime of $d_i$ divides no other $d_j$ in this list. Define
+\[
+ \lambda=\min_i\sum_{\substack{p\ge5\\p\text{ private to }d_i}}\log(p/4).
+\]
+\begin{thm}\label{private}
+Suppose $\lambda>0$. For any positive integer $L$ put
+$B=192 L^2nD$ and $Q=\min(n,\log B/\lambda)$. For every
+$\Q(\sqrt{d_1},\ldots,\sqrt{d_n})\subseteq K\subseteq\Om$ one has
+\[
+ \frac{n}{100000 Q^2}\ \le\ \ell_\Om(L^2S)
+ \ \le\ \ell_K(L^2S)\ \le\ n .
+\]
+\end{thm}
+In particular, if $\lambda\ge\delta\log D$ for a fixed $\delta>0$,
+the length is bounded below by a constant times $n$, uniformly for
+$1\le L\le D^a$ with fixed $a\ge0$. This allows every individual prime
+to be $D^{o(1)}$. The next criterion also treats lists without private
+primes. Our constants are deliberately conservative.
+
+\newpage
+\section{Random sign changes and a deterministic polynomial}
+Identify positive squarefree integers with vectors of prime exponents
+over $\mathbb F_2$, with addition $\oplus$. Write
+\[
+ d_J=\bigoplus_{j\in J} d_j,\qquad W(e)=\prod_{p\mid e,\ p\ge5}(p/4).
+\]
+Assume that the $d_i$ are independent. For each $i$ choose a random
+automorphism $\tau_i$ of $\Om$ negating $\sqrt{d_i}$ and fixing the
+other specified radicals. The choices for distinct $i$ are independent.
+They may be deterministic. For the same $B$ as above put
+\[
+ q=\max_{W(e)\le B}\sum_i\Pr(\tau_i\sqrt e=-\sqrt e),\quad
+ k=\min\big(\lfloor 2q\rfloor,\max\{|J|:W(d_J)\le B^2\}\big).
+\]
+The maximum is finite since each prime $p\ge5$ in $e$ is at most $4B$.
+Taking $e=d_i$ shows $1\le q\le n$ and $k\ge1$.
+\begin{thm}\label{general}
+For the displayed $S$ and any such choices,
+$\ell_\Om(L^2 S)\ge n/(20000(k^2+q))$.
+\end{thm}
+To deduce Theorem~\ref{private}, flip one private prime $p\ge5$ for each
+$i$, with probability proportional to $\log(p/4)$. The prime sets are
+disjoint, so $q\le Q$ and $k\le2Q$.
+
+Take any $r$-term representation of $L^2S$ and write its vector of roots
+as $Y=\sum_e b_e\sqrt e$ with $b_e\in\Q^r$. Work in a finite compositum
+of prime radicals containing all primes needed. At an embedding where
+$\sqrt{d_i}$ has sign $2x_i-1$, $x_i\in\{0,1\}$, we have
+\begin{equation}\label{profile}
+ \frac{\norm{Y}^2}{64L^2D}=u+\sum_i w_i x_i,\qquad
+ u=\frac{\sum_i a_i^2(m_i-\sqrt{d_i})^2}{64D},\qquad
+ w_i=\frac{a_i^2m_i\sqrt{d_i}}{16D}.
+\end{equation}
+Here and below numerical radicals on the right are positive.
+The ratios $a_i/(4\sqrt{D/d_i})$ and $m_i/\sqrt{d_i}$ lie in
+$[7/8,9/8]$ and $[3/4,5/4]$ respectively. Hence
+$u\le(81/1024)\sum_i1/d_i\le1/32$ and $1/2\le w_i\le2$.
+The normalized trace of each squared root is at most $B$.
+
+If $b_e\ne0$, then $W(e)\le B$. Indeed, on a coordinate containing
+$\sqrt e$ apply $1-\sigma_p$ for each prime $p\ge5$ dividing $e$,
+where $\sigma_p$ flips only $\sqrt p$. The resulting integer $z$
+is nonzero and is negated by each such $\sigma_p$. At $p$, the other
+prime radicals generate an unramified extension, so $1,\sqrt p$ is
+an integral basis locally over that extension by Eisenstein's criterion.
+Thus $z^2/\prod p$ is integral. Its normalized trace is at least one
+by the norm inequality, while each difference multiplies the squared
+trace norm by at most four. This proves the bound.
+
+Group the nonzero terms into cosets $C$ modulo the span of the $d_i$.
+Choose one occurring $e_C$ in each. For $e=e_C\oplus d_J$ in that
+group, $W(d_J)\le W(e)W(e_C)\le B^2$. Each $\tau_i$ with $i\in J$
+changes the sign of exactly one of $\sqrt e,\sqrt{e_C}$, so $|J|\le2q$
+by taking expectations. Hence $|J|\le k$.
+\newpage
+Choose a uniform embedding $\rho$ subject to all $\sqrt{d_i}$ being
+negative, independently of the $\tau_i$. This is possible by independence
+of the classes. Write $\epsilon_\rho(e)$ for the sign of $\sqrt e$.
+For distinct cosets the signs $\epsilon_\rho(e_C)$ are orthogonal in
+mean square, since one can flip their product while preserving all
+the constraints. Apply $\prod_i\tau_i^{x_i}$ to this starting embedding.
+The evaluated $Y$ divided by the positive number $8L\sqrt D$ is
+\[
+ f(x)=\sum_C\epsilon_\rho(e_C)\chi_C(x)P_C(x),\qquad
+ \chi_C(x)=\prod_i s_{Ci}^{x_i},\qquad
+ \tau_i\sqrt{e_C}=s_{Ci}\sqrt{e_C},
+\]
+where
+\[
+ P_C(x)=\frac{1}{8L\sqrt D}
+ \sum_{\substack{e=e_C\oplus d_J\\ e\in C,\ b_e\ne0}}
+ b_e\sqrt e\prod_{j\in J}(2x_j-1).
+\]
+The direct sum $P=(P_C)_C$ is deterministic, of degree at most $k$,
+and $\norm{P(x)}^2=u+\sum_iw_i x_i$ by averaging \eqref{profile} over
+$\rho$. Its ambient dimension may exceed $r$. We return to $f$ for
+the rank estimate.
+
+\section{A bound on mixed differences}
+Write $D_i$ for the value at $x_i=1$ minus the value at $x_i=0$,
+and $D_{ij}=D_iD_j$. For $G=P-P(0)$ we have
+$\norm{G(x)}^2\le4|x|$ where $|x|$ is the number of ones.
+We claim that
+\begin{equation}\label{deriv}
+ \sum_{i<j}\norm{D_{ij}P(0)}^2\le4n(2k-1)^2 .
+\end{equation}
+This is immediate for $k=1$. Otherwise choose independent bits of mean
+$t\in(0,1)$. Set $F_{ij}(t)=\E_t D_{ij}G$, of degree at most $k-2$ by
+multilinearity. For $\xi_i=(x_i-t)/\sqrt{t(1-t)}$, the products
+$\xi_i\xi_j$ for $i<j$ are orthonormal. Averaging over the two bits
+gives $\E_t[G\xi_i\xi_j]=t(1-t)F_{ij}(t)$. Thus for the direct sum $F$
+of these $F_{ij}$, Bessel's inequality gives
+\[
+ t^2(1-t)^2\norm{F(t)}^2\le\E_t\norm{G}^2\le4nt.
+\]
+The polynomial $H(z)=z(1-z^2)F(z^2)$ has degree at most $2k-1$
+and norm at most $2\sqrt n$ on $[-1,1]$. Applying Bernstein's
+midpoint bound in the direction of $H'(0)=F(0)$ gives \eqref{deriv},
+with nothing to prove if the derivative vanishes.
+
+For completeness, at the nodes $x_j=\cos(j\pi/m)$ for odd $m=2k-1$
+the nodal polynomial $A$ is even. The Lagrange basis derivatives at
+zero equal $-A(0)/(x_j^2 A'(x_j))$ and alternate in sign. Interpolating
+$T_m(\cos\theta)=\cos(m\theta)$ shows that their absolute values sum to
+$|T_m'(0)|=m$, proving the required bound.
+
+\newpage
+\section{Restoring the signs and estimating the rank}
+Within a group abbreviate $s_{Ci}$ to $s_i$. At the origin we have
+\begin{align*}
+ D_{ij}(\chi_C P_C)={}&s_i s_j D_{ij}P_C+s_i(s_j-1)D_iP_C\\
+ &+s_j(s_i-1)D_jP_C+(s_i-1)(s_j-1)P_C(0).
+\end{align*}
+Write $p_i=\Pr(s_i=-1)$ within this group. We have $\sum_i p_i\le q$,
+and the choices for distinct $i$ are independent. After averaging over
+$\rho$, different groups contribute orthogonally. Use the bound by four
+times the sum of the four squared norms. Before that factor of four,
+the middle terms together contribute at most
+$4q\sum_i\norm{D_iP(0)}^2\le16nq$, and the last at most $8q^2u$.
+Thus by \eqref{deriv} and $q\le n$,
+\[
+ \E\sum_{i<j}\norm{D_{ij}f(0)}^2
+ \le4\big(4n(2k-1)^2+16nq+8uq^2\big)\le64nk^2+65nq .
+\]
+
+Fix a sample attaining at most this upper bound. For the unit vectors
+$e_i$ put $v_i=f(e_i)-f(0)\in\R^r$. We have $1/2\le\norm{v_i}\le2$
+and, since the squared norm is affine on the cube,
+\[
+ 2\langle v_i,v_j\rangle
+ =-\langle f(e_i+e_j)+f(e_i)+f(e_j)-f(0),D_{ij}f(0)\rangle .
+\]
+The first vector on the right has norm less than six. The Gram matrix
+$M$ of the $v_i$ therefore satisfies
+\[
+ \tr M\ge n/4,\qquad \tr(M^2)\le16n+18(64nk^2+65nq).
+\]
+Cauchy's inequality on its nonzero eigenvalues gives
+$r\ge(\tr M)^2/\tr(M^2)\ge n/(20000(k^2+q))$. This proves
+Theorem~\ref{general} and hence Theorem~\ref{private}.
+
+\section{Other multipliers}
+For an arbitrary positive integer $M$, take $B=192MnD$.
+The lower bounds hold for $MS$ by replacing the normalizing constant
+$L$ by the positive real number $\sqrt M$. Lagrange's four-square
+theorem gives $\ell_K(MS)\le4n$. In particular the linear lower bound
+under the hypothesis $\lambda\ge\delta\log D$ is uniform over all
+$1\le M\le D^a$, for any fixed $a\ge0$.
+
+More generally let $\alpha\in\OO_\Om$ be totally positive, fixed by
+all the chosen sign changes, with $\alpha S$ representable over
+$\OO_\Om$. Write $T$ for normalized trace. Theorem~\ref{general}'s
+lower bound still holds for $\alpha S$ with $B=192T(\alpha)nD$.
+Normalize by $8\sqrt{T(\alpha)D}$. Each sign fiber has the same
+average of $\alpha$ since the flips preserve it and biject the fibers.
+Thus $g_\rho=\rho(\alpha)/T(\alpha)>0$ has mean one. The profile
+at a single sample is multiplied by $g_\rho$, leaving the averaged
+profile and trace bound valid. For some sample the mixed energy is
+at most $g_\rho(64nk^2+65nq)$ by averaging. Apply the Gram argument
+to $f/\sqrt{g_\rho}$ at that sample.
+
+\newpage
+\section{Two families}
+\subsection*{Complete graphs}
+Label the edges of the complete graph on $2n+1$ vertices with distinct
+primes in $[X,2X]$, $X\ge16$, all in the same residue class modulo four.
+At each vertex form the product of the $2n$ incident labels. Use any
+$n$ vertices for the target. The edges going to the other $n+1$ vertices
+give $\lambda\ge(n+1)\log(X/4)$, while $\log D\le2n\log(2X)$.
+Hence $\lambda\ge(\log D)/5$. No individual prime contributes more
+than $\log(2X)/(2n\log X)$ of $\log D$.
+
+The vertex products together have rank $2n$ over $\mathbb F_2$, since
+only the empty and full vertex sets have empty cut. Their square roots
+generate a field of degree $2^{2n}$ whose integer ring has Pythagoras
+number at least a constant times $n$. The same length lower bound
+persists in $\Om$ after multiplication by $L^2$ for $1\le L\le D^a$
+with $a$ fixed.
+
+\subsection*{No private primes}
+Arrange an even number $n\ge6$ of indices cyclically. To each consecutive
+pair and each consecutive triple assign a block of $n$ primes, all labels
+distinct and as above. Let $d_i$ be the product of the labels of blocks
+containing $i$. It has $5n$ prime factors. Every prime occurs either
+twice or three times in this list.
+
+For each $i$ flip a random prime in the block $\{i+1,i+2\}$ and another
+in $\{i,i+1,i+2\}$. Draw independently with weights $\log(p/4)$.
+Only $\sqrt{d_i}$ changes sign among the prescribed radicals, which
+also proves their independence. Each block is used just once. A union
+bound over the selected primes in a radicand $e$ with $W(e)\le B$ gives
+\[
+ q\le\frac{\log B}{n\log(X/4)},\qquad \log D\le 5n\log(2X).
+\]
+Thus Theorem~\ref{general} applies to the target built from \emph{all}
+$n$ indices and gives a linear lower bound for each fixed range
+$1\le L\le D^a$.
+
+\subsection*{Infinite fields and limitations}
+For any prescribed number of labels one can find suitable intervals
+arbitrarily far out. Otherwise all sufficiently large dyadic intervals
+would have bounded prime counts, forcing convergence of the sum of
+reciprocals of primes. This contradicts divergence of the harmonic
+series by the finite Euler products. Choose the larger odd residue
+class in a sufficiently populated interval.
+
+Use disjoint batches of labels for a sequence of growing $n$. The
+resulting infinite compositum is unramified at two, since the products
+used have an even number of factors in one odd residue class. In
+any real multiquadratic extension of this field, including one obtained
+by adjoining $\sqrt2$ and $\sqrt3$, the same sequence of targets has
+unbounded length after multiplication by each fixed $L^2$.
+The roots used to define the targets remain in the unramified subfield.
+
+The criteria require appropriate systems of sign changes. In particular
+they do not establish this scaled assertion for every infinite real
+multiquadratic field. Nor do they assert preservation of the exact
+length of an arbitrary sum of squares. The lower bound may be less
+than one in small examples.
+
+\newpage
+\section{A ramification criterion in abelian extensions}
+The private prime argument also works in certain fields larger than
+$\Om$. Let $F/\Q$ be any totally real abelian extension containing
+the specified $\sqrt{d_i}$. For each $i$ choose private odd primes $p$
+of $d_i$ for which the ramification index in every finite layer of $F$
+is at most $h_p$, and retain only primes with
+\[
+ \omega_p=\log(p^{2/h_p}/4)>0.
+\]
+\begin{thm}\label{abelian}
+If $\lambda=\min_i\sum_{p\text{ retained for }i}\omega_p>0$, then
+$\ell_F(MS)\ge n/(100000Q^2)$ for every positive integer $M$,
+where $B=192MnD$ and $Q=\min(n,\log B/\lambda)$.
+\end{thm}
+\begin{proof}
+Work in a finite abelian layer containing the radicals and one proposed
+representation. Write $G$ for its Galois group. For a retained prime
+$p$ choose an inertia element $\sigma_p$ negating $\sqrt{d_i}$.
+This exists by restriction of inertia to the ramified quadratic
+subfield \cite[Proposition 7.23]{inertia}. It fixes all the other
+specified radicals. Since $G$ is abelian the inertia groups above
+the same prime coincide.
+
+Expand the evaluated vector of roots, viewed as a function on $G$,
+in complex characters. For each occurring character $\psi$ take all
+retained primes with $\psi(\sigma_p)\ne1$. Apply the product of
+$1-\sigma_p$ over those primes to one coordinate with nonzero
+$\psi$-coefficient. The result is a nonzero integer $z$. At every
+place above each such $p$ it has valuation at least $1/h_p$, with
+$v_p(p)=1$, because that factor can be applied last. The absolute
+norm and the trace bound give
+\[
+ \prod_p p^{2/h_p}\le T(z^2)\le 4^{\#\{p\}}B.
+\]
+Thus these primes have total weight at most $\log B$.
+Selecting one $\sigma_p$ per index with probabilities proportional to
+$\omega_p$ moves each character in at most $Q$ directions in expectation.
+
+Group characters modulo the quadratic characters of the $d_i$.
+The argument of Section~2 gives degree at most $\lfloor2Q\rfloor$
+within each group. On the starting fiber, distinct group representatives
+are orthogonal for the Hermitian inner product by character orthogonality.
+The factors $s_{Ci}$ now have modulus one. The product formula in
+Section~4 still applies, with $|s_{Ci}-1|\le2$ when the character is
+moved. The polynomial estimate holds on viewing complex vectors as real
+vectors of twice the dimension. Each sampled $f$ still takes values in
+$\R^r$, so the Gram estimate gives the asserted bound.
+\end{proof}
+
+For example, adjoin all $\zeta_{2^j}+\zeta_{2^j}^{-1}$ to $\Om$, with
+$\zeta_{2^j}$ a primitive root of unity of order $2^j$. The resulting
+field $F$ contains the real cyclic quartic field of conductor $16$, so
+it strictly contains $\Om$. Its odd ramification indices are at most
+two, as the added tower is unramified at odd primes. Thus the complete
+graph example still gives linear lower bounds and $P(\OO_F)=\infty$.
+The displayed cyclotomic integers include infinitely many distinct
+elements of squared trace norm at most four, so the finite trace ball
+hypothesis of \cite{rigid} fails here.
+
+\begin{thebibliography}{DGMY}
+\bibitem[DGMY]{DGMY}
+N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna,
+\emph{Pythagoras numbers for infinite algebraic fields},
+Rev. Mat. Complut. (2026).
+\href{https://doi.org/10.1007/s13163-026-00562-y}{doi:10.1007/s13163-026-00562-y}.
+\bibitem[RS]{rigid}
+\emph{Rigid sums of squares in infinite real multiquadratic fields}.
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-involution-v1/infinite-multiquadratic}{Working note, version mq-involution-v1} (2026).
+\bibitem[S]{inertia}
+A. V. Sutherland, \emph{Orders in Dedekind domains, primes in Galois extensions}.
+\href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes7.pdf}{MIT 18.785, Lecture 7 (2015)}.
+\end{thebibliography}
+\end{document}

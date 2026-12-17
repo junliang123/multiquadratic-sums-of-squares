@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "script_sha256": "68363c97b127f016bbf603a35dc49fd65c56f6c168f4c13b3a12660f86476e11",
+  "scope": "Two-shift equations on integer samples and actual alternative representations on selected squarefree lines.",
+  "elimination": {
+    "identities": 3036,
+    "determinants": 538804,
+    "large_product": 528,
+    "equal_ratios": 4462
+  },
+  "lines": {
+    "directions": 46,
+    "pairs": 281,
+    "expansions": 1967,
+    "prime_examples": [
+      {
+        "p": 12037,
+        "q": 12041,
+        "u": 1,
+        "v": 1,
+        "gap": -4,
+        "m": 12037,
+        "K": 41,
+        "x": -9,
+        "z": 4,
+        "constant": 31313,
+        "multiplier": 47802
+      },
+      {
+        "p": 12049,
+        "q": 48193,
+        "u": 2,
+        "v": 1,
+        "gap": 3,
+        "m": 24097,
+        "K": 41,
+        "x": -9,
+        "z": 8,
+        "constant": 114235,
+        "multiplier": 192102
+      },
+      {
+        "p": 48017,
+        "q": 108037,
+        "u": 3,
+        "v": 2,
+        "gap": 5,
+        "m": 72025,
+        "K": 41,
+        "x": -25,
+        "z": 24,
+        "constant": 1020075,
+        "multiplier": 1726582
+      },
+      {
+        "p": 108109,
+        "q": 192193,
+        "u": 4,
+        "v": 3,
+        "gap": 7,
+        "m": 144145,
+        "K": 41,
+        "x": -49,
+        "z": 48,
+        "constant": 4072275,
+        "multiplier": 6914926
+      },
+      {
+        "p": 301601,
+        "q": 591137,
+        "u": 7,
+        "v": 5,
+        "gap": 24,
+        "m": 422241,
+        "K": 41,
+        "x": -141,
+        "z": 140,
+        "constant": 34632649,
+        "multiplier": 59101978
+      }
+    ]
+  }
+}

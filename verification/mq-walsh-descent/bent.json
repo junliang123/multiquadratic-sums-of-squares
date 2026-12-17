@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "script_sha256": "b202ce9fcd55ab14336516e88cdae063fa5d925f2fd93a9b664b40a7b9ef1fd9",
+  "scope": "Exact finite prime, phase, Walsh, house and two-block tests. For k=2,4 independently constructs a monic integral annihilator of S*x^2. No test of infinite limits or a sum-of-squares length assertion.",
+  "blocks": [
+    {
+      "k": 2,
+      "L": 4,
+      "core_words": 3,
+      "label_pairs": 7,
+      "prime_count": 34,
+      "prime_lists_sha256": "2f7d42c4122a898690ac4ac62ff8528eac053d0eb6e7fd45422a2ba75f743084",
+      "square_classes": 16,
+      "nonzero_cost_checks": 15,
+      "rank": 2,
+      "polarization_checks": 256,
+      "affine_terms": 4,
+      "walsh_nonzeros": 4,
+      "absolute_flat_spectrum": 2,
+      "house_interval": {
+        "lower_numerator": 4837190018168533654154283,
+        "upper_numerator": 4837190018168533654154291,
+        "denominator": 4835703278458516698824704
+      },
+      "monic_for_Sx_squared": {
+        "degree": 4,
+        "largest_coefficient_bits": 449,
+        "coefficients_hex_sha256": "fff25d9fa6d20cd642f8323b1b9c44f747a880f00e659f081ec0dc413aec58db"
+      }
+    },
+    {
+      "k": 2,
+      "L": 2,
+      "core_words": 3,
+      "label_pairs": 7,
+      "prime_count": 29,
+      "prime_lists_sha256": "18eeade8ac1e56e3d3069f819454225ef0c0dcc32ecc9161027fa073fbd7b517",
+      "square_classes": 16,
+      "nonzero_cost_checks": 15,
+      "rank": 2,
+      "polarization_checks": 256,
+      "affine_terms": 4,
+      "walsh_nonzeros": 4,
+      "absolute_flat_spectrum": 2,
+      "house_interval": {
+        "lower_numerator": 3422953673231315737278561,
+        "upper_numerator": 3422953673231315737278569,
+        "denominator": 4835703278458516698824704
+      },
+      "monic_for_Sx_squared": {
+        "degree": 4,
+        "largest_coefficient_bits": 445,
+        "coefficients_hex_sha256": "8fb806e4bc93559dd5fe2e65625edcabf58b8d850cf8c1ee722b51f9094ca678"
+      }
+    },
+    {
+      "k": 4,
+      "L": 16,
+      "core_words": 5,
+      "label_pairs": 31,
+      "prime_count": 134,
+      "prime_lists_sha256": "a74527fb839d32d5bde70f35517e8f37878367fd529486ee8b75713a83368388",
+      "square_classes": 64,
+      "nonzero_cost_checks": 63,
+      "rank": 4,
+      "polarization_checks": 4096,
+      "affine_terms": 16,
+      "walsh_nonzeros": 4,
+      "absolute_flat_spectrum": 4,
+      "house_interval": {
+        "lower_numerator": 19344935467482158137285641,
+        "upper_numerator": 19344935467482158137285673,
+        "denominator": 19342813113834066795298816
+      },
+      "monic_for_Sx_squared": {
+        "degree": 16,
+        "largest_coefficient_bits": 10913,
+        "coefficients_hex_sha256": "26b8e892cfc7695fbbbc4f75c6545fb612e5fa675a5a7d94d25bb73d5e476c32"
+      }
+    },
+    {
+      "k": 4,
+      "L": 4,
+      "core_words": 5,
+      "label_pairs": 31,
+      "prime_count": 126,
+      "prime_lists_sha256": "f8373fa5a3c5700845b93de81511860414107487f9811219c0c95d6afa524699",
+      "square_classes": 64,
+      "nonzero_cost_checks": 63,
+      "rank": 4,
+      "polarization_checks": 4096,
+      "affine_terms": 16,
+      "walsh_nonzeros": 4,
+      "absolute_flat_spectrum": 4,
+      "house_interval": {
+        "lower_numerator": 9672306477147201720886328,
+        "upper_numerator": 9672306477147201720886360,
+        "denominator": 19342813113834066795298816
+      },
+      "monic_for_Sx_squared": {
+        "degree": 16,
+        "largest_coefficient_bits": 10881,
+        "coefficients_hex_sha256": "8a4d1481c46c4a425da7ddcbab0d1daaf04d2685376bd70c81e628bdbcd14171"
+      }
+    },
+    {
+      "k": 6,
+      "L": 64,
+      "core_words": 7,
+      "label_pairs": 127,
+      "prime_count": 547,
+      "prime_lists_sha256": "862469b06b169385f6b2b0b68554c068b29ec66aac77aee319cc32c67469c173",
+      "square_classes": 256,
+      "nonzero_cost_checks": 255,
+      "rank": 6,
+      "polarization_checks": 65536,
+      "affine_terms": 64,
+      "walsh_nonzeros": 4,
+      "absolute_flat_spectrum": 8,
+      "house_interval": {
+        "lower_numerator": 77372226011900110533319738,
+        "upper_numerator": 77372226011900110533319866,
+        "denominator": 77371252455336267181195264
+      }
+    },
+    {
+      "k": 6,
+      "L": 8,
+      "core_words": 7,
+      "label_pairs": 127,
+      "prime_count": 523,
+      "prime_lists_sha256": "aae164c837125b1ba0d1ea7a25b8017902d659a6bbd717ff2f5751d4a4ef0fbf",
+      "square_classes": 256,
+      "nonzero_cost_checks": 255,
+      "rank": 6,
+      "polarization_checks": 65536,
+      "affine_terms": 64,
+      "walsh_nonzeros": 4,
+      "absolute_flat_spectrum": 8,
+      "house_interval": {
+        "lower_numerator": 27355664765948978437660253,
+        "upper_numerator": 27355664765948978437660381,
+        "denominator": 77371252455336267181195264
+      }
+    }
+  ],
+  "cross_block_checks": 139264
+}

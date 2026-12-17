@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "script_sha256": "bdf9c43242427be509f15eef7df025dca49e6d08246b3d88c90dc2c01f795662",
+  "scope": "Finite toy model for local rank and Gram recovery. No infinite descent, height asymptotics, or uniqueness certified.",
+  "D": 16,
+  "m": 4,
+  "even_leaves": [
+    0,
+    9,
+    10,
+    3,
+    12,
+    5,
+    6,
+    15
+  ],
+  "linear_forms": {
+    "2": 0,
+    "3": 1,
+    "5": 2,
+    "7": 3,
+    "11": 4,
+    "13": 5,
+    "17": 6,
+    "19": 7
+  },
+  "low_word_parts": [
+    5187,
+    11305,
+    46189,
+    1
+  ],
+  "low_leaf_masks": [
+    1,
+    5187,
+    11305,
+    3315,
+    46189,
+    3927,
+    5005,
+    3135
+  ],
+  "invertible_slots_by_prime": {
+    "2": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "3": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "5": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "7": [
+      0,
+      3,
+      4,
+      7
+    ],
+    "11": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "13": [
+      0,
+      2,
+      5,
+      7
+    ],
+    "17": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "19": [
+      0,
+      3,
+      5,
+      6
+    ]
+  },
+  "coding_matrix": [
+    [
+      1,
+      0,
+      0,
+      0,
+      9699690,
+      9699690,
+      9699690,
+      9699690
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      1847560,
+      3220140,
+      9699690,
+      9699690
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      3879876,
+      9699690,
+      8618610,
+      8314020
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      9699690,
+      3879876,
+      3233230,
+      3160080
+    ]
+  ],
+  "input_norm_bound": 174,
+  "coded_max_squared_norm": 153780131436831900,
+  "height_checks": [
+    {
+      "Q": 4849845,
+      "odd_part": 4849845,
+      "Q_cubed": 114073187387060026125
+    },
+    {
+      "Q": 9699690,
+      "odd_part": 4849845,
+      "Q_cubed": 912585499096480209000
+    }
+  ],
+  "subset_grams": 16,
+  "local_recoveries": 128,
+  "strict_sign_pairs": 120,
+  "boundaries": {
+    "unit_only_completions": 256,
+    "passing_unit_only_completions": 0,
+    "fractional_counterexample": {
+      "labels": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bad_slot": 1,
+      "q": 3,
+      "competing_rows": 3,
+      "nonzero_entry": "1/sqrt(3)"
+    },
+    "fewest_integral_slots": 4,
+    "rank_impossible_by_slot_count": 5
+  }
+}

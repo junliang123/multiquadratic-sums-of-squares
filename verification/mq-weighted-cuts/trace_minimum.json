@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "script_sha256": "0eed3623ac695e1a6eb1ebfa1683c6e8400cdbbfaacf414b4e559d77c2ccc387",
+  "small_minima": {
+    "radicands": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      14,
+      21,
+      42
+    ],
+    "trace_bound": "5/2",
+    "quarter_lattice_rows": 7083,
+    "integral_rows_including_zero": 13,
+    "minima": {
+      "1": {
+        "T": "1",
+        "four_times_coefficients": [
+          -4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "T": "2",
+        "four_times_coefficients": [
+          0,
+          -4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "3": {
+        "T": "5/2",
+        "four_times_coefficients": [
+          0,
+          0,
+          -2,
+          0,
+          -2,
+          0,
+          0,
+          0
+        ]
+      },
+      "6": {
+        "T": "2",
+        "four_times_coefficients": [
+          0,
+          -2,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "7": {
+        "T": "5/2",
+        "four_times_coefficients": [
+          0,
+          0,
+          -2,
+          0,
+          -2,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "tensor_checks": {
+    "Gaussian_pair_cases": 4375,
+    "signed_cutoff_constant": "5720/189",
+    "product_witnesses": [
+      {
+        "k": 1,
+        "d": 5,
+        "T": "3/2",
+        "terms": 2
+      },
+      {
+        "k": 2,
+        "d": 65,
+        "T": "21/4",
+        "terms": 4
+      },
+      {
+        "k": 3,
+        "d": 1105,
+        "T": "189/8",
+        "terms": 8
+      },
+      {
+        "k": 4,
+        "d": 32045,
+        "T": "2835/16",
+        "terms": 16
+      },
+      {
+        "k": 5,
+        "d": 1185665,
+        "T": "53865/32",
+        "terms": 32
+      },
+      {
+        "k": 6,
+        "d": 48612265,
+        "T": "1131165/64",
+        "terms": 64
+      },
+      {
+        "k": 7,
+        "d": 2576450045,
+        "T": "30541455/128",
+        "terms": 128
+      },
+      {
+        "k": 8,
+        "d": 157163452745,
+        "T": "946785105/256",
+        "terms": 256
+      },
+      {
+        "k": 9,
+        "d": 11472932050385,
+        "T": "35031048885/512",
+        "terms": 512
+      },
+      {
+        "k": 10,
+        "d": 1021090952484265,
+        "T": "1576397199825/1024",
+        "terms": 1024
+      },
+      {
+        "k": 11,
+        "d": 99045822390973705,
+        "T": "77243462791425/2048",
+        "terms": 2048
+      },
+      {
+        "k": 12,
+        "d": 10003628061488344205,
+        "T": "3939416602362675/4096",
+        "terms": 4096
+      }
+    ]
+  },
+  "real_witnesses": [
+    {
+      "d": 30030,
+      "terms": 32,
+      "coefficient": "1/32",
+      "trace": "63",
+      "support_to_squared_trace": "1430/189"
+    },
+    {
+      "d": 5005,
+      "terms": 16,
+      "coefficient": "-1/16",
+      "trace": "693/16",
+      "support_to_squared_trace": "16640/6237"
+    },
+    {
+      "d": 2,
+      "terms": 1,
+      "coefficient": "1",
+      "trace": "2",
+      "support_to_squared_trace": "1/2"
+    }
+  ]
+}

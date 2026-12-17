@@ -1,0 +1,285 @@
+{
+  "status": "PASS",
+  "script_sha256": "4a4ffb4549a1c63858bf669a84fa42d9ff4b795fe0fbecb24b928e5810e4a0f0",
+  "scope": "Finite arithmetic candidates and explicit radical fields only. No competing representations or infinite families certified.",
+  "filters": "For each u*v=g with p|v use the least odd squarefree t>d/v coprime to g. Require e-d <= 256 sqrt(d), q=i/j reduced, 1<=i<=24, 1<=j<=12, and |qu-sqrt(g)|^n <= d, n=20 or 10 respectively.",
+  "ratios": [
+    {
+      "d": 102070605,
+      "r": 1,
+      "a": 1,
+      "g": 102070605,
+      "p": 5,
+      "small_candidates": 8,
+      "large_candidates": 8,
+      "pairs": 64,
+      "counts": {
+        "same_value": 34,
+        "reciprocal": 30,
+        "both_nonzero": 0,
+        "prior_bound_forces_dichotomy": 36,
+        "different_partitions_same": 26,
+        "different_partitions_reciprocal": 30,
+        "with_denominators": 28
+      },
+      "forced_examples_u_v_t_q_qu": {
+        "reciprocal": [
+          [
+            2021,
+            50505,
+            2027,
+            "5",
+            "10105"
+          ],
+          [
+            3367,
+            30315,
+            3371,
+            "3",
+            "10101"
+          ]
+        ],
+        "same_value": [
+          [
+            2021,
+            50505,
+            2027,
+            "5",
+            "10105"
+          ],
+          [
+            6063,
+            16835,
+            6067,
+            "5/3",
+            "10105"
+          ]
+        ]
+      }
+    },
+    {
+      "d": 34023535,
+      "r": 3,
+      "a": 1,
+      "g": 102070605,
+      "p": 5,
+      "small_candidates": 8,
+      "large_candidates": 8,
+      "pairs": 64,
+      "counts": {
+        "same_value": 34,
+        "reciprocal": 30,
+        "both_nonzero": 0,
+        "prior_bound_forces_dichotomy": 42,
+        "different_partitions_same": 26,
+        "different_partitions_reciprocal": 30,
+        "with_denominators": 28
+      },
+      "forced_examples_u_v_t_q_qu": {
+        "reciprocal": [
+          [
+            2021,
+            50505,
+            677,
+            "5",
+            "10105"
+          ],
+          [
+            481,
+            212205,
+            163,
+            "21",
+            "10101"
+          ]
+        ],
+        "same_value": [
+          [
+            2021,
+            50505,
+            677,
+            "5",
+            "10105"
+          ],
+          [
+            6063,
+            16835,
+            2027,
+            "5/3",
+            "10105"
+          ]
+        ]
+      }
+    },
+    {
+      "d": 323420055,
+      "r": 3,
+      "a": 3,
+      "g": 107806685,
+      "p": 5,
+      "small_candidates": 4,
+      "large_candidates": 4,
+      "pairs": 16,
+      "counts": {
+        "same_value": 8,
+        "reciprocal": 8,
+        "both_nonzero": 0,
+        "prior_bound_forces_dichotomy": 11,
+        "different_partitions_same": 4,
+        "different_partitions_reciprocal": 8,
+        "with_denominators": 7
+      },
+      "forced_examples_u_v_t_q_qu": {
+        "reciprocal": [
+          [
+            2077,
+            51905,
+            6233,
+            "5",
+            "10385"
+          ],
+          [
+            1483,
+            72695,
+            4451,
+            "7",
+            "10381"
+          ]
+        ],
+        "same_value": [
+          [
+            1483,
+            72695,
+            4451,
+            "7",
+            "10381"
+          ],
+          [
+            10381,
+            10385,
+            31147,
+            "1",
+            "10381"
+          ]
+        ]
+      }
+    },
+    {
+      "d": 65,
+      "r": 1,
+      "a": 1,
+      "g": 65,
+      "p": 5,
+      "small_candidates": 17,
+      "large_candidates": 20,
+      "pairs": 340,
+      "counts": {
+        "same_value": 17,
+        "reciprocal": 8,
+        "both_nonzero": 315,
+        "prior_bound_forces_dichotomy": 0,
+        "different_partitions_same": 0,
+        "different_partitions_reciprocal": 8,
+        "with_denominators": 331
+      },
+      "forced_examples_u_v_t_q_qu": {}
+    }
+  ],
+  "beta_grid": {
+    "cases": 4680,
+    "satisfying_premise": 920,
+    "positive_beta_excluded_by_denominator": 2112
+  },
+  "fields": [
+    {
+      "r": 1,
+      "d": [
+        10000121,
+        100000037,
+        1000000009
+      ],
+      "k_by_denominator_20_then_10": [
+        [
+          3161,
+          3157
+        ],
+        [
+          9997,
+          9993
+        ],
+        [
+          31619,
+          31615
+        ]
+      ],
+      "trace_identity_tests_by_shift": {
+        "0": 30
+      },
+      "ambient_degree": 8,
+      "subset_and_scale_tests": 128,
+      "degrees_sum_then_roots_by_number_of_new_indices": {
+        "0": [
+          1,
+          1
+        ],
+        "1": [
+          2,
+          2
+        ],
+        "2": [
+          4,
+          4
+        ],
+        "3": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "r": 15,
+      "d": [
+        30000363,
+        300000111,
+        3000000027
+      ],
+      "k_by_denominator_20_then_10": [
+        [
+          1413,
+          1413
+        ],
+        [
+          4471,
+          4471
+        ],
+        [
+          14141,
+          14139
+        ]
+      ],
+      "trace_identity_tests_by_shift": {
+        "0": 30,
+        "1": 30
+      },
+      "ambient_degree": 16,
+      "subset_and_scale_tests": 128,
+      "degrees_sum_then_roots_by_number_of_new_indices": {
+        "0": [
+          1,
+          1
+        ],
+        "1": [
+          2,
+          4
+        ],
+        "2": [
+          4,
+          8
+        ],
+        "3": [
+          8,
+          16
+        ]
+      }
+    }
+  ]
+}

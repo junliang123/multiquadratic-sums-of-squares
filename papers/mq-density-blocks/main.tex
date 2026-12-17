@@ -1,0 +1,778 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Density and length of sums of squares along multiquadratic radicals}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\operatorname{Gram}}
+\newcommand{\tr}{\mathsf T}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.10}
+\raggedbottom
+\title[Density and multiquadratic sums of squares]{Density and length of sums of squares\\ along multiquadratic radicals}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. This argument and the separate asymptotic matrix input await external review and formal verification.}
+\begin{document}
+\begin{abstract}
+We count the squarefree radicands $w\equiv1\bmod4$ for which
+specialization along $\sqrt w$ fails to recover bounded integral
+Gram representations. For a fixed number $t\ge2$ of prime factors
+and a polylogarithmic input bound, the failure proportion has
+order $\log\log\log x/\log\log x$. The least prime factor accounts
+asymptotically for all failures. A uniform estimate allows $t$ to
+grow and gives disjoint blocks of nearly equal primes. We construct
+an infinite real multiquadratic field in which every finite-index
+subfield contains fields of every degree $D=2^d\ge2$ with unique
+sums of squares of length $3D/2$ even in the maximal real
+multiquadratic field. A separate matrix theorem gives length of
+order $D^2/\log^2D$ for large $D$. The generating blocks can have
+unbounded numbers of prime factors.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Write $\Omega=\Q(\sqrt n:n\ge1)$ and let $\ell_F(x)$ denote the
+least number of squares of integers of a totally real algebraic
+field $F$ summing to $x$, when such a representation exists.
+The supremum of the finite lengths is $P(\OO_F)$. We identify
+representations up to permutations, independent signs and insertion
+or deletion of zeros. Uniqueness includes competitors of every
+finite length.
+
+Throughout, a block is a squarefree integer $w>1$ congruent to
+one modulo four. Its number of prime factors is $t=\omega(w)$.
+Write $P^-(w),J(w)$ for the smallest and largest prime factors.
+Let $m$ be the largest odd integer below $\sqrt w$ and put
+\[
+ L_w=\Q(\sqrt p:p\text{ prime},\ p\nmid w),\qquad
+ \theta=(m+\sqrt w)/2,\qquad C=w-m^2 .
+\]
+Thus $\theta$ is integral and $\theta^2=m\theta+C/4$.
+For an integer $Q\ge2$, a nonnegative integer $K$ is good at
+bound $Q$ if for any equal-length columns $X,Z$ over $\OO_{L_w}$
+of squared norms at most $Q$ at every embedding and any column
+$Y'$ over $\OO_\Omega$ we have
+\begin{equation}\label{recovery}
+\begin{split}
+ Y'^2=(X+(\theta-K)Z)^2\quad\Longrightarrow\quad
+ &Y'=X'+(\theta-K)Z',\\
+ &\G(X',Z')=\G(X,Z)
+\end{split}
+\end{equation}
+with $X',Z'$ over $\OO_{L_w}$. Column squares are self inner
+products. The length of $Y'$ is arbitrary. Say that $w$ passes
+$(Q,H)$ if $[0,H]$ contains $Q$ consecutive good integers at bound
+$Q$. Each new prime root may change sign independently.
+
+\begin{thm}\label{density}
+Fix $t\ge2$ and $a>0$. Write $\mathcal W_t(x)$ for the blocks
+$w\le x$ with $\omega(w)=t$, and
+$Q(w)=\max(2,\lfloor(\log w)^a\rfloor)$. There is $b=b(t,a)$
+such that for any $H(w)\ge(\log w)^b$ the set $\mathcal F$ of
+blocks in $\mathcal W_t(x)$ failing $(Q(w),H(w))$ satisfies
+\[
+ \mathcal S\subseteq\mathcal F,\qquad
+ \frac{|\mathcal F\setminus\mathcal S|}{|\mathcal W_t(x)|}
+     \ll_{t,a}\frac1{\log\log x},\qquad
+ \frac{|\mathcal F|}{|\mathcal W_t(x)|}
+     \asymp_{t,a}\frac{\log\log\log x}{\log\log x},
+\]
+where $\mathcal S=\{w\in\mathcal W_t(x):P^-(w)\le Q(w)\}$.
+In particular $|\mathcal F|\sim|\mathcal S|$. The same estimates
+hold for failure to have even one good nonnegative shift anywhere.
+\end{thm}
+
+This is a failure rate for \eqref{recovery}. A failure does not
+imply a short length bound for all elements of the corresponding
+quadratic field.
+
+\begin{thm}\label{pool}
+There are absolute constants $c_0>0$ and $L>1$ with the following
+property. Let
+\[
+ s_t=\lceil\exp(c_0t2^t)\rceil,\qquad t\ge1,\qquad
+ X_*\ge\exp(s_t^2),\qquad R=X_*^{1/(20s_t)}.
+\]
+In the pool of primes $p\equiv1\bmod4$ in $(X_*,LX_*]$, a
+uniform random $t$-subset has a product passing
+$(\lfloor R\rfloor,X_*^{1/20})$ with probability at least $1-1/R$.
+One can partition all but a fraction $O(1/H)$ of the pool into
+disjoint passing groups of size $t$ with
+\[
+          1\le J(w)/w^{1/t}\le1+O(1/H),\qquad
+                       H=\lfloor R^{1/(2t)}\rfloor .
+\]
+\end{thm}
+
+This attains the geometric mean bound up to relative error $o(1)$.
+For example, one may take $t=\lfloor c\log\log\log X_*\rfloor$
+for any fixed $0<c<1/\log2$, obtaining $J(w)=w^{o(1)}$.
+In \cite{previous}, fixed $C$ and a special product of twelve
+quadratics gave $J(w)\ll w^{23/288+\varepsilon}$.
+Here $C$ can vary freely. Counting strips of positive width allows
+us to retain approximate solutions throughout.
+
+\begin{thm}\label{fields}
+Suppose a real multiquadratic field contains infinitely many distinct
+$\sqrt w$, each with at least one good shift at a bound $Q_w$
+tending to infinity. For every $D=2^d\ge2$, infinitely many distinct
+degree-$D$ fields $F$ generated by $d$ of the prescribed radicals
+contain $r=3D/2$ nonzero integers $y_i$ such that every
+$S_I=\sum_{i\in I}y_i^2$ has a unique representation in $\OO_\Omega$.
+Thus
+\[
+     \ell_F(S_I)=\ell_\Omega(S_I)=|I|,\qquad P(\OO_F)\ge r.
+\]
+Their absolute traces are distinct. Every nonempty finite product
+of nonzero differences $S_I-S_{I'}$, allowing repetitions,
+is completely normal in $F$, meaning that the relative conjugates
+form a basis over every intermediate field.
+
+Using the independent matrix theorem of \cite{matrix}, for sufficiently
+large $D$ one can also take
+$r=\lfloor e^{-10^7}D^2/(2\log^2 D)\rfloor$.
+The two choices of row count may use different fields.
+\end{thm}
+
+Thus every infinite subset of the passing set in
+Theorem~\ref{density} generates a field whose ring of integers has
+infinite Pythagoras number. We also obtain simultaneous results
+for subfields of a single tower.
+
+\begin{thm}\label{tower}
+For each fixed $t\ge1$ there is a field $K$ generated by infinitely
+many disjoint blocks of $t$ primes, with the ratio of the largest
+to the smallest prime in each block tending to one. Every subfield
+$K_*$ with $k=[K:K_*]<\infty$ has the conclusions of
+Theorem~\ref{fields}, using as prescribed radicals the square
+roots of products of two blocks. For each applicable row count
+one can make at least one choice with
+\begin{equation}\label{size}
+ \log|\operatorname{disc} F|+\log(2+\max_{i,\sigma}|\sigma y_i|)
+                     \le (1+\log k)D^{O(t4^t)} .
+\end{equation}
+There is also such a tower with the numbers of prime factors of
+the generating blocks tending to infinity, without \eqref{size}.
+\end{thm}
+
+\section{Counting geometric exceptions}
+
+Our main estimate is uniform in $t$. Increasing the absolute
+constant $c_0$ in $s_t$ is harmless in the following statement.
+
+\begin{thm}\label{exceptions}
+Let $W\ge2$, $Y\ge1$, $0<\rho\le1/4$ and
+$R\ge\max(Q,1/\rho,2^t)$, where $Q\ge2$ is an integer.
+If $W\ge R^{10s_t}$, the number of blocks in $[W,2W)$ with
+$\omega(w)=t$, $P^-(w)\ge Y$ and failing $(Q,R^{s_t})$ is
+\begin{equation}\label{bad}
+                  O(\rho^2 W\log(2W)+R^{s_t} W/Y)
+\end{equation}
+with an absolute constant.
+\end{thm}
+
+For $1<a<b$ with $ab=w$ consider the covolume-one lattice
+\[
+  \Lambda_{a,b}=\{(u/\sqrt b,\sqrt a\,u-\sqrt b\,v):u,v\in\Z\}.
+\]
+Work in dyadic boxes $a\in[A_0,2A_0)$, $b\in[B_0,2B_0)$ with
+$A_0\le B_0$ and $A_0B_0\asymp W$.
+
+\subsection*{Short vectors}
+If the shortest length is less than $\rho$, choose a primitive
+pair $u,v$ giving it. Neither can vanish, and after a common change
+of sign both are positive. Then
+\[
+ v\ll\rho\sqrt{A_0},\qquad u\asymp v\sqrt{B_0/A_0},\qquad
+             0<|au^2-bv^2|\ll\rho\sqrt{B_0}\,v .
+\]
+The difference is nonzero by squarefreeness of $ab$. Fixing $u,v$
+and this difference fixes $a$ modulo $v^2$, hence leaves
+$O(A_0/v^2)$ choices for the pair. For each $v$ multiply by
+$O(v\sqrt{B_0/A_0})$ choices for $u$ and $O(\rho\sqrt{B_0}\,v)$
+choices for the nonzero difference. Summing over $v$ gives
+$O(\rho^2 A_0B_0)$ pairs per box. The union over all boxes costs
+$O(\rho^2 W\log(2W))$.
+
+\subsection*{Strips of positive width}
+For every other lattice extend a shortest primitive vector to a
+basis and translate the second vector so that its parallel component
+has length at most half the first length $\lambda$. As
+$\lambda^2\le\lambda^{-2}+\lambda^2/4$, both lengths are
+$O(1/\rho)$. We may choose a matrix $P\in\operatorname{SL}_2(\Z)$
+with rows $r,s$ such that
+\[
+          M_{a,b}=\begin{pmatrix}r/\sqrt b\\
+                    \sqrt a\,r-\sqrt b\,s\end{pmatrix}
+\]
+and its inverse have norm $O(1/\rho)$. In particular
+$\rho\sqrt a\ll\|s\|\ll\sqrt a/\rho$, the lower bound following
+by taking the determinant of $s$ with the second row.
+
+Given a unit column $z$ and $0\le\delta\le1$, impose also
+\begin{equation}\label{strip}
+                              |sz|\le\delta\sqrt a .
+\end{equation}
+There are $O(\rho^{-3}(1+\delta A_0))$ possible primitive rows $s$
+in the box. Indeed, fixing one such $s_0$, every determinant
+against it is an integer of size $O(\delta A_0/\rho)$. For each
+value the rows lie in an arithmetic progression with step $s_0$,
+giving $O(\rho^{-2})$ possibilities. For each $s$ the relation
+$\det(r,s)=1$ similarly gives $O(\rho^{-2}\sqrt{B_0/A_0})$
+choices for $r$. Given $a,r,s$, the bound on the second row of
+$M_{a,b}$ restricts $\sqrt b$ to an interval of length
+$O(\rho^{-2}/\sqrt{A_0})$, allowing
+$O(\rho^{-2}\sqrt{B_0/A_0})$ integers $b$.
+The resulting cost is $O(\rho^{-7}(B_0+\delta A_0B_0))$ per box.
+Summing with $a\ge Y$ gives, for each direction,
+\begin{equation}\label{cost}
+                   O(\rho^{-7}(W/Y+\delta W\log(2W))).
+\end{equation}
+The linear dependence on the width will absorb the number of
+directions.
+
+\section{How failures select the strips}
+
+Discard all blocks having a short vector as above. Fix a basis
+for each remaining pair, unchanged throughout the shifts at that
+block.
+
+Order all complementary pairs $1<a_j<b_j$, $a_jb_j=w$ by increasing
+$a_j$. There are $h=2^{t-1}-1$ such pairs. The primes dividing $w$
+are unramified in every finite subfield of $L_w$, since each is odd
+and absent from the defining radicands. By valuation parity the
+new prime roots admit all independent sign changes over $L_w$.
+Write
+\[
+ Y'=R_1+\theta V+\sum_{j=1}^h(c_j\sqrt{a_j}+d_j\sqrt{b_j}).
+\]
+All coefficients lie in $L_w$ and are integral after multiplication
+by $2^t$. Indeed, the signed sums over the group give each radical
+component multiplied by $2^t$. Removing the radical can lose at
+most half a valuation step at the relevant odd places, whereas
+the coefficient has integral valuation there. Passing from
+$1,\sqrt w$ to $1,\theta$ preserves this denominator bound.
+
+Let $S=X-KZ$ and set
+\[
+ A=Z^2-V^2,\qquad B=S\cdot Z-R_1\cdot V,\qquad E=S^2-R_1^2.
+\]
+At each position apply $P_j^{-1}$ to $(c_j,d_j)^{\tr}$ and sum
+the outer products of the resulting two-entry columns to form
+$C_j$. At every real embedding $C_j$ is positive semidefinite.
+Average the squared norm equality over the subgroup fixing $\sqrt w$.
+Two different characters have the same restriction precisely when
+they are complementary. Comparing the two coefficients and expanding
+the last line gives
+\begin{equation}\label{eq}
+\begin{aligned}
+ mA+2B&=4\sum_j r_j C_j s_j^{\tr},\\
+ \sum_j(a_j r_j C_j r_j^{\tr}+b_j s_j C_j s_j^{\tr})
+       &=E+mB+\frac{w+m^2}{4}A,\\
+ E+2KB+K^2A&=X^2-(R_1+KV)^2\le Q.
+\end{aligned}
+\end{equation}
+The first two equations are independent of $K$. All terms on the
+left of the second equation are nonnegative at every embedding.
+
+\subsection*{Bounds for an actual witness}
+Write $H_0=Q(K+2)^2$. At any embedding of $L_w$ apply the same
+average with both choices $\theta_\pm$ of the sign of $\sqrt w$.
+Since $-1<\theta_-<0$ and $0<\theta_+<\sqrt w$ we obtain
+\[
+ \|R_1+\theta_\pm V\|^2+
+ \sum_j\|\sqrt{a_j}c_j\pm\sqrt{b_j}d_j\|^2
+       \le\begin{cases} wH_0 &(+),\\ H_0 &(-).\end{cases}
+\]
+Subtracting the first columns bounds $\|V\|\le2\sqrt{H_0}$, and
+the small branch gives $\|R_1\|\le3\sqrt{H_0}$. Adding the mixed
+columns and dividing by $2\sqrt w$ gives
+$\sum_j\|c_j/\sqrt{b_j}\|^2\le H_0$. Together with the small branch
+and the inverse of each $M_{a_j,b_j}$ this yields
+$\sum_j\operatorname{tr} C_j\ll \rho^{-2}H_0$.
+For example, the squared Frobenius norm of each inverse is at
+most $2\rho^{-2}$ by the shortest basis construction. Thus each
+coordinate of $u=(A,B,E,(C_j)_j)$ is bounded at all embeddings
+by $9\rho^{-2}H_0$. We have $4^tu$ integral and use three
+coordinates per symmetric matrix, so the dimension is $M=3+3h$.
+
+If every $C_j$ vanishes then $mA+2B=0$ forces $A=0$, since
+$m\ge R^{4s_t}$, $K\le R^{s_t}$ and a nonzero algebraic integer
+$4^t A$ has some absolute conjugate at least one. Then $B=E=0$.
+At the places over two, subtracting the image of $Y'$ under
+one new sign change and dividing by $\sqrt w$ gives integrality
+of $V$. At odd places use $2^tV$. Now $R_1$ is integral and
+$X'=R_1+KV$, $Z'=V$ give \eqref{recovery}.
+Thus any failure has a nonzero mixed coordinate, and at some
+embedding
+\begin{equation}\label{trace}
+                         \tau=\sum_j\operatorname{tr} C_j\ge4^{-t}
+\end{equation}
+by the denominator bound for the transformed columns. If $h=0$
+there are no failures in the stated range.
+
+\subsection*{The earlier intervals bound the number of directions}
+Put
+\[
+        D_0=(100M)^6,\qquad b_0=20D_0,\qquad T_i=R^{b_0^i}
+                     \quad(0\le i\le M).
+\]
+We may take $s_t\ge10D_0 b_0^{M+1}$ since the logarithm of this
+right side is $O(M\log(2M))=O(t2^t)$. Take the $Q$ consecutive
+integers starting at $\lceil T_i\rceil$ in each interval.
+They are at most $2T_i\le R^{s_t}$.
+
+If every interval contains a failure, choose one witness from each
+and include all conjugates of its vector $u$. At some step $i\ge1$
+all new vectors lie in the real span $U$ of the earlier ones.
+Indeed the dimension cannot increase $M+1$ times, and the first
+step increases it by \eqref{trace}. Both equations in the first
+two lines of \eqref{eq} hold throughout $U$.
+
+Write $T=T_{i-1}$. All earlier shifts are at most $2T$.
+After multiplication by $4^t$ all earlier vectors are integral
+with absolute conjugates bounded by $T^{12}$ by the preceding
+estimates and $T\ge\max(4,2^t)$. Choose independent rows spanning
+$U$. Ratios of nonzero maximal column minors are rational since
+in a common finite normal closure each automorphism changes this
+row basis by a common invertible matrix. Every minor has absolute
+conjugates at most $M!T^{12M}\le T^{14M}$. If a ratio is $a/b$
+in lowest terms then its numerator and denominator minors are
+divisible by $a$ and $b$, respectively, by Bezout's identity.
+Taking norms gives $|a|,|b|\le T^{14M}$.
+
+Normalize an invertible column submatrix to the identity.
+There are at most $2^M$ choices of pivot set and at most $M^2$
+entries with at most $4T^{28M}$ choices each. Thus at this step
+there are at most $T^{D_0}$ possible spaces across all the blocks.
+Clearing denominators in the defining equations gives at most $M$
+integer equations with coefficients bounded by $T^{100M^2}$.
+
+Projection from $U$ to the matrix coordinates is injective. Otherwise
+minors of order at most three give a nonzero integer solution in
+the kernel with $|A|,|B|,|E|\le T^{D_0}$. But $m>2T^{D_0}$, so
+$mA+2B=0$ forces $A=B=0$, and then $E=0$.
+On the section $C_j\succeq0$, $\sum_j\operatorname{tr} C_j=1$,
+the entries are bounded by one. Solve for $A,B,E$ using three
+independent equations and a nonzero integer determinant to get
+\begin{equation}\label{sizeU}
+                         |A|+|B|+|E|\le T^{D_0}.
+\end{equation}
+The section is compact. These bounds use only the previous endpoint
+scale.
+
+\subsection*{The later interval determines the width}
+Normalize the witness from interval $i$ by its trace at the
+embedding in \eqref{trace}. This yields a point of the section
+with $E+2KB+K^2A\le4^tQ$. By \eqref{sizeU} and $K\ge T^{b_0}$,
+\begin{equation}\label{onesided}
+                             A\le T^{2D_0-b_0}.
+\end{equation}
+For each space that occurs, choose just one point minimizing $A$
+on its section. It satisfies \eqref{onesided} and the first two
+equations of \eqref{eq} for every block giving this same space.
+Its selection is independent of the individual block. In particular
+we need no bound on the negative part of $A$ and no sign condition
+on $B$.
+
+At that point some $C_j$ has eigenvalue at least $1/(2h)$.
+Choose a corresponding unit column $z$. Since $m\ge T^{b_0}$,
+\[
+ \frac{b_j}{2h}|s_j z|^2
+     \le E+mB+\frac{w+m^2}{4}A
+     \le (1+m)T^{D_0}+wT^{2D_0-b_0}\le3wT^{2D_0-b_0}.
+\]
+As $6h\le T^{2D_0}$ this gives \eqref{strip} with
+$\delta=T^{2D_0-b_0/2}=T^{-8D_0}$. The direction is chosen once
+per space, including the choice of $j$.
+
+Apply \eqref{cost} at each step. The coefficients of $W/Y$ sum
+to at most a constant times
+$\sum_{i=1}^M\rho^{-7}T_{i-1}^{D_0}\le R^{s_t}$.
+The width terms have total coefficient bounded up to a constant by
+\[
+          \sum_{i=1}^M \rho^{-7}T_{i-1}^{-7D_0}
+                   \le M R^{7-7D_0}\le R^{-2}\le \rho^2.
+\]
+It suffices to count any one offending pair, so no additional factor
+for the number of decompositions is required. Adding the short
+vectors proves Theorem~\ref{exceptions}.
+
+\section{The least prime factor obstruction}
+
+We give the elementary estimates needed for passing from
+Theorem~\ref{exceptions} to a relative count. For $j=1,3$,
+\begin{equation}\label{mertens}
+ \sum_{\substack{p\le x\\p\equiv j\ (4)}}\frac{\log p}{p}
+       =\tfrac12\log x+O(1),\qquad
+ \sum_{p\le x}\frac1p=\log\log x+O(1).
+\end{equation}
+Indeed, the primes in $(v,2v]$ for dyadic $v$ divide
+$\binom{2v}v\le4^v$. Summing gives $\sum_{p\le x}\log p=O(x)$,
+and including prime powers gives $\sum_{d\le x}\Lambda(d)=O(x)$,
+where $\Lambda(p^j)=\log p$ for $j\ge1$ and zero elsewhere.
+Expanding $\sum_{n\le x}\log n$ over divisors gives
+$\sum_{p\le x}(\log p)/p=\log x+O(1)$ since the higher powers
+contribute a bounded sum after division by $x$. Partial summation
+gives the reciprocal sum.
+
+Let $\chi$ be the nonprincipal character modulo four and
+$A(n)=\sum_{d\mid n}\chi(d)$. Splitting $dm\le x$ at $d=\sqrt x$
+and using bounded character sums gives
+$\sum_{n\le x}A(n)=c x+O(\sqrt x)$ with
+$c=\sum_{d\ge1}\chi(d)/d>0$ by alternation. Expanding the logarithms
+on both convolution factors gives
+\[
+          A(n)\log n=\sum_{d\mid n}(1+\chi(d))\Lambda(d)A(n/d).
+\]
+Sum to $x$. Partial summation gives $cx\log x+O(x)$ on the left.
+The error on replacing the inner counting function on the right
+by $cx/d$ is $O(\sqrt x\sum_{d\le x}\Lambda(d)/\sqrt d)=O(x)$.
+Dividing by $cx$ and removing higher powers gives the first
+estimate in \eqref{mertens} for $j=1$, hence for $j=3$ as well.
+Choosing a sufficiently large absolute $L$ we obtain in each
+class $\asymp x/\log x$ primes in $(x,Lx]$. The lower bound follows
+by taking $\frac12\log L$ larger than the two endpoint errors
+plus one.
+
+\subsection*{Proof of Theorem~\ref{density}}
+Write $u=\log x$, $h_1=\log u$ and $g=\log h_1$. For fixed $t$,
+\begin{equation}\label{landau}
+                  |\mathcal W_t(x)|\asymp_t(x/u)h_1^{t-1}.
+\end{equation}
+For the upper bound discard $w\le\sqrt x$ and use
+$\sum_{p\mid w}\log p\ge u/2$. Fixing the product $d$ of the
+other $t-1$ primes, sum $\log p$ up to $x/d$ and then sum $1/d$.
+This also works without the congruence restriction. For the lower
+bound choose $t-1$ distinct odd primes at most $x^{1/(4t)}$ and
+write $d$ for their product. The final prime is chosen congruent
+to $d$ modulo four in $(x/(Ld),x/d]$. It is the largest, with
+$\gg x/(du)$ choices. Repetitions in the earlier reciprocal sums
+cost a lower order term since $\sum_p p^{-2}<\infty$.
+
+If $p=P^-(w)\le Q(w)$ take $X$ with $p$ entries one and $Z=0$.
+At every shift $Y'=(\sqrt p)$ is a competitor. Recovery would
+give $Z'=0$ and hence $\sqrt p\in L_w$, impossible.
+This proves $\mathcal S\subseteq\mathcal F$. Fixing the small
+prime and applying the preceding upper bound to the other primes
+gives $|\mathcal S|\ll_{t,a}(x/u)g h_1^{t-2}$.
+For the matching lower bound take one odd prime at most $(u/2)^a$
+and $t-2$ distinct primes in $(u^a,x^{1/(4t)}]$, followed by the
+final prime as above. The first reciprocal sum is $g+O_a(1)$,
+the middle one $h_1-g+O_{a,t}(1)$, with the empty selection when
+$t=2$. All resulting products exceed $x/L$.
+
+Now set $a_1=\max(a,3)$, $R=u^{a_1}$, $\rho=u^{-3}$ and
+$Y=u^{a_1s_t+5}$. Cover $\sqrt x<w\le x$ by dyadic intervals.
+For large $x$ their left endpoints are at least $R^{10s_t}$.
+By \eqref{bad} with $Q=\lfloor u^a\rfloor$, the total exceptions
+among $P^-(w)\ge Y$ number $O(x/u^5)$. We can take $b=a_1s_t+1$,
+so $R^{s_t}\le(\log w)^b$ there. The remaining extra failures
+require $(u/2)^a<P^-(w)<Y$. The reciprocal sum on this interval
+is $O_{t,a}(1)$. Fixing one such prime as before bounds their
+number by $O_{t,a}((x/u)h_1^{t-2})$. This proves the theorem,
+including the version with just one good shift.
+
+\subsection*{Allowing more prime factors}
+Here is a useful additional range. If $t^2 2^t=o(h_1)$ and
+$a>0$ is fixed, a proportion $1-o(1)$ of $\mathcal W_t(x)$
+passes
+\[
+ \left(\left\lfloor P^-(w)^{1/(20s_t)}\right\rfloor,
+              (2P^-(w))^{1/20}\right)
+\]
+with the first entry at least $u^a$. Indeed $t\le2g$ eventually.
+In \eqref{landau} the bounds are uniform for $t\le2g$ upon
+dividing its right side by $(t-1)!$. For the upper bound count
+unordered products. In the lower bound the early reciprocal sum
+is $h_1-\log(4t)+O(1)$, whose $(t-1)$st power is comparable to
+$h_1^{t-1}$. The fraction lost to repetitions is
+$O(t^2/h_1^2)$. These bounds also give the corresponding
+unrestricted upper bound for one fewer prime.
+
+Put $B_*=\max(3,a+1)$ and $Y_0=u^{20B_*s_t}$. Fixing a prime
+less than $Y_0$ and summing gives a relative loss
+$O_a(t(1+g+\log s_t)/h_1)=o(1)$ for $t\ge2$.
+Here $\log\log Y_0=o(h_1)$, so the complementary products are
+counted up to $x/p$ with $\log(x/p)\asymp u$.
+For $t=1$ the trivial loss of $Y_0$ integers suffices.
+For the remainder above $\sqrt x$ use dyadic boxes
+$w\in[W,2W)$, $P^-(w)\in[Y,2Y)$. Take
+$R=(2Y)^{1/(20s_t)}$, $\rho=1/R$ and $Q=\lfloor R\rfloor$.
+Then $R\ge u^{B_*}$, $R^{10s_t}\le2\sqrt W\le W$, and the
+window bound is at most $(2P^-(w))^{1/20}$. There are $O(u)$
+choices of $Y$ per $W$. Summing \eqref{bad} gives
+$O(xu^{2-2B_*})$ exceptions. This proves the assertion.
+The accompanying counting note \cite{primes} gives additional
+ranges for restricted sets of least prime factors.
+
+\section{Primes in a common interval}
+
+\begin{proof}[Proof of Theorem~\ref{pool}]
+The pool contains $n\asymp X_*/\log X_*$ primes. Different
+$t$-subsets give different blocks. Cover their products by
+successive doubling intervals starting at $X_*^t$ and ending
+above $(LX_*)^t$. In \eqref{bad} put $Y=X_*$, $\rho=1/R$
+and $Q=\lfloor R\rfloor$. The sum of left endpoints is at most
+$2(LX_*)^t$. Writing $v=\log X_*$ and using
+$\binom nt\ge(n/t)^t$, the failure proportion satisfies
+\[
+ \eta\le(C_1tv)^t C_1(tvR^{-2}+X_*^{-19/20})
+                \le(C_2tv)^{t+1}R^{-2}
+\]
+for absolute constants $C_1,C_2$. Increase $c_0$ so that
+$(t+1)\log(C_2t s_t^2)\le s_t/20$ for all $t$. Since
+$\log(C_2tv)/v$ decreases for $v\ge s_t^2$, the last bound
+is at most $R^{-1}$. The conditions $R\ge\max(4,2^t)$, $n\ge t$
+and the threshold on the pool size are ensured by the same
+choice of $c_0$.
+
+Divide $(X_*,LX_*]$ into $H$ equal intervals. In one interval
+let $n_i$ be the prime count and $b_i$ the number of failing
+$t$-subsets. Randomly permute the primes within it and split
+into consecutive groups of size $t$. Discard failures and any
+remainder. For $n_i\ge t$ the expected number discarded is at most
+\[
+              t+n_i b_i/\binom{n_i}t\le t+t b_i^{1/t},
+\]
+since the failure fraction is at most its $t$th root and
+$\binom{n_i}t\ge(n_i/t)^t$. The last bound also covers $n_i<t$.
+By concavity and $t!\ge(t/e)^t$ the total expected loss is at most
+\[
+ Ht+tH^{1-1/t}\left(\eta\binom nt\right)^{1/t}
+               \le Ht+e n H^{1-1/t}\eta^{1/t}\ll n/H.
+\]
+Here $H^{2t}\le R$ and $H^2t\ll n$. Every retained group has
+largest to smallest prime ratio at most $1+(L-1)/H$.
+No prime count in an individual short interval was assumed.
+\end{proof}
+
+\section{Recovering lengths from a single good shift}
+
+\begin{proof}[Proof of Theorem~\ref{fields}]
+The obstruction in Theorem~\ref{density} gives $P^-(w)>Q_w$
+whenever even one shift is good. Hence the prime supports of
+previously used blocks can always be avoided.
+Start with an $r$-by-$D$ matrix of entries in $\{0,\pm1\}$, with
+$r=O(D^2)$. Suppose its row subsets have distinct Gram matrices
+and each such matrix has a unique representation over every
+totally real ring of integers, up to the usual row operations of
+permutation, sign and zero insertion or deletion.
+
+\subsection*{A bounded integral change of columns}
+For each nonzero Gram difference $\Delta$ the polynomial
+$v^{\tr}\Delta v$ remains nonzero on $v=(1,v_2,\ldots,v_D)^{\tr}$
+by homogeneity. The product over the differences has degree at
+most $2\cdot4^r$. By successive interpolation it is nonzero at
+some point with the free entries in $\{0,\ldots,2\cdot4^r\}$.
+Change columns by the unimodular matrix with columns
+$v,Hv+e_2,\ldots,Hv+e_D$, where
+\[
+             H=1+4\max_{\Delta,i,j}
+                    (1,|v^{\tr}\Delta e_i|,|\Delta_{ij}|).
+\]
+As $|v^{\tr}\Delta v|\ge1$, every transformed difference has all
+entries strictly of the same sign. The initial common squared
+norm bound $N_0$ satisfies $\log(2+N_0)=O(D^2)$.
+
+\subsection*{Reflection and integral shears}
+At a given round pair the remaining columns. Let there be $a$ pairs
+and let $N\ge1$ be a common integer squared norm bound over all
+embeddings. Write $j=2N+1$. Choose a fresh block with a good
+position $K$ at bound $Q_w\ge N(1+aj)^2$. Put $K_0=\min(K,m-K)$.
+The recovery identity holds at $K_0$ even if it is negative.
+Indeed, when $K_0=m-K$, an automorphism changing just one new
+prime root sends $\theta-K_0$ to $-(\theta-K)$. Use recovery at
+$K$ on $(X,-Z)$, apply the automorphism back and undo the sign.
+
+For $1\le i\le a$ put $K_i=K_0-ij$ and merge each pair by
+\[
+          X_i+(\theta-K_i)Z_i=(X_i+ijZ_i)+(\theta-K_0)Z_i.
+\]
+The old columns belong to $L_w$ by disjoint supports and the
+sheared first column has squared norm at most $N(1+aj)^2$.
+Recovery followed by the inverse integral shear recovers each
+pair. These choices apply to all row subsets at once.
+If we already have a consecutive good interval of length $Q_w$
+with $m-2K>4N$ throughout, it suffices to have
+$Q_w\ge\max(N,1+(a-1)j)$. Take $a$ positions spaced by $j$
+directly. We use this latter version for the size bounds.
+
+For a competing representation of the new Gram matrix, first
+recover each pair by \eqref{recovery}. For pairs $i\ne l$ let $a_0,b_0,c_0,d_0$ be the changes in
+$X_i\cdot X_l$, $Z_i\cdot X_l$, $X_i\cdot Z_l$, $Z_i\cdot Z_l$,
+respectively.
+They are algebraic integers with absolute conjugates at most $2N$.
+Comparison of the two coefficients gives
+\[
+ \begin{split}
+ b_0+c_0+(m-K_i-K_l)d_0&=0,\\
+ a_0-K_i b_0-K_l c_0+(K_iK_l+C/4)d_0&=0 .
+ \end{split}
+\]
+Since $m-K_i-K_l>4N$, the first forces $d_0=0$, then the spacing forces $b_0=c_0=0$,
+and $a_0=0$ follows. After $d$ rounds one column remains.
+Reversing the rounds recovers the initial Gram matrix for each
+subset, even for competitors in $\OO_\Omega$. Recombination
+therefore proves uniqueness.
+
+Disjoint supports give degree $D$. Each path weight in the
+merging tree is a product of multipliers $1$ or $\theta-K_i$
+with nonnegative coordinates in the radical basis. The path
+always choosing the second child gives a weight with every
+coordinate positive. Radical basis products are positive multiples
+of basis elements. The sign condition on the Gram differences
+therefore gives strictly same-sign coordinates for each nonzero
+subset difference. The constant coordinate separates absolute
+traces. Products of the differences retain the sign property.
+Every sign character of a subgroup extends to the full group,
+so the corresponding projection retains a nonempty set of basis
+coordinates. The projections are nonzero and independent over
+the fixed field and lie in the span of the relative conjugates.
+This proves complete normality.
+
+Repeating with new supports gives infinitely many distinct fields.
+
+\subsection*{The two matrix inputs}
+For $3D/2$ rows use $D/2$ diagonal copies of
+$(1,0),(0,1),(1,1)$. The three Gram coordinates of one selected
+block are $(a+c,c,b+c)$ for the three selection bits.
+A nonzero totally real algebraic integer has mean conjugate
+square at least one by the norm. Hence a column of squared norm one has a
+single nonzero entry $\pm1$. Any selection of one or two rows is
+recovered by a unimodular change of columns. For the full block
+each column has either two entries $\pm1$ or a single
+$\pm\sqrt2$. The latter is incompatible with inner product one.
+The two supports must intersect exactly once, with equal signs
+there. By orthogonality, foreign columns vanish on a support
+of one or two selected rows. On a full block they have entries
+$(-x,-x,x)$ after alignment, so $3|\sigma x|^2\le2$ for all
+embeddings implies $x=0$. This proves simultaneous uniqueness.
+For the larger row count use the independent matrix theorem of
+\cite{matrix}.
+\end{proof}
+
+\subsection*{A uniform size bound for fixed block size}
+When free to select disjoint pools as in Theorem~\ref{pool}, take
+$X_0=1$. At round $i$ choose the least integer $X_i$ at least
+\[
+               \max\{\exp(s_t^2),(8D(N+1))^{20s_t},2LX_{i-1}\}.
+\]
+The good interval is long enough and lies below $m/2-2N$.
+Take the next bound $N_i\ll N(LX_i)^t$. Thus
+$B_i=\log(2+D+N_i+X_i)\ll t s_t^2 B_{i-1}$.
+Iterating $\log_2D$ times yields $B_d\le D^{O(t2^t)}$.
+The rational basis $\prod_{i\in S}\sqrt{w_i}$ consists of integers.
+The determinant of its trace pairing is $D^D\prod_i w_i^{D/2}$.
+Dividing by the square of the lattice index in $\OO_F$ gives
+the field discriminant. Hence at least one choice satisfies
+\[
+  \log|\operatorname{disc}F|+\log(2+\max_{j,\sigma}|\sigma y_j|)
+                           \le D^{O(t2^t)}.
+\]
+This bound need not apply to an arbitrarily sparse prescribed
+subsequence.
+
+\section{Simultaneous control in finite-index subfields}
+
+\begin{proof}[Proof of Theorem~\ref{tower}]
+We first select groups of disjoint blocks such that every single
+block and every product of two distinct blocks passes at a common
+bound. For $X_*\ge\exp(s_{2t}^2)$ put
+\[
+             U=X_*^{1/(20s_{2t})},\qquad
+             n_0=\lfloor U^{1/(10t)}\rfloor .
+\]
+Divide the pool interval into $n_0$ equal parts. Choose a part
+containing the most pool primes. It contains at least a fraction
+$1/n_0$ of the pool, hence at least $2tn_0$ primes by the lower
+bound on $X_*$. Draw $tn_0$ distinct primes in uniform random order
+from this part and split them into $n_0$ blocks of size $t$.
+
+Every specified block or union of two blocks gives a uniform
+$j$-subset of the part for $j=t$ or $2t$. Relative to the full
+pool its failure probability increases by at most $(2n_0)^j$ by
+taking the ratio of the binomial coefficients. By
+Theorem~\ref{pool} the failure rate in the full pool is at most
+$1/U$ in both cases for $(\lfloor U\rfloor,X_*^{1/20})$,
+since for single blocks we may decrease the required input bound
+and interval length. The probability of any failure is at most
+\[
+                    n_0^2(2n_0)^{2t}/U<1
+\]
+by $(2t+2)/(10t)\le2/5$ and $U\ge\exp(s_{2t}/20)$.
+Thus we may fix a choice with all these properties. The largest
+and smallest primes used have ratio at most $1+(L-1)/n_0$.
+
+Take successive pools with scale ratio $2L$ and make all the
+choices before specifying a subfield. Let $K$ be generated by the
+individual block radicals. Write $E_0$ for the field generated by
+one pool. For any $K_*$ as in the theorem the multiquadratic
+extension $K_*E_0/K_*$ has degree at most $k$. Each block radical
+transforms by a sign character of its Galois group. If $n_0>k$,
+two characters coincide, and the square root of the product of
+these two blocks belongs to $K_*$. This holds in every sufficiently
+late pool. Theorem~\ref{fields} now applies without loss in the
+row count. In fact it suffices for the length assertion to have
+$[K_*E_0:K_*]<n_0$ in infinitely many pools, even if $[K:K_*]$
+is infinite.
+
+Start the scales at $\exp(s_{2t}^2)$. For \eqref{size}, at each
+round take the earliest later pool satisfying
+\[
+        X_*\ge(2k+2)^{200t s_{2t}},\qquad
+        X_*\ge(8D(N+1))^{20s_{2t}}.
+\]
+These ensure $n_0>k$ and sufficient good positions. Calling
+the selected scales $X_i$ and using $N_i\ll N(LX_i)^{2t}$,
+we get
+\[
+ B_i=\log(2+D+k+N_i+X_i)\ll t^2s_{2t}^2 B_{i-1}.
+\]
+Use $X_0=1$ in this recursion. As $B_0=O(D^2+\log(2+k))$ and
+$\log s_{2t}=O(t4^t)$, the trace pairing argument gives
+\eqref{size}.
+
+Finally in successive pools take
+$t=\lfloor c\log\log\log X_*\rfloor$ for a fixed
+$0<c<1/(2\log2)$. Then $X_*\ge\exp(s_{2t}^2)$ eventually
+and $n_0\to\infty$. The same sign-character argument still
+works for every finite-index subfield. The selected products
+satisfy $J(w)/w^{1/(2t)}\to1$.
+\end{proof}
+
+In the last tower, for each fixed $B$ there are only finitely many
+positive squarefree integers $e$ with $\omega(e)\le B$ and
+$\sqrt e\in K$. Indeed, in any finite generating layer a nonzero
+element with rational square transforms by a single sign character.
+Its square class is therefore a product of generating blocks.
+By disjointness, using any sufficiently late block gives more than
+$B$ prime factors.
+
+The tower is constructed first and the assertion then holds for
+all of its finite-index subfields. Whether an analogous quantitative
+selection works in every given infinite real multiquadratic field
+is not settled here. The finite checks in \cite{checks} do not imply
+the asymptotic statements.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{matrix} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}, Section 1.
+\bibitem{previous} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-quadratic-factors-v1/infinite-multiquadratic/papers/mq-quadratic-factors/mq-quadratic-factors.pdf}{\emph{A finite divisor test for sums of squares in real multiquadratic fields}}.
+\bibitem{primes} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-density-blocks-v1/infinite-multiquadratic/audits/mq-density-blocks/primes.md}{counting note on the least prime and grouping of primes}.
+\bibitem{checks} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-density-blocks-v1/infinite-multiquadratic/verification/mq-density-blocks}{verification programs and exact records}.
+\end{thebibliography}
+\endgroup
+\end{document}

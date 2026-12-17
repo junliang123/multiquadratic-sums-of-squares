@@ -1,0 +1,420 @@
+{
+  "status": "PASS",
+  "script_sha256": "90fcf77178e7b4d3c4eb23445774c827adb57f522038e6460166513a57e2e6a9",
+  "balanced_slopes": {
+    "d": 21,
+    "k": 5,
+    "pivot": 7,
+    "R": 3,
+    "basis": [
+      1,
+      3,
+      7,
+      21
+    ],
+    "examples": [
+      {
+        "name": "odd_denominator",
+        "S": 2,
+        "roots": [
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "3",
+            "1",
+            "0"
+          ]
+        ],
+        "slopes": [
+          [
+            "0",
+            "2/3",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2/3",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "2/3",
+            "0",
+            "0"
+          ]
+        ],
+        "intercepts": [
+          [
+            "0",
+            "-2/3",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-2/3",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "4/3",
+            "0",
+            "0"
+          ]
+        ],
+        "sum_B_squared": "4",
+        "sum_A_times_B": "0",
+        "sum_A_squared": "8",
+        "R_times_coordinate_squares": [
+          "4",
+          "4",
+          "4",
+          "4",
+          "4",
+          "16"
+        ]
+      },
+      {
+        "name": "nonflat_small_input",
+        "S": 5,
+        "roots": [
+          [
+            "7/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "13/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "slopes": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "intercepts": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "4",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "sum_B_squared": "2",
+        "sum_A_times_B": "5",
+        "sum_A_squared": "18",
+        "R_times_coordinate_squares": [
+          "3",
+          "3",
+          "0",
+          "3",
+          "48",
+          "3"
+        ]
+      }
+    ]
+  },
+  "shared_prime": {
+    "d": 21,
+    "h": 7,
+    "R": 3,
+    "k": 3,
+    "root": [
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    "slope": [
+      "0",
+      "2/3",
+      "0",
+      "0"
+    ],
+    "slope_square": "4/3",
+    "intercept": [
+      "0",
+      "-1",
+      "0",
+      "0"
+    ],
+    "sqrt7_over_sqrt3_shift_relative_basis_discriminant": 7
+  },
+  "character_actions": {
+    "rank": 8,
+    "characters": 256,
+    "pair_and_triple_actions": 21504
+  },
+  "disjoint_triangles": {
+    "triangle_labels_p_q_r": [
+      [
+        1000033,
+        5,
+        13
+      ],
+      [
+        1000037,
+        17,
+        29
+      ],
+      [
+        1000081,
+        37,
+        41
+      ],
+      [
+        1000117,
+        53,
+        61
+      ],
+      [
+        1000121,
+        73,
+        89
+      ],
+      [
+        1000133,
+        97,
+        101
+      ],
+      [
+        1000193,
+        109,
+        113
+      ],
+      [
+        1000213,
+        137,
+        149
+      ]
+    ],
+    "batches": [
+      {
+        "n": 2,
+        "radicands": [
+          5000165,
+          17000629
+        ],
+        "sixteen_times_T_of_4S": 352012736,
+        "minimum_pair_product": 1000070001221,
+        "certified_rank_lower_bound": 2
+      },
+      {
+        "n": 3,
+        "radicands": [
+          5000165,
+          17000629,
+          37002997
+        ],
+        "sixteen_times_T_of_4S": 944060704,
+        "minimum_pair_product": 1000070001221,
+        "certified_rank_lower_bound": 3
+      },
+      {
+        "n": 4,
+        "radicands": [
+          5000165,
+          17000629,
+          37002997,
+          53006201
+        ],
+        "sixteen_times_T_of_4S": 1792159936,
+        "minimum_pair_product": 1000070001221,
+        "certified_rank_lower_bound": 4
+      },
+      {
+        "n": 5,
+        "radicands": [
+          5000165,
+          17000629,
+          37002997,
+          53006201,
+          73008833
+        ],
+        "sixteen_times_T_of_4S": 2960301280,
+        "minimum_pair_product": 1000070001221,
+        "certified_rank_lower_bound": 5
+      },
+      {
+        "n": 6,
+        "radicands": [
+          5000165,
+          17000629,
+          37002997,
+          53006201,
+          73008833,
+          97012901
+        ],
+        "sixteen_times_T_of_4S": 4512507712,
+        "minimum_pair_product": 1000070001221,
+        "certified_rank_lower_bound": 6
+      },
+      {
+        "n": 7,
+        "radicands": [
+          5000165,
+          17000629,
+          37002997,
+          53006201,
+          73008833,
+          97012901,
+          109021037
+        ],
+        "sixteen_times_T_of_4S": 6256844320,
+        "minimum_pair_product": 1000070001221,
+        "certified_rank_lower_bound": 7
+      },
+      {
+        "n": 8,
+        "radicands": [
+          5000165,
+          17000629,
+          37002997,
+          53006201,
+          73008833,
+          97012901,
+          109021037,
+          137029181
+        ],
+        "sixteen_times_T_of_4S": 8449311232,
+        "minimum_pair_product": 1000070001221,
+        "certified_rank_lower_bound": 8
+      }
+    ]
+  },
+  "comparable_triangles": {
+    "n": 4096,
+    "shared_label": 5,
+    "selection": "first 2n primes congruent to 1 mod 4 in the inclusive interval; successive pairs (pivot, companion)",
+    "sieve_interval": [
+      100000000,
+      101000000
+    ],
+    "first_pair": [
+      100000037,
+      100000049
+    ],
+    "last_pair": [
+      100301353,
+      100301381
+    ],
+    "ordered_primes_sha256_decimal_LF": "6b164dfcf27dbefd7f649d07dffad9798fcbb1d3cae9cb1f3be177ff3a44c672",
+    "T_of_4S": 205417073294379050056,
+    "sixty_four_times_T_of_4S": 13146692690840259203584,
+    "minimum_pivot_triple_product": 1000003030002393100521293,
+    "minimum_pivot_squared": 10000007400001369,
+    "bad_pair_upper_bound": 328667,
+    "independent_set_lower_bound": 26,
+    "certified_rank_lower_bound": 26
+  },
+  "sparse_four_cycles": {
+    "L": 2,
+    "pivot_rule": "2^a-1; each listed prime exponent passes Lucas-Lehmer",
+    "four_cycle_rows": [
+      {
+        "anchor_labels": [
+          5,
+          13
+        ],
+        "companion": 3,
+        "pivot_exponent": 61,
+        "R": 195,
+        "d": "449639386796670320445",
+        "k": "21204701895",
+        "previous_house_upper": "0",
+        "floor_log2_inverse_error_lower_bound": 16
+      },
+      {
+        "anchor_labels": [
+          17,
+          29
+        ],
+        "companion": 7,
+        "pivot_exponent": 127,
+        "R": 3451,
+        "d": "587157224122079318706052885123516048863877",
+        "k": "766261850885243616281",
+        "previous_house_upper": "449639390980106793216",
+        "floor_log2_inverse_error_lower_bound": 19
+      },
+      {
+        "anchor_labels": [
+          37,
+          41
+        ],
+        "companion": 11,
+        "pivot_exponent": 521,
+        "R": 16687,
+        "d": "114552878554599484313902978634271208616575066853491337366565411743429159101356686541769152723717692158906143548189641078065454613751271635300422810093836958678737",
+        "k": "338456612514217964294759979206469394926794288386596641900494883171416862644957047",
+        "previous_house_upper": "587157224122079321351786137643345777833216",
+        "floor_log2_inverse_error_lower_bound": 180
+      },
+      {
+        "anchor_labels": [
+          53,
+          61
+        ],
+        "companion": 19,
+        "pivot_exponent": 607,
+        "R": 61427,
+        "d": "32626213484755552571205334763898490370974916442618389946372255077236189471572570714738535026646239330782864842351663817869694328973992847595208583735695161267853723473605699265461963657229",
+        "k": "5711936053979907132833330126124300001724927851106346234789443498689113082144106311206241717961",
+        "previous_house_upper": "114552878554599484313902978634271208616575066853491337366565411743429159101362335132841428704486061143499466037168572157367934930224164315842541157531218309446500",
+        "floor_log2_inverse_error_lower_bound": 24
+      }
+    ],
+    "certified_rank_lower_bound": 4
+  }
+}

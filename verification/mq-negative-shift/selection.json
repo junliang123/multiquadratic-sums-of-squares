@@ -1,0 +1,146 @@
+{
+  "blocks": [
+    {
+      "base": 2,
+      "dimension": 4,
+      "extra_labels": 1,
+      "pivot": 241127,
+      "rank_at_end": 2,
+      "switches": 40,
+      "thresholds": 8,
+      "words": 15
+    },
+    {
+      "base": 2,
+      "dimension": 6,
+      "extra_labels": 3,
+      "pivot": 1282343,
+      "rank_at_end": 4,
+      "switches": 224,
+      "thresholds": 32,
+      "words": 63
+    },
+    {
+      "base": 2,
+      "dimension": 8,
+      "extra_labels": 5,
+      "pivot": 6400759,
+      "rank_at_end": 6,
+      "switches": 1152,
+      "thresholds": 128,
+      "words": 255
+    },
+    {
+      "base": 2,
+      "dimension": 10,
+      "extra_labels": 7,
+      "pivot": 30724339,
+      "rank_at_end": 8,
+      "switches": 5632,
+      "thresholds": 512,
+      "words": 1023
+    },
+    {
+      "base": 2,
+      "dimension": 12,
+      "extra_labels": 9,
+      "pivot": 143360351,
+      "rank_at_end": 10,
+      "switches": 26624,
+      "thresholds": 2048,
+      "words": 4095
+    },
+    {
+      "base": 4,
+      "dimension": 4,
+      "extra_labels": 1,
+      "pivot": 483127,
+      "rank_at_end": 2,
+      "switches": 40,
+      "thresholds": 8,
+      "words": 15
+    },
+    {
+      "base": 4,
+      "dimension": 6,
+      "extra_labels": 3,
+      "pivot": 10240723,
+      "rank_at_end": 4,
+      "switches": 224,
+      "thresholds": 32,
+      "words": 63
+    },
+    {
+      "base": 4,
+      "dimension": 8,
+      "extra_labels": 5,
+      "pivot": 204800347,
+      "rank_at_end": 6,
+      "switches": 1152,
+      "thresholds": 128,
+      "words": 255
+    },
+    {
+      "base": 4,
+      "dimension": 10,
+      "extra_labels": 7,
+      "pivot": 3932161907,
+      "rank_at_end": 8,
+      "switches": 5632,
+      "thresholds": 512,
+      "words": 1023
+    },
+    {
+      "base": 4,
+      "dimension": 12,
+      "extra_labels": 9,
+      "pivot": 73400322791,
+      "rank_at_end": 10,
+      "switches": 26624,
+      "thresholds": 2048,
+      "words": 4095
+    }
+  ],
+  "halving": [
+    1,
+    2880,
+    26478,
+    3408,
+    1
+  ],
+  "identities": 108045,
+  "offsets": {
+    "band": 65536,
+    "cross_products": 64,
+    "feasible": 8192,
+    "odd_grid": 65536,
+    "primes": [
+      161573227,
+      10000019,
+      10000079
+    ],
+    "residual": 4096,
+    "twice_shift_bound": 16384,
+    "twice_shift_diameter": 16382
+  },
+  "plateau": {
+    "chains": 256,
+    "cramer_rows": 318816,
+    "dimension": 4,
+    "first_common_stable_band_counts": [
+      26569,
+      16768,
+      10216,
+      5952,
+      3271,
+      1660,
+      750,
+      280,
+      70,
+      0
+    ],
+    "pairs": 65536
+  },
+  "script_sha256": "896ab3a7c6a50b58388d0e08a43642284356fbde1b1ae8a4066516007d016212",
+  "status": "PASS"
+}

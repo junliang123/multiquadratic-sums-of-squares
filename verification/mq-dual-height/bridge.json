@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "script_sha256": "ccda96e43566db7faea4a0f70f897bc1d0246a825934970137ede5626f2af400",
+  "scope": "Finite algebra only. No spectral theorem or infinite tower verified.",
+  "codes": {
+    "orders": [
+      1,
+      5
+    ],
+    "degenerate_codes": 176,
+    "cut_tests": 37448,
+    "weighted_identities": 16368
+  },
+  "modular_gram": 5831,
+  "energy": {
+    "modulus": 5,
+    "rows": 4,
+    "blocks": 2,
+    "ordered_lifts": 28800,
+    "energy": 18,
+    "trace": 8
+  },
+  "rank_mod5": {
+    "rank_tests": 13139,
+    "attained_half": 150,
+    "axes": 3,
+    "max_columns": 4
+  },
+  "fourth_ranks": [
+    3,
+    6,
+    9,
+    12,
+    15
+  ],
+  "two_column_minors": 2400
+}

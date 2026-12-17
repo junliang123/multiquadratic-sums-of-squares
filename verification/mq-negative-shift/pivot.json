@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "script_sha256": "d2b49ccb7f32699ed3a7ce5a738549c16da8fd4c07f1309f2c0ceab189fb8542",
+  "scope": "Finite spectra, pivot lists and algebraic examples only.",
+  "spectra": {
+    "subspaces": 374,
+    "affine_phase_tables": 7353,
+    "no_extra_sqrt_two": 4903,
+    "odd_symmetric_rank": 2450
+  },
+  "pivots": {
+    "threshold_lists": 6895,
+    "separated_words": 12379,
+    "strictly_larger_affine_slices": 1484
+  },
+  "examples": {
+    "denominator_eight": {
+      "symmetric_rank": 0,
+      "alternating_rank": 0,
+      "terms": 8,
+      "rms_squared": "105/8",
+      "minimum": 3
+    },
+    "pivot_span_dimension": 3,
+    "dyadically_ramified_base": {
+      "symmetric_rank": 1,
+      "alternating_rank": 0,
+      "terms": 2,
+      "rms_squared": "2",
+      "minimum": 1
+    },
+    "rms_counterexample": {
+      "symmetric_rank": 0,
+      "alternating_rank": 0,
+      "terms": 4,
+      "rms_squared": "2223/4",
+      "minimum": 1961
+    }
+  }
+}

@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Long sums of squares in multiquadratic towers with overlapping ramification}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.18}
+\raggedbottom
+\title[Long sums of squares in multiquadratic towers]{Long sums of squares in multiquadratic\\ towers with overlapping ramification}
+\date{16 December 2026}
+\thanks{AI-assisted research draft. The matrix input is a separate project theorem awaiting independent review.}
+\begin{document}
+\begin{abstract}
+We transfer integral Gram representations to sums of squares in
+multiquadratic towers where an old prime may ramify in infinitely many
+of the generating quadratic fields. The transfer uses two modules of
+coefficients, a relative trace, and divisibility at the new primes.
+A summability condition allows arbitrary overlaps. Under either of two growth hypotheses, any prescribed finite-index
+subfield contains infinitely many fields of each sufficiently large
+degree $D$ that is a power of two with witnesses of length
+$\gg D^2/(\log D)^2$. Uniqueness holds even after adjoining any
+totally real algebraic field unramified at the tower primes.
+\end{abstract}
+\maketitle
+
+\section{Statement and examples}
+For an algebraic field $E\subset\mathbb R$ let $\ell_E(x)$ be the least
+number of squares representing $x$ over its ring of integers $\OO_E$,
+when such a representation exists. The supremum of these lengths is
+$P(\OO_E)$. Daans, Gajovi\'c, Man and Yatsyna \cite[\S4]{d} ask about
+unboundedness for infinite real multiquadratic fields. We study the
+degree needed for long sums that retain their length in a larger ring.
+
+Identify positive squarefree integers with their prime supports and
+write $\oplus$ for symmetric difference. Let
+\[
+ K=\Q(\sqrt{w_1},\sqrt{w_2},\ldots),\qquad
+ Q_0=1,\quad P_i=w_i/\gcd(w_i,Q_{i-1}),\quad Q_i=Q_{i-1}P_i
+\]
+with odd squarefree $w_i$ and $P_i>1$. Write $\mathcal V$ for their
+binary span. For each $i$ choose a prime $q_i\mid P_i$ and put
+\[
+ L_i=\min_{e\in\mathcal V,\ q_i\mid e}\gcd(e,P_i).
+\]
+We assume
+\begin{equation}\label{growth}
+ \frac{L_i}{4^i Q_{i-1}}\longrightarrow\infty,\qquad
+ \frac{P_i}{Q_{i-1}^2}\longrightarrow\infty .
+\end{equation}
+By toggling earlier generators in descending order, arrange that
+$q_i\nmid w_j$ for $j>i$. This preserves all initial fields and all
+$P_i,L_i$. From now on $w_i$ are these normalized generators.
+
+\begin{thm}\label{main}
+Let $B$ be any totally real algebraic field whose finite subfields
+are unramified at the primes dividing any $P_i$. Put $E=BK$.
+Let $K_*\subset K$ have finite index. For each sufficiently large
+$D=2^b$ there exist infinitely many distinct fields $F\subset K_*$
+of degree $D$ over $\Q$, each containing $n\gg D^2/(\log D)^2$
+integers $y_i$ with the following properties.
+\begin{enumerate}
+\item Every $S_I=\sum_{i\in I}y_i^2$ has only its displayed representation
+in $\OO_E$, up to permutations, signs and zero terms. In particular
+$\ell_F(S_I)=\ell_E(S_I)=|I|$.
+\item Every nonempty product of differences $S_I-S_J$ with $I\ne J$
+is completely normal in $F/\Q$. Its absolute value at the distinguished
+embedding strictly exceeds all its other conjugate absolute values.
+The sums have distinct traces, and $\Q(S_I)=F$ for $I\ne\varnothing$.
+\end{enumerate}
+The implied constant is absolute. The same conclusion holds for
+any $K_*$ containing $\sqrt{w_iw_j}$ for all $i,j$ in an infinite
+index set.
+\end{thm}
+
+Complete normality means that the conjugates over each intermediate
+field form a basis over that field. The theorem gives
+$P(\OO_F)\gg D^2/(\log D)^2$ for the indicated choices of $F$.
+We use the matrix theorem of \cite{m} for the initial integer rows.
+All the representation transfers below are deterministic.
+
+\smallskip
+\noindent\textbf{Overlaps.}
+Choose pairwise distinct odd primes $p_i,s_i$ and take
+$w_i=p_i\prod_{j\le i}s_j$, with $\log Q_{i-1}=o(\log p_i)$.
+Each $s_j$ occurs forever. Taking $q_i=p_i$ gives \eqref{growth},
+even if $s_i>p_i^{10}$. One may also take $w_i=p_i s_{i-1}s_i$
+with an extra odd prime $s_0$. Both families fail the splitting
+condition of \cite{s}. Indeed, if $e$ has largest index $i\ge2$,
+then it contains $p_i$ and shares either $p_{i-1}$ or $s_{i-1}$
+with $w_{i-1}$. Thus $u=\gcd(e,w_{i-1})$ is a proper nontrivial
+divisor, and $w_{i-1}/u\le Q_{i-1}=e^{o(1)}$ completes $u$ to a word.
+This rules out a fixed positive power lower bound on the external
+factor required for all such splittings along any infinite sequence.
+At the other extreme, (1) can hold with no single very large new
+prime, for instance if every word meeting a new block contains that
+whole block.
+
+\section{Two modules and a relative trace}
+Write $E_j=B(\sqrt{w_1},\ldots,\sqrt{w_j})$. Its degree over $B$
+is $2^j$, since each new radical ramifies at a new odd prime where
+the earlier field is unramified. For infinite $B$ all calculations
+can be made over finite subfields of $B$ containing the coefficients
+in use. We choose an infinite subsequence on which $w_i$ have the
+same residue modulo four and stabilize on every finite set of primes.
+This follows by diagonal extraction. Let $H$ denote the set of
+eventual primes. Write $H_j$ for the product of its primes in $Q_j$.
+For each $i$, $H$ restricted to $P_i$ belongs to the projection of
+$\mathcal V$ and omits $q_i$.
+
+For a set $M$ of tower primes, define $\J(M)$ by the inequalities
+$v_p(x)\ge-1/2$ at primes above $p\in M$ and $v_p(x)\ge0$
+elsewhere, using $v_p(p)=1$ at every finite place. For finite $M$
+we use the product of its primes as the argument, so
+$x\in\J(M)$ means $Mx^2\in\OO_E$. On $E_j$ only the product
+$M_j$ over $Q_j$ matters, by unramifiedness elsewhere on the tower.
+The two modules used for columns will be $\J(1)=\OO_E$ and $\J(H)$.
+
+\begin{lemma}\label{trace}
+Suppose $M$ restricts on each $P_k$ to a projected word omitting
+$q_k$. Let a finite column $X$ have entries in $\J(M)$ and put
+$g=X^{\mathsf T}X$. If $j$ is the highest level used by $X$ and
+$j\ge1$, then
+\[
+ L_j\ \le\ 4^j M_{j-1}\max_\sigma |\sigma g|
+\]
+provided $g\in E_{j-1}$ and $M_{j-1}g$ is integral.
+\end{lemma}
+\begin{proof}
+Expand $X=\sum_e b_e\sqrt e$ over $B$ in the span of the first
+$j$ words. Character projection gives $2^j b_e\sqrt e\in\J(M)$.
+Since $B$ is unramified at the tower primes,
+$z_e=2^j\gcd(e,M_j)b_e$ is integral over $\Z$.
+Taking the normalized trace to $B$ gives
+\[
+ 4^j M_{j-1}2^{-j}\tr_{E_j/B}(g)=
+ \sum_e \frac{M_{j-1}e}{\gcd(e,M_j)^2}\,z_e^{\mathsf T}z_e .
+\]
+The left side is integral by $g\in E_{j-1}$ and $M_{j-1}g$ integral
+there. Terms from lower levels are integral too. Each top word
+contains all of $P_j$. If $h=M_j/M_{j-1}$, the top sum is in
+$(P_j/h^2)\OO_B$. It is integral, so it belongs to
+$(P_j/h)\OO_B$ by coprimality. It is nonzero by total reality,
+and at every embedding is at most the entire sum. The norm bound
+for a nonzero algebraic integer now gives the assertion since
+$P_j/h$ is a projected word containing $q_j$.
+\end{proof}
+
+In particular columns of fixed squared norm and type $1$ or $H$
+lie in a fixed $E_r$. For varying $M$ the same holds if the prescribed norm
+is realized by a column of the required type at a fixed low level.
+The integrality hypothesis on $M_{j-1}g$ matters. Take
+$w_1=pq,w_2=ps$ for distinct odd primes with $p>4$, mark $q,s$
+and use disjoint later blocks. For $M=p$ and $X=\sqrt{pq}/p$
+over $\Q$, $g=q/p$ is rational but $4g<q=L_1$. No finiteness of a trace ball in $B$ is needed.
+
+\section{Recovery of the columns}
+Fix an element $R=w_{i_0}$ of the chosen subsequence. All later
+choices of $w_i$ will be farther along it. Pair columns $U_j,V_j$
+of opposite types, where the type of $U_j$ prescribes the output
+type. We allow finitely many input matrices with the same ordered
+types. Choose $r\ge i_0$ so the inputs and every representation of
+their Gram matrices with the specified types lie in $E_r$.
+Use Lemma~\ref{trace} with the given input columns as witnesses.
+Take $r$ large enough for the uniform version for these same norms.
+Write $N\ge1$ for a common upper bound for their squared norms at
+every embedding.
+
+At a new index $i>r$, write $P=P_i$, $Q=Q_{i-1}$, $w_i=P W$,
+so $W\mid Q$ and $\gcd(W,Q_r)=H_r$. For each pair put
+\[
+ (A,h)=
+ \begin{cases}
+ (1,1)&\text{if $U_j$ has type $1$},\\
+ (H_{i-1},H_i/H_{i-1})&\text{if $U_j$ has type $H$},
+ \end{cases}
+ \quad
+ d=(A,W),\ C=AW/d^2,\ t_j=\frac{\sqrt{w_i}}{hd}.
+\]
+Here $C$ agrees on $Q_r$ with the type of $V_j$, and on every
+earlier block its projection omits that block's marked prime.
+We have
+\begin{equation}\label{t}
+ t_j^2=\frac{PC}{h^2 A},\qquad A,C\le Q,\qquad h\le P/L_i .
+\end{equation}
+Choose positive odd multiples $c_j$ of $H_r$ and set
+\[
+ s_j=c_j\sqrt R/2,\qquad Y_j=U_j+(s_j+t_j/2)V_j.
+\]
+At the distinguished embedding arrange $e_j=s_j-t_j/2$ to be
+positive and bounded independently of $i$. More precisely, order the
+pairs by decreasing $t_j$, breaking ties arbitrarily. Choose the
+$e_j$ in successively higher disjoint intervals of length $2H_r\sqrt R$,
+the first above $8N Q_r$ and all gaps larger than $8N Q_r$.
+The spacing of allowed $s_j$ is $H_r\sqrt R$. There are finitely
+many pairs, so write $M_0$ for a common bound on $1+e_j$.
+
+\begin{lemma}\label{merge}
+For all sufficiently large such $i$, this operation induces a bijection,
+at each finite row count, from the representations of the input Gram
+matrices with their column types to those of the output Gram matrices
+with their prescribed types, throughout $E$.
+\end{lemma}
+\begin{proof}
+First consider a scalar $y=a+t_j v/2$ with $a,v\in E_{i-1}$.
+At odd places membership in $\J(Ah)$ is equivalent to
+$a\in\J(A)$ and $v\in\J(C)$ locally. Indeed, the two terms can be
+separated by the involution, and at old primes the valuation of $t_j$
+is $-1/2$ on $A\cap W$, $1/2$ on $W\setminus A$, and zero elsewhere.
+At new primes $t_j$ has valuation $-1/2$ on $h$ and $1/2$ on $P/h$.
+The old field has integral valuations there.
+At two, $(t_j+\sqrt R)/2$ is integral since $t_j^2\equiv R\bmod4$
+in $\Z_{(2)}$. The discriminant $t_j^2$ is a unit. Equivalently,
+$v=(y-\tau y)/t_j$ is integral at two for integral $y$, with $\tau$
+the involution of $E_i/E_{i-1}$. As $c_j$ is odd, $s_j+t_j/2$
+is integral at two. These facts give the forward map, since $V_j$
+is supported through level $r$ and $H_r\mid c_j$ clears its possible
+odd denominators in $s_jV_j$.
+
+Take any competing output $Y'$. It must lie in $E_i$.
+In fact let $g=Y_j^{\mathsf T}Y_j$ and $M$ denote the output type.
+Uniformly in $i$ we have
+\[
+ M_i\max_\sigma|\sigma g|\ll Ah(1+t_j^2)=Ah+PC/h\le 2Q_i.
+\]
+The implicit constant depends only on the fixed data and the offsets'
+error bound. At a highest level $k>i$, $M_{k-1}g$ is integral
+and $M_{k-1}/M_i\le Q_{k-1}/Q_i$. Lemma~\ref{trace} would give
+$L_k\ll4^k Q_{k-1}$, contradicting \eqref{growth}.
+
+Write uniquely $Y'_j=a'_j+t_j V'_j/2$ over $E_{i-1}$ and set
+$U'_j=a'_j-s_j V'_j$. We know $V'_j\in\J(C)$ entrywise and $a'_j$
+has type $A$ away from two. First recover the squared norm of $V_j$.
+Write $\Delta$ for the primed quantity minus the original one, and
+put $a_j=U_j+s_j V_j$, $D_a=\Delta(a_j^{\mathsf T}a_j)$,
+$D_v=\Delta(V_j^{\mathsf T}V_j)$. The constant coefficient gives
+\[
+ 4A D_a+(P/h^2) C D_v=0.
+\]
+Both $4A D_a$ and $C D_v$ are integral. It follows that $C D_v/h$
+is integral, since $(h,P/h)=1$.
+
+At each old embedding choose the extension where $\sqrt{w_i}$ and
+$\sqrt R$ have opposite signs. There the norm of the column is at
+most $\sqrt N M_0$ and on the other branch at most
+$\sqrt N(t_j+M_0)$, in which bounds $t_j$ denotes its positive
+absolute value. These bounds apply also to $Y'_j$. Subtract the
+two branches of the column and square the resulting norm.
+The same-branch terms cancel when comparing the two representations.
+Consequently
+\begin{align*}
+ |\sigma D_v|&\le 4N M_0(t_j+M_0)/t_j^2,\\
+ \left|\sigma(C D_v/h)\right|
+ &\le 4N M_0\left(\sqrt{AC/P}+ M_0 A h/P\right)=o(1)
+\end{align*}
+by \eqref{t} and \eqref{growth}. The norm of an algebraic integer
+forces $D_v=0$, even if $t_j$ is small.
+
+Apply Lemma~\ref{trace} to $V'_j$ with mask $C$. Its norm is now
+realized by $V_j$ through level $r$ with this mask. Hence $V'_j$
+lies in $E_r$ and has the required opposite type. Only now do we
+use $H_r\mid c_j$ to get $U'_j\in\J(A)$ at odd places. At two
+this follows from $U'_j=Y'_j-(s_j+t_j/2)V'_j$.
+Comparing the coefficient of $\sqrt{w_i}$ in the squared norm
+recovers $U_j^{\mathsf T}V_j$ and then the constant term recovers
+$U_j^{\mathsf T}U_j$. The lemma again gives $U'_j\in E_r$.
+
+For two distinct pairs ordered as above let $w=t_k/t_j\le1$.
+Write $\alpha,\beta,\gamma,\delta$ for the differences in the
+inner products of $(U_j,U_k),(V_j,U_k),(U_j,V_k),(V_j,V_k)$,
+respectively. Each difference has all absolute values at most $2N$
+and becomes integral on multiplication by $Q_r$. The radical
+coefficient gives
+\[
+ \beta+w\gamma+(s_k+w s_j)\delta=0 .
+\]
+Here $w$ is rational and $|s_k+w s_j|>8NQ_r$ at every embedding,
+so $Q_r\delta$ vanishes by the norm bound. The constant coefficient
+then gives
+\[
+ \alpha+(s_k-ws_j)\gamma=0,\qquad
+ |s_k-ws_j|=e_k-we_j>8NQ_r
+\]
+in absolute value at every embedding. Thus $\gamma=\beta=\alpha=0$.
+The unique decompositions give inverse maps and prove the claim.
+\end{proof}
+
+\section{Even products and the degree}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $[K:K_*]$ is finite, the square classes for $K_*$ have finite
+codimension in $\mathcal V$. Indeed, independent classes modulo this
+subspace give a multiquadratic extension of $K_*$ of the corresponding
+binary degree. Choose an infinite subsequence in one coset before
+extracting the stabilized subsequence. Thus all products
+$\sqrt{w_iw_j}$ within the resulting subsequence belong to $K_*$.
+The last assertion of the theorem allows us to start with these
+products directly.
+
+For $m=2^{b-1}$ use the theorem of \cite[\S1]{m} giving
+$n=\lfloor e^{-10^7}m^2/(2\log^2 m)\rfloor$ integer rows of width
+$m$ whose subset Gram matrices $G_I$ are pairwise distinct and have
+only the given representations over every totally real ring of
+algebraic integers, up to row permutations, signs and zeros. We recall
+a useful elementary change of coordinates. Take an integer column
+$v$ with first coordinate one such that $v^{\mathsf T}G_Iv$ are
+distinct. The finitely many nonzero homogeneous difference polynomials
+remain nonzero after setting the first coordinate to one. Their
+product cannot vanish on the whole integer grid.
+Use the unimodular matrix with columns
+$v,Tv+e_2,\ldots,Tv+e_m$, where $e_j$ here denotes a coordinate
+unit. For sufficiently large positive $T$, every transformed
+difference has all its entries of the same strict sign, by the
+leading coefficients. The inverse is integral, so uniqueness persists.
+
+Use a binary tree with $b$ merging rounds. Give the final column
+type $1$ and at each split give the first child its parent's type
+and the second the opposite type. Index a leaf by the set of rounds
+in which it takes the second child. Put the $m$ columns of the
+transformed matrix at the even leaves, and zero columns at all odd
+leaves. At the latter positions any competing entries vanish by
+total reality. Use Lemma~\ref{merge} upwards with the same parameters
+for all subsets of rows. Each round uses a new, sufficiently large
+index $i_j$ along the subsequence. The output roots $y_i$ are
+integral and give unique representations in $\OO_E$, since the
+bijections commute with signs, row permutations and adding zeros.
+
+Every multiplier is a positive rational combination of $\sqrt R$
+and $\sqrt{w_{i_j}}$. Thus every even path has its coefficient in
+\[
+ F=\Q\big(\sqrt{R w_{i_j}}:1\le j\le b\big)\subset K_*.
+\]
+Independence of the $b+1$ original radicals gives $[F:\Q]=2^b$.
+Label the basis of $F$ by subsets $J$ of the $b$ rounds, using
+$\prod_{j\in J}\sqrt{w_{i_j}}$ times $\sqrt R$ if $|J|$ is odd,
+and just the product otherwise. Multiplication gives symmetric
+difference up to positive rational factors.
+
+The coefficient vector of the last linear combination has entries
+indexed by even paths. For any proper $J$, one can extend $J$
+to an even path by adding at most one index. The corresponding
+entry has a positive coordinate at $J$ and all its coordinates are
+nonnegative. Products of two entries therefore cover every basis
+index, including the full set, which splits into two proper subsets
+for $b\ge2$. Evaluating the transformed Gram differences shows
+that each $S_I-S_J$ has all basis coefficients of one strict sign.
+This persists for arbitrary nonempty products. The constant
+coefficient gives the trace divided by $D$ and the strict triangle
+inequality gives the asserted dominance, since every nonidentity
+automorphism changes some signs and preserves the constant.
+
+For any subgroup of $\Gal(F/\Q)$ each character extends to the full
+group. Its projection of such a product is a nonempty sum of distinct
+basis terms and hence nonzero. These projections belong to distinct
+character spaces and are independent over the fixed field. They
+belong to the span of the conjugates, which therefore form a basis.
+Finally, with all earlier rounds fixed, the last index can run
+through infinitely many choices. The newest prime $q_{i_b}$ ramifies
+in the corresponding quadratic subfield and is absent from all
+earlier choices. This proves distinctness.
+\end{proof}
+
+\section{Removing the projection condition for rapidly growing blocks}
+There is a second sufficient condition, allowing arbitrary projections
+onto every old block. We keep the tower and the unramified field $B$
+from the first section, with $P_i>1$. In this section the choices of
+marked primes and normalized generators can change with $b$.
+
+\begin{thm}\label{fast}
+Suppose
+\begin{equation}\label{sum}
+ \sum_{i\ge2}\frac{\log Q_{i-1}}{\log P_i}<\infty.
+\end{equation}
+Then both conclusions of Theorem~\ref{main} hold for every
+finite-index $K_*\subset K$, without assumption \eqref{growth}.
+\end{thm}
+
+For example, it suffices that $P_i\ge Q_{i-1}^{i^2}$ eventually.
+One may distribute the prime divisors of old blocks among later
+generators in any pattern. We first match a finite prefix while
+controlling every sum of a fixed number of later words.
+
+\begin{lemma}\label{select}
+Fix a linear map from $\mathcal V$ to a finite binary vector space,
+a positive integer $k$, and $a>0$. For all sufficiently large $r$,
+one can mark one prime per block and select $k$ distinct arbitrarily
+late indices so that their normalized words agree on $Q_r$ and have
+the same image under the map. For every $i>r$ and every sum $S$ of
+a subset of the selected normalized words with indices strictly
+larger than $i$, we have
+\[
+ P_i/\gcd(P_i,S)\ \ge\ Q_{i-1}^{a}.
+\]
+\end{lemma}
+\begin{proof}
+Choose $r$ so that $P_i\ge Q_{i-1}^{2a}$ for $i>r$ and
+$2^{2k-1}\sum_{i>r}\delta_i<1/2$, where
+$\delta_i=a\log Q_{i-1}/\log P_i$. In a large finite pool of
+indices beyond $r$ sample $k$ times uniformly with replacement.
+Up to its maximum index, independently mark $q_i=p$ with
+probability $\log p/\log P_i$ for each $p\mid P_i$. Normalize
+by eliminating marked primes of earlier blocks in descending order.
+Write $M$ for the event that the $k$ colors agree, where the color
+combines the prescribed linear map and the restriction to $Q_r$.
+
+Fix $i>r$ and all marks except $q_i$. For an index above $i$, its
+word on $P_i$ before the elimination at $i$ is fixed. Its final
+color can change only by the color of the normalized $i$th word,
+which is independent of $q_i$. This follows by linearity of all
+subsequent eliminations. Words at or below $i$ stay fixed.
+Modulo the span of this one color the pool therefore splits into
+fixed classes of relative sizes $x_l$. For every value of $q_i$,
+each class splits into at most two actual colors. Hence the
+conditional probability of $M$ is at least
+$2^{1-k}\sum_l x_l^k$.
+
+Fix a subset of sample positions. For a fixed tuple use just its
+indices above $i$ at those positions. Their sum on $P_i$, prior to
+the elimination at $i$, has a fixed support $J$. Afterwards it is
+$J$ or its complement, whichever omits $q_i$. A failure of the
+displayed bound requires $q_i$ to lie on the side of logarithmic
+weight less than $a\log Q_{i-1}$. There is at most one such side.
+Thus the conditional probability of failure together with $M$
+is at most $\delta_i\sum_l x_l^k$, since the tuple must already
+match in the quotient. Averaging proves that given $M$ the
+failure probability is at most $2^{k-1}\delta_i$. A union bound over
+the $2^k$ subsets and all $i>r$ costs less than $1/2$.
+Indices beyond the pool require only the empty sum.
+
+If there are at most $m_0$ colors then $\Pr(M)\ge m_0^{1-k}$
+by convexity. Taking the pool size greater than
+$2\binom{k}{2}m_0^{k-1}$ makes the conditional probability of a
+repeated index less than $1/2$. Thus distinct choices exist.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fast}]
+Fix $b$ and the transformed integer matrix of the preceding proof.
+Apply Lemma~\ref{select} with $k=b+1$ and $a=50$. The map records
+the residue modulo four and the class modulo the subspace for $K_*$.
+The former is linear in the binary notation for $\{1,3\}$.
+Write $n_0<n_1<\cdots<n_b$ for the chosen indices and $R=w_{n_0}$.
+By taking $r$ large we may assume $P_i\ge Q_{i-1}^{100}$ and
+$4^i\le Q_{i-1}$ for $i>r$, and that $Q_r$ exceeds all initial
+squared norms and $100\cdot 2^b$.
+
+Use the same binary tree. At a node let $S$ be the sum of the words
+on the second-child edges taken from the root to that node.
+At a node formed in round $j$ use coefficients of type $\J(S)$
+over $E_{n_j}$, and at the leaves use $E_r$. Types on the first
+$r$ blocks depend just on parity, so the even leaves there are
+integral and the odd leaves are zero. In the merge at $i=n_j$
+use $A=\gcd(S,Q_{i-1})$, $h=\gcd(S,P_i)$ and the previous
+definitions of $d,C,t_j$ with the local pair index understood.
+The two child types through level $i-1$ are exactly $A$ and $C$.
+Let $l$ denote the preceding merging level, with $l=r$ in the
+first round. Thus $l$ is never $n_0$. Use odd multiples of $Q_l$
+for $c_j$ and replace $Q_r$ by $Q_l$ in the offset gaps.
+We give the details that allow all levels to be chosen at once.
+
+Suppose the input squared norms are bounded by $N=Q_l^3$.
+With $Q=Q_{i-1}$ the offset errors can be taken with $M_0\le Q^6$.
+Indeed each extra gap and interval costs at most
+$10NQ_l+2Q_l\sqrt R+2$, there are at most $2^b$ pairs, and
+$R\le Q$. Since $t_j^2\le P_i Q$, the new squared norms are at
+most $2N(M_0^2+P_i Q)\le Q_i^3$. For each pair, the estimate
+in Lemma~\ref{merge} for the norm difference is bounded by
+\[
+ 4Q^9\big(Q^{-49}+Q^6 Q^{-49}\big)<1
+\]
+for sufficiently large $r$, using $P_i/h\ge Q^{50}$ and
+$A,C\le Q$. This recovers the squared norm of the second child.
+
+To descend a child column to $E_l$, apply the proof of
+Lemma~\ref{trace} at a highest level $v$ with $l<v<i$.
+The prescribed column already lies in $E_l$ with the correct
+type, so the required integrality of the norm holds. The top
+divisor $P_v/\gcd(P_v,S')$ for its type $S'$ is at least
+$Q_{v-1}^{50}$ by Lemma~\ref{select}, since only words of indices
+at least $i$ enter $S'$. The upper bound is at most
+$4^v Q_{v-1}Q_l^3\le Q_{v-1}^5$, a contradiction. This applies
+first to the second child, then, after removing the shift and
+recovering the first norm, to the first child. Now $Q_l$ clears
+all mixed inner product denominators, so the off-diagonal argument
+applies unchanged. At the root the type is integral. Competitors
+above $n_b$ are excluded by exactly the same trace estimate with
+empty support. This proves the successive bijections. The even
+path argument now gives both conclusions. Choosing the whole
+tuple later than the preceding one each time gives distinct fields.
+\end{proof}
+
+The conditions in \eqref{growth} or \eqref{sum} concern the chosen tower. The
+argument does not supply the same rate inside every prescribed
+infinite multiquadratic field, or for every subfield of degree $D$.
+
+\section{An example with all local projections surjective}
+We give an explicit family separating the hypotheses, using the
+original generators before normalization. Choose $Q_1=P_1$ the
+product of all odd primes up to a sufficiently large cutoff.
+Inductively take $P_i$ to be the product of all unused odd primes
+at most $X=Q_{i-1}$. These blocks have at least three primes
+each and satisfy \eqref{sum}. Here is an elementary size check.
+For $n=\lfloor X/2\rfloor$ the central binomial coefficient is at
+least $2^{2n}/(2n+1)$. Each prime has exponent at most $\log_2 X$
+in it, since each term in the factorial valuation difference is
+zero or one. Hence the logarithm of the product of primes up to
+$X$ is $\gg X/\log X$. Removing $2Q_{i-1}$ leaves
+$\log P_i\gg X/\log X$. In particular $Q_i\ge Q_{i-1}^2$ and the
+series converges.
+
+Choose one prime $a_i\mid P_i$ and put all other primes of the
+block on a list, in block order. Take $w_1=P_1$. At step $i>1$
+take the first unused entry $x_i$ from earlier blocks on the list,
+and put
+\[
+ w_i=P_i\,x_i\prod_{j<i}a_j.
+\]
+Every listed prime is used eventually. On $P_j$ the later words
+include the singleton $\{a_j\}$ and each pair $\{a_j,x\}$
+with $x\ne a_j$ in that block. Thus the projection is full.
+For any mark we have $L_i=q_i\le Q_{i-1}$ for $i>1$, so this
+presentation fails \eqref{growth} for every choice of marks.
+
+Every word $d$ of highest index $i>1$ meets an earlier generator.
+On $P_{i-1}$ its projection is a set of one or two primes or the
+complement of such a set. Both are nonempty. Thus the splitting
+test of \cite{s} again fails, since the external factor is at most
+$Q_{i-1}=d^{o(1)}$.
+
+There is also an obstruction to seeking a sequence of individually
+light words with only finitely many persistent primes. Fix
+$\kappa>0$ and $0\le\beta<1$. Suppose a sequence $d\to\infty$
+has primes $p\mid d$ for which
+\[
+ \frac{e}{d}\ \ge\ \kappa\left(\frac{d}{\gcd(e,d)}\right)^{-\beta}
+ \qquad(p\mid e,\ e\in\mathcal V).
+\]
+For $i$ the top index of $d$, necessarily $p\mid P_i$ eventually.
+Otherwise a word containing $p$ of size at most $Q_{i-1}$ would
+contradict $e\ge\kappa d^{1-\beta}$. Write $d=w_i\oplus f$.
+If the top index $k<i$ of $f$ is unbounded, pass to a subsequence
+where it grows. Since $w_i$ meets $P_k$ in at most two primes of
+size at most $Q_{k-1}$, we get
+\[
+ \frac{w_i}{d}=\frac{\gcd(w_i,f)^2}{f}\le
+ \frac{Q_{k-1}^6}{P_k},\qquad
+ \frac{d}{\gcd(w_i,d)}\le Q_k.
+\]
+Taking $e=w_i$ gives a contradiction since
+$Q_{k-1}^{6+\beta}/P_k^{1-\beta}\to0$.
+Thus $f$ uses only boundedly many initial blocks. Every $a_j$
+beyond these blocks divides all sufficiently late $d$.
+This explains the need to handle persistent primes jointly in
+this example.
+
+\begin{thebibliography}{9}
+\bibitem{d} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna,
+\emph{Pythagoras numbers for infinite algebraic fields},
+\href{https://arxiv.org/abs/2502.11222v2}{arXiv:2502.11222v2}, 2026.
+\bibitem{m} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}},
+version \texttt{mq-exact-length-v1}, 2026. Internal proof draft.
+\bibitem{s} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-signed-descent-v1/infinite-multiquadratic/research/open-directions/mq-signed-descent.md}{\emph{Signed descent for sums of squares}},
+version \texttt{mq-signed-descent-v1}, 2026. Internal proof draft.
+\end{thebibliography}
+\end{document}

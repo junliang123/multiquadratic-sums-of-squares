@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "script_sha256": "2275759052fda9550feb15608dbcc59e9a4441882c6cf2cd57d5968290b17e9c",
+  "scope": "Finite coprime intervals, local valuations, a two-row integer box and two explicit size tests. No unrestricted representation search.",
+  "intervals": {
+    "primes": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23
+    ],
+    "squarefree_moduli_including_one": 256,
+    "intervals": 3756,
+    "negative_starts": 1150,
+    "exact_density": 1,
+    "odd_primorial_through_163": 2883076109987975829511815017668067153282692007803033159928034405,
+    "step_ratios_through_t": 1024
+  },
+  "centered": {
+    "old_primes": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17
+    ],
+    "new_primes": [
+      19,
+      23,
+      29,
+      31,
+      37,
+      41
+    ],
+    "tested": 2187,
+    "below": 927,
+    "above": 1260,
+    "at_least_one_forbidden_neighbor": 928
+  },
+  "local": {
+    "tests": 240,
+    "wrong_gcd_type_mismatches": 4,
+    "twice_valuation_range": [
+      -7,
+      7
+    ],
+    "valuation_of_c_range": [
+      0,
+      3
+    ]
+  },
+  "gram": {
+    "integer_box": [
+      -5,
+      5
+    ],
+    "rows": 2,
+    "parity_matched_pairs": 3721,
+    "w": [
+      5,
+      13,
+      17,
+      21,
+      29,
+      33,
+      41,
+      65
+    ],
+    "c": [
+      1,
+      3,
+      5,
+      7,
+      9
+    ],
+    "g": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "counts": {
+      "parameter_triples": 200,
+      "strict_recoveries": 149,
+      "matching_outputs": 380,
+      "nonzero_D_outside_strict_range": 52,
+      "nonzero_D_at_deviation_bound": 44
+    }
+  },
+  "wrong_gcd": {
+    "P": 241,
+    "W": 5,
+    "lambda": 1,
+    "c": 35,
+    "g": 1,
+    "gcd_c_W": 5,
+    "four_times_target_coefficients": [
+      2430,
+      70
+    ],
+    "four_times_competitor_coefficients": [
+      2430,
+      70
+    ],
+    "competitor": "Five copies of (7*sqrt(5)+sqrt(241))/2 recover five nonintegral 1/sqrt(5)."
+  },
+  "tower": {
+    "q": 510510,
+    "a": 7,
+    "lambda": 5,
+    "W": 10448062363862380989738944765894842530677190657604803704911848859444487520093093777573621251166658333395822798156351836615535565035364502148903343148515381682608318800721918317861228173290934290240009844926185,
+    "g": 1,
+    "R": 35,
+    "omega_W_over_lambda": 82,
+    "length": 62864142619960717084721152,
+    "intermediate_prime_count": 350,
+    "construction": "Starting at 29 take consecutive primes 1 mod 4 until Q>=q^200. W=165 times their first 80. Continue with fresh primes to P^2>=Q^3. For the second example extend the same fresh block to P2*q>=Q^2.",
+    "fresh_count_P": 435,
+    "fresh_count_P2": 571,
+    "Q_bits": 3805,
+    "P_bits": 5720,
+    "P2_bits": 7603,
+    "forbidden_neighbors_for_P": 0,
+    "decimal_sha256": {
+      "Q": "22a84cfe5a9b7579b1bc287a19e5acfed8437ad77dde2d90c5ff4318da597d43",
+      "P": "bbaeef6670fe2713354f20b9583bc8c30109de2e10f211ebc6cbfa113a892dd1",
+      "c": "876202feeb54b738b9077526fb5a131345328ac3416beb0cf78337fe7b5f6660",
+      "P2": "99c18dd3684f0876b0c64bb35567428d0a23a6099d7fc0b63eabe9bd0bf75e99",
+      "c2": "4d85d3657474295a334ab7ab58005ac6a3d3bcfb2b0c6fef72aa71b589c29175"
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "script_sha256": "8ae3f67cbac6f749849ce855dc465493793cba3273b798f19dfc3d2c17312e76",
+  "scope": "Finite exact conditional bounds, not a test of the summability hypothesis or an infinite-family conclusion.",
+  "enumeration": "All other marker choices, all ordered samples with replacement and every fixed nonempty subset of positions. Layer labels start at 1.",
+  "rules": "Bad if complement mass is strictly less than delta times block mass. Log weights use delta=A*log(Q_previous)/log(P_i) or 1/4. Positive integer weights use delta=1/8, 1/10 or 1/2.",
+  "checked": "For each fixed assignment of the other markers, Pr(F and E) < 2^(k-1)*delta*Pr(E), with E joint color equality.",
+  "examples": [
+    {
+      "word_supports": [
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          5,
+          13,
+          103
+        ],
+        [
+          7,
+          5,
+          13,
+          11,
+          107
+        ],
+        [
+          7,
+          13,
+          103,
+          11,
+          17,
+          1009
+        ],
+        [
+          3,
+          5,
+          103,
+          107,
+          17,
+          19,
+          1013
+        ],
+        [
+          3,
+          7,
+          13,
+          11,
+          107,
+          17,
+          1009,
+          1013,
+          23,
+          1019
+        ],
+        [
+          7,
+          103,
+          107,
+          1009,
+          19,
+          1019,
+          29,
+          10007
+        ]
+      ],
+      "prefix_length": 1,
+      "linear_parity_masks": [
+        [
+          3,
+          7,
+          11,
+          19,
+          23,
+          103,
+          107,
+          1019,
+          10007
+        ],
+        [
+          5,
+          17,
+          1013
+        ]
+      ],
+      "candidate_layers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sample_sizes": [
+        2,
+        3
+      ],
+      "native_A": [
+        1,
+        8
+      ],
+      "tested_layers_i": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "integer_weights_from_layer_2_in_ascending_prime_order": [
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "counts": {
+        "changing_joint_colors": 404,
+        "changing_prefixes": 268,
+        "conditional_bounds_checked": 27200,
+        "eligible_in_mixed_samples": 119680,
+        "eligible_position_sets": 256320,
+        "frozen_other_marker_assignments": 544,
+        "ineligible_position_sets": 624960,
+        "nonzero_intersections_integer_eighth": 1520,
+        "nonzero_intersections_integer_half": 2496,
+        "nonzero_intersections_integer_tenth": 0,
+        "nonzero_intersections_log_native": 1152,
+        "nonzero_intersections_log_quarter": 240,
+        "ordered_samples": 137088,
+        "samples_with_repetition": 55488,
+        "sharp_quotient_bounds": 0,
+        "strict_cutoff_ties": 544,
+        "zero_color_direction": 44
+      }
+    },
+    {
+      "word_supports": [
+        [
+          7
+        ],
+        [
+          5,
+          1009
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          13
+        ]
+      ],
+      "prefix_length": 1,
+      "linear_parity_masks": [
+        [
+          1009,
+          13
+        ]
+      ],
+      "candidate_layers": [
+        3,
+        4
+      ],
+      "sample_sizes": [
+        2,
+        3,
+        4
+      ],
+      "native_A": [
+        1,
+        1
+      ],
+      "tested_layers_i": [
+        2
+      ],
+      "integer_weights_from_layer_2_in_ascending_prime_order": [
+        [
+          1,
+          9
+        ]
+      ],
+      "counts": {
+        "changing_joint_colors": 1,
+        "changing_prefixes": 0,
+        "conditional_bounds_checked": 125,
+        "eligible_in_mixed_samples": 0,
+        "eligible_position_sets": 308,
+        "frozen_other_marker_assignments": 1,
+        "nonzero_intersections_integer_eighth": 25,
+        "nonzero_intersections_integer_half": 25,
+        "nonzero_intersections_integer_tenth": 0,
+        "nonzero_intersections_log_native": 25,
+        "nonzero_intersections_log_quarter": 25,
+        "ordered_samples": 28,
+        "samples_with_repetition": 26,
+        "sharp_quotient_bounds": 3,
+        "strict_cutoff_ties": 1,
+        "zero_color_direction": 0
+      }
+    }
+  ],
+  "counterexamples_to_stronger_claims": {
+    "example": "second tower, i=2, integer weights (1,9), delta=1/8",
+    "k2_J_both_conditional_probability": "1/11",
+    "k2_J_both_given_match_and_distinct": "1",
+    "k3_J_first_conditional_probability": "2/13",
+    "lesson": "A fixed distinct pair, or sampling without replacement, can force failure given a match. With replacement the factor cannot simply be 1."
+  }
+}

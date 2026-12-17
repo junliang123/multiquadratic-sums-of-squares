@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "script_sha256": "9d6aa3f955837443c868f0e05d7c4904f9a576eccdf34737b1a6e15ec52aa90a",
+  "scope": "Finite arithmetic and support checks only.",
+  "odd": {
+    "cases": 335,
+    "negative_old_valuations": 26,
+    "sharp_old_prime": 5
+  },
+  "dyadic": {
+    "masks": 64,
+    "sign_images": 8,
+    "prime_operators": 6,
+    "round_trips": 64,
+    "wrong_unsigned_factors": 3,
+    "rank_two_radicands": [
+      6409,
+      6061,
+      5797,
+      7657
+    ],
+    "height_upper_strict": 47,
+    "unweighted_minimum_above": 76
+  },
+  "affine": {
+    "three_bit_quadratics": 128,
+    "nonempty_supports": 255,
+    "lower_difference_rank": 66,
+    "strict_interpolation_improvements": 116,
+    "rank_four_masks": 32
+  },
+  "kernels": {
+    "triples": 5,
+    "intersection_kernel_cases": 7776,
+    "full_space_cheap_tests": 15,
+    "maximum_test_squared_height": 1024
+  }
+}

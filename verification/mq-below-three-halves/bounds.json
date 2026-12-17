@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "script_sha256": "bec7f9380c1036303fd7e43f022ee4c4af651654be2653c38e1cb8565acde768",
+  "scope": "Rational bounds in the addendum only. No field existence test.",
+  "alpha": "100/69",
+  "eventual_lower_exponent": "3623/2500",
+  "first": {
+    "rows": [
+      {
+        "y_lower": "49/200",
+        "z_upper": "1/2",
+        "beta": "7483/10350",
+        "successor_exponent": "100/69",
+        "margin": "17/10350"
+      },
+      {
+        "y_lower": "2/25",
+        "z_upper": "17/40",
+        "beta": "4286/5175",
+        "successor_exponent": "100/69",
+        "margin": "53/10350"
+      },
+      {
+        "y_lower": "0",
+        "z_upper": "39/100",
+        "beta": "182/207",
+        "successor_exponent": "100/69",
+        "margin": "1/207"
+      },
+      {
+        "y_lower": "3/25",
+        "z_upper": "4/9",
+        "beta": "4154/5175",
+        "successor_exponent": "100/69",
+        "margin": "38/15525"
+      },
+      {
+        "y_lower": "0",
+        "z_upper": "59/150",
+        "beta": "182/207",
+        "successor_exponent": "100/69",
+        "margin": "0"
+      },
+      {
+        "y_lower": "0",
+        "z_upper": "1/2",
+        "beta": "182/207",
+        "successor_exponent": "44/25",
+        "margin": "4/5175"
+      }
+    ],
+    "using_r_alone": "-1183/25875000",
+    "constant_ratio_upper": "2/25"
+  },
+  "gap": {
+    "initial": "119/15000",
+    "second_to_seventh": "626129/30615000",
+    "eighth_descent": "7557/50000",
+    "eighth_large_min": "2099/6123000",
+    "eighth_small_min": "38329/6123000",
+    "eighth_mean": "1041/408200",
+    "absolute_deficit": "449789593568824606299872118881/15258789062500000000000000000",
+    "single_deficit": "1/60",
+    "large_atom_largest": "1/15000",
+    "large_atom_others": "869/15000",
+    "large_atom_mean": "1533/2041000",
+    "small_atom_all": "10843/750000",
+    "small_atom_toggle": "3/1000"
+  },
+  "terminal": {
+    "slow_last": "4541/7500",
+    "fast_last_limit_at_two": "259/450",
+    "recovery_gains": [
+      "331/3750",
+      "333/125000"
+    ],
+    "using_common_bound": "-21751/375000",
+    "net_q_exponents": [
+      "871",
+      "11",
+      "1245",
+      "9899/100"
+    ]
+  }
+}

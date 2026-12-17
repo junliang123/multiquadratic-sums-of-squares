@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={A two-prime test for long sums of squares in real multiquadratic fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\hh}{\mathrm h}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.055}
+\raggedbottom
+\title[A two-prime test for long sums of squares]{A two-prime test for long sums of squares\\ in real multiquadratic fields}
+\date{17 December 2026}
+\thanks{AI-assisted working paper. The proofs and the quantitative matrix input await independent peer review and formal verification.}
+\begin{document}
+\begin{abstract}
+For a family of radical denominators we obtain a sharp house bound
+with loss $2^{r/2}$, where $r$ is the rank of an alternating form
+on the directions of the actual support. At bounded rank this turns
+uniform descent into an exact test on individual radicals.
+For the transfer of unique sums of squares it suffices to descend
+in varying fixed fields. After passage to a subsequence one need
+only test single primes and pairs. We also give counterexamples to
+dropping the rank bound and to ignoring pairs.
+\end{abstract}
+\maketitle
+\section{The arithmetic criterion}
+
+Write positive squarefree integers as sets of primes with addition
+$\oplus$ given by symmetric difference. The zero vector is $1$.
+Let $V$ be an infinite-dimensional space of such integers,
+$K=\Q(\sqrt d:d\in V)$, and $B$ a totally real algebraic field
+whose finite subfields are unramified at every odd prime used by $V$.
+In particular $B=\Q$ is allowed. Let $W\subset V$ consist of odd
+$d\equiv1\bmod4$. Its codimension is at most two. Write $\hh(d)$
+for the number of prime divisors congruent to $3\bmod4$. On $W$ set
+\[
+ \beta(d,e)=\hh(\gcd(d,e))\bmod 2.
+\]
+This is alternating. Its rank is the supremum of the ranks on finite
+subspaces. Choose infinitely many $w_i\in V$ and odd primes $p_i$
+such that $p_i\mid w_j$ exactly when $i=j$. Other elements of $V$
+may use any of these primes. For finite $U$ put
+\[
+ w_U=\bigoplus_{i\in U}w_i,\qquad
+ H_U=\{d\in V:p_i\nmid d\text{ for all }i\in U\}.
+\]
+Consider the condition that for every $C\ge1$ the following set is finite:
+\begin{equation}\label{test}
+ \bigcup_{1\le |U|\le2}\{d\in H_U:(d\oplus w_U)/w_U\le C\}.
+\end{equation}
+For a single prime, every element of $V$ divisible by $p_i$
+and at most $Cw_i$ must differ from $w_i$ by one of a fixed
+finite list of square classes. The same comparison for pairs uses
+both primes at once.
+
+\begin{thm}\label{main}
+Assume $\beta$ has finite rank and \eqref{test} holds.
+Fix any finite-index subfield $K_*\subseteq K$.
+For each sufficiently large power of two $D$, infinitely many
+distinct degree-$D$ subfields $F\subseteq K_*$ have the following
+property, subject to the matrix input of Section~\ref{matrix}.
+With $m=D/2$ there are
+\[
+ n=\left\lfloor e^{-10^7}m^2/(2\log^2 m)\right\rfloor
+\]
+nonzero $y_j\in\OO_F$ such that every $S_I=\sum_{j\in I} y_j^2$
+has just this integral representation over $BK$, up to signs,
+permutation and zeros. Thus its lengths over both rings are $|I|$,
+and $P(\OO_F)\gg D^2/\log^2 D$.
+\end{thm}
+\newpage
+\linespread{1.16}\selectfont
+The same construction separates all the traces from $F$ to $\Q$.
+Every nonempty product of differences $S_I-S_J$ with $I\ne J$
+is completely normal, meaning that its relative conjugates are
+a basis over each intermediate field.
+If each prime occurs in just finitely many candidates we may test
+only singletons and then pass to a subsequence. If also $w_i\in W$
+and $\sqrt{w_i}\in K_*$ from the outset, we can use $m=D$.
+
+\section{An estimate at the actual support}
+Take a finite complement $P$ to $W$ in $V$, containing $2$ if
+$2\in V$. Write $E_0=B(\sqrt P)$ for the field obtained by adjoining
+these radicals, and $q_0$ for the product of odd primes in $P$.
+The directions of $W$ remain independent over $E_0$. Indeed,
+if $\sqrt d\in E_0$ for $d\in W$, it is a simultaneous eigenvector
+for sign changes over $B$. Using a basis of the image of $P$
+modulo squares in $B$, we get $\sqrt{d\oplus u}\in B$ for some
+$u\in P$. Odd ramification forces $d\oplus u\in\{1,2\}$, so $d=1$.
+Here we use the elementary multiquadratic basis fact, obtained by
+adjoining independent roots successively. A square root of a base
+element already in the preceding field lies on one character line,
+hence corresponds to a product of preceding classes.
+
+For an odd squarefree $S$ supported on tower primes write
+$\J_S=\{x\in BK:Sx^2\in\OO_{BK}\}$. It is an additive group,
+by the inequalities $v_p(x)\ge-v_p(S)/2$ at all finite places,
+with $v_p(p)=1$. Put $H(x)=\max_\sigma|\sigma(x)|$.
+All computations can be made in finite fields of definition.
+
+\begin{lemma}\label{height}
+For a finite space $L\subset W$, let
+$x=\sum_{d\in L} b_d\sqrt d\in\J_S$ with $b_d\in E_0$ and
+nonempty support $A$. Put $g_d=\gcd(S,d)$, $R_S(d)=d/g_d^2$.
+Let $r$ be the rank of $\beta$ restricted to the span of
+$d\oplus e$ with $d,e\in A$. Then
+\begin{equation}\label{sharp}
+  \sqrt{q_0}\,2^{r/2}H(x)\ \ge\ \min_{d\in A}\sqrt{R_S(d)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At odd places the character projection giving $b_d\sqrt d$
+only divides by a power of two. Thus
+$v_p(g_db_d)\ge-\tfrac12{\bf1}_{p\mid(d\oplus S)}$.
+At the primes on the right outside $q_0$ the valuation is integral,
+so these places cause no loss.
+
+Use the vector of sign conjugates
+$x_\epsilon=\sum_d\chi_\epsilon(d)b_d\sqrt d$ for $\epsilon\in L^*$,
+where $\chi_\epsilon(d)=(-1)^{\epsilon(d)}$. For each prime in
+the support of $L$, translate $\epsilon$ by the functional
+$d\mapsto{\bf1}_{p\mid d}$, writing $T_p$ for this translation.
+Put $p^*=(-1)^{(p-1)/2}p$, taking the root with positive imaginary
+part if negative. Apply the commuting operators
+\[
+ \frac{1+\theta_p}{2}\mathrm{Id}+\frac{1-\theta_p}{2}T_p,\qquad
+ \theta_p=
+ \begin{cases}
+ \sqrt{p^*}&p\mid S,\\
+ 1/\sqrt{p^*}&p\nmid S.
+ \end{cases}
+\]
+They and their inverses are integral at two, since
+$(1+\sqrt{p^*})/2$ is integral and $\sqrt{p^*}$ is a dyadic unit.
+These are vector operations in a common extension.
+On the $d$-th character the multiplier is $\theta_p$ if $p\mid d$,
+and $1$ otherwise. Consequently the resulting vector
+\[
+ Z_\epsilon=\sum_d \chi_\epsilon(d)(-1)^{Q_S(d)}g_db_d,\qquad
+ Q_S(d)=\hh(d)/2+\hh(g_d)\pmod 2
+\]
+is integral at two. Indeed, primes $3\bmod4$ contribute phases
+$\mathrm i$ or $-\mathrm i$, with an even number in total.
+The polarization of $Q_S$ is $\beta$.
+\newpage
+
+Restrict $Q_S$ to the affine hull of $A$ and pull it back by an
+affine projection onto this hull. The resulting $Q$ agrees on $A$
+and its polarization has rank $r$. This rank is even by splitting
+off nonsingular alternating planes. Set
+$c_\lambda=|L|^{-1}\sum_d(-1)^{Q(d)+\lambda(d)}$.
+Squaring and grouping by the difference $u$ of the two arguments gives
+\[
+ c_\lambda^2=\frac1{|L|}\sum_{u\in\operatorname{rad}(\mathrm{pol}\,Q)}
+              (-1)^{Q(u)+Q(1)+\lambda(u)}\in\{0,2^{-r}\}.
+\]
+The exponent restricts to a linear function on the radical.
+Convolving $Z$ with the integral vector $2^{r/2}c$ now proves
+dyadic integrality of
+\[
+ Y_\epsilon=2^{r/2}\sum_d\chi_\epsilon(d)g_db_d.
+\]
+The odd-place bounds show that $q_0Y_\epsilon^2$ is integral everywhere.
+
+For each embedding of a common finite old field containing the
+coefficients, substitute the embedded coefficients and take all
+radicals positive, followed by all signs. These values $X$ of $x$
+are conjugates by independence. Use the same embeddings and signs
+for $Y$. Orthogonality yields
+\[
+ H(x)\E |Y|\ \ge\ \E(XY)\
+ \ge 2^{-r/2}\min_{d\in A}\sqrt{R_S(d)}\,\E Y^2 .
+\]
+For each nonzero $Y_\epsilon$ the average of its squares over
+embeddings is at least $1/q_0$ by the norm and arithmetic-geometric
+mean. Thus $\E|Y|\le\sqrt{q_0}\,\E Y^2$ by Cauchy, treating zero
+vectors separately before averaging over signs. Cancel $\E Y^2>0$.
+\end{proof}
+
+\section{Uniform descent in varying fixed fields}
+For a family of pairs $(S,H')$, $P\subseteq H'\subseteq V$ a
+subspace, uniform descent means that for each $M$ all $x$ in the
+corresponding $\J_S\cap B(\sqrt{H'})$ with $H(x)\le M$ belong to
+one field $B(\sqrt{V_0})$ for a finite-dimensional $V_0\subset V$.
+We call such a field a prefix. It may have infinite absolute degree.
+
+\begin{thm}\label{equiv}
+At finite rank, uniform descent is equivalent to finiteness for
+each $C$ of the union, over the family, of
+$\{d\in H':R_S(d)\le C\}$.
+\end{thm}
+\begin{proof}
+Necessity follows by taking $\sqrt d/g_d$, since $S d/g_d^2=S\oplus d$,
+and a prefix contains only finitely many radicals from $V$.
+For sufficiency take a finite space containing $P$ and all the
+words of cost at most $4q_0\,2^{\operatorname{rank}\beta}M^2$ in
+the union. If a term of $x$ lies outside, choose a functional on $W$
+killing the intersection with this space and taking value one on
+that term. For the corresponding sign change $\tau$, the nonzero
+$x-\tau x$ has house at most $2M$. All its terms belong to $H'$
+and lie outside the chosen space. This contradicts
+Lemma~\ref{height}.
+\end{proof}
+
+\newpage
+By multiplying candidates in the square-class group by members of
+a fixed finite list, arrange $w_i\in W$ and $\sqrt{w_i}\in K_*$.
+Indeed these conditions have finite codimension, the latter by
+restriction of characters to the finite group $\mathrm{Gal}(K/K_*)$.
+Discard the finitely many pivots $p_i$ occurring in the list or in $P$.
+The ratios in \eqref{test} change by bounded factors even for
+products, because only a fixed finite set of primes is affected.
+Use the corrected words henceforth. Put
+\[
+ A_i=w_i/p_i,\qquad S_U=\bigoplus_{i\in U} A_i,\qquad
+ \mathcal D_U=\J_{S_U}\cap B(\sqrt{H_U}).
+\]
+On $H_U$ one has $R_{S_U}(d)=(d\oplus w_U)/w_U$.
+In particular \eqref{test} supplies uniform descent for $|U|\le2$,
+including the empty case where the cost is simply $d$.
+
+\begin{lemma}\label{thin}
+At any rank, uniform descent for $|U|\le2$ implies that some infinite
+subsequence has uniform descent for \emph{all} finite $U$ at once.
+If $A_i$ tend pointwise to the empty set it suffices to assume
+descent for $|U|\le1$.
+\end{lemma}
+\begin{proof}
+In a prefix the type $S$ can be replaced by its intersection with
+the odd prime support of that prefix, by unramifiedness elsewhere.
+Select one index. Before selecting the $t$-th index, $t\ge2$, let
+$R_t$ be the ordinary product of previously selected words. Use
+descent for at most two indices at height $tR_t$ to get a prefix.
+Keep an infinite class of remaining masks with identical projection
+to this prefix, choose one and continue within the class.
+
+Renumber by order of selection. Fix $M\ge2$, $x\in\mathcal D_U$
+of house at most $M$. If the penultimate index $t$ is at least $M$,
+write $J$ for the last two and $I=U\setminus J$. Then
+$S_Ix\in\mathcal D_J$ has house at most $tR_t$. Thus $x$ is in
+the prefix at step $t$. The two final masks agree there, so
+$x\in\mathcal D_I$. Repeat until at most one index is at least $M$.
+Clear all the earlier masks at bounded cost and use singleton or
+empty descent. In the pointwise empty case keep the empty projection
+and remove one final index at a time, using only singleton descent.
+\end{proof}
+If a fixed finite set of primes was added in the correction, one can
+delete it from all masks for this lemma. Multiplication by the product
+of those primes in either direction preserves uniform descent up to a
+fixed height factor.
+
+\subsection*{A sufficient condition with growing ranks}
+Let $W_n$ be finite subspaces increasing to $W$, starting at $\{1\}$.
+In Theorem~\ref{equiv}, descent still follows without finite rank if
+\[
+  \inf_{(S,H')}\ \inf_{d\in H'\cap(W_n\setminus W_{n-1})}
+  \frac{R_S(d)}{2^{\operatorname{rank}(\beta|_{W_n})}}\longrightarrow\infty ,
+\]
+where empty infima are infinite. Take the least $n$ containing the
+support. A single sign difference killing $W_{n-1}$ and retaining a
+term gives an upper bound $4q_0 M^2$ at this $n$ by
+Lemma~\ref{height}, so $n$ is bounded. For one-dimensional steps
+the exponent may even use $W_{n-1}$, since all retained terms
+belong to one coset.
+\newpage
+\section{Transferring integral Gram representations}\label{matrix}
+We give the details since keeping track of fixed fields changes
+the hypothesis in the earlier argument \cite{private}.
+From now on only the conclusion of Lemma~\ref{thin} is needed.
+Our separate input \cite[Section 1]{gram} supplies $n$ nonzero integer
+rows of width $m$ whose subset Gram matrices are distinct and uniquely
+represented by the indicated rows over all totally real algebraic
+integers, allowing any finite number of rows and the usual equivalences.
+
+Use one unimodular change of columns to make every nonzero subset
+Gram difference have entries strictly of one sign. Choose an integral
+$v$ with first coordinate one on which no difference vanishes as a
+quadratic form. The product of the forms is nonzero and homogeneous,
+so restriction to this chart remains nonzero. Use columns
+$v,Lv+e_2,\ldots,Lv+e_m$ for large integral $L$.
+
+Index $D=2^b$ positions by subsets of $b$ chosen indices, requiring
+the column at $U$ to have entries in $\mathcal D_U$. Each step
+merges positions $U,U\cup\{i\}$, for $i$ the next chosen index.
+The final position is unrestricted in $\OO_{BK}$.
+The sign change $\tau_i$ at $p_i$ has fixed field $B(\sqrt{H_{\{i\}}})$,
+unramified at $p_i$. This follows by separating a basis into one
+word using $p_i$ and the rest avoiding it. These sign changes commute.
+
+Let $N\ge1$ bound the squared norms of all prescribed columns at
+every real embedding and on every row subset. Obtain a uniform
+prefix $E$ for $3\sqrt N$, enlarged to contain all past words
+and with prime support product $q\ge\max(N,100D)$. Select $i$ so
+$p_i\nmid q$ and, for every possible remaining $U$,
+\[
+ f=\gcd(S_U,A_i),\qquad t=\sqrt{w_i}/f>100q^{16}.
+\]
+Indeed $t\in\mathcal D_U$. Take a second prefix for height
+$100q^{16}$, and exclude its primes from the choice of $p_i$.
+This leaves $q$ unchanged. This argument needs no
+lower bound on the private-to-shared ratio of $w_i$.
+
+For the two columns $X,Z$ form $Y=X+(s+t/2)Z$. Order the pairs
+by nonincreasing positive $t$. Take $2s$ a positive odd multiple
+of the odd part of $q$, making $e=s-t/2$ start above $8Nq$ and
+increase by more than $8Nq$ per pair, with $1+e\le T=q^6$.
+The spacing is at most $q$ and there are at most $D$ pairs.
+Both inputs lie in $E$. Their types and the valuations of $t$
+give the required odd-place bounds, since $s$ clears the odd
+denominators of $Z$. At two, $t^2\equiv(2s)^2\equiv1\bmod4$,
+so $s+t/2$ is integral by its trace and norm. Every $\tau_j$
+for $j\in U$ fixes $t$, giving the required fixed field.
+The two branches have norms at most $\sqrt N(t+T)$ and $\sqrt N T$.
+For the next step use $N(\sqrt{w_i}+T)^2$, independent of future
+choices. Thus the indices can all be chosen before fixing the
+exact slopes and translations.
+
+\newpage
+For any competing output $\widetilde Y$ of the same Gram matrix,
+with the prescribed type and fixed field at each position, set
+\[
+ \widetilde Z=(\widetilde Y-\tau_i\widetilde Y)/t,\qquad
+ \widetilde X=\widetilde Y-(s+t/2)\widetilde Z .
+\]
+Both are fixed by $\tau_i$ and by the changes indexed by $U$.
+At $p_i$ the possible loss of half a valuation step in $\widetilde Z$
+is excluded by unramifiedness in the fixed field. All other places
+give the type $S_{U\cup\{i\}}$ directly. The branch bounds imply
+$\|\widetilde Z\|\le\sqrt N(1+2T/t)\le3\sqrt N$ at every embedding.
+Hence $\widetilde Z$ already lies in $E$ before recovering its norm.
+It follows that $q(\widetilde Z\cdot\widetilde Z-Z\cdot Z)$ is integral.
+Expand the squared difference of the two branches. Equal branch
+norms cancel the two squares, leaving the difference of cross terms.
+This bounds the house of the displayed integer by
+$4qNT(t+T)/t^2<1$, proving equality of the norms.
+The shift now clears odd denominators as before, so $\widetilde X$
+has the required type. Comparing first the radical coefficient and
+then the constant recovers $X\cdot Z$ and $X\cdot X$, hence descends
+$\widetilde X$ as well.
+
+For pairs $\nu<\mu$ let $\alpha,\beta',\gamma,\delta$ be changes in
+the $XX,ZX,XZ,ZZ$ products, respectively. They have house at most
+$2N$ and become integral upon multiplication by $q$.
+With $z=t_\mu/t_\nu\in\Q\cap(0,1]$ the radical coefficient gives
+\[
+ \beta'+z\gamma+(s_\mu+zs_\nu)\delta=0.
+\]
+Thus $H(q\delta)<1$ and $\delta=0$. The constant coefficient gives
+$\alpha+(s_\mu-zs_\nu)\gamma=0$, where
+$s_\mu-zs_\nu=e_\mu-ze_\nu>8Nq$. Thus $\gamma=\alpha=\beta'=0$.
+This proves reversible Gram recovery for every row count.
+
+After the first prefix for $3\sqrt N$ has been fixed, restrict all
+choices to an infinite class with common mask projection there.
+Place the $m$ columns at the even subsets and copy them bijectively
+to the odd ones. Recovered columns lie in the first prefix. The even
+types there are trivial and each copy equals its partner by the
+squared norm of their difference. If the empty projection is available,
+use all $D$ original columns, starting with that width when computing
+$N$. The matrix input now gives uniqueness. Row signs, permutations
+and zeros are preserved in both directions. Singletons give nonzero outputs.
+
+The $b$ pivots ensure degree $D$ and can avoid any finite set of old
+primes, giving infinitely many fields. The roots lie in $K_*$.
+Every path has nonnegative coefficients in the radical product basis,
+and the path always taking the second column has all coefficients
+positive. Thus each subset difference has all coordinates strictly
+of one sign, a property preserved by products. Its constant term
+separates traces. Every character of a subgroup extends to the full
+sign group, so the corresponding projection contains a nonempty
+sum of independent basis terms. The projections lie in distinct
+eigenspaces over the fixed field and in the span of the conjugates.
+This proves complete normality and finishes Theorem~\ref{main}.
+
+\newpage
+\section{Local ranks in disjoint blocks}
+
+There is a second way to use Theorem~\ref{equiv} at infinite rank.
+Suppose that $V=W$ is a direct sum of finite spaces on disjoint
+prime supports. For each $(S,H')$ write $L$ for the sum of blocks
+meeting $S$ and $N$ for the sum of the others. Assume that
+\[
+ H'=(H'\cap L)\oplus(H'\cap N),\qquad
+ \operatorname{rank}(\beta|_{H'\cap L})\le r
+\]
+with a common $r$. Then the equivalence still holds.
+
+Indeed, use $B(\sqrt{H'\cap N})$ as temporary base. It is unramified
+on the support of $L$, which includes $S$. Apply Lemma~\ref{height}
+to the expansion on $H'\cap L$ with $q_0=1$. Under the finiteness
+condition, local words of cost at most $4\cdot 2^r M^2$ involve
+only a fixed finite set of blocks. A single sign difference as in
+Theorem~\ref{equiv} eliminates their span, showing that no other
+block meeting $S$ contributes to $x$. Delete those unused denominator
+primes by unramifiedness. Clear the remaining bounded denominator
+and descend integral elements as follows.
+
+If an integral $y$ moves under the flip at an odd prime $p$,
+then $z=y-\tau_p y$ satisfies $z^2/p$ integral. Indeed a nonzero
+anti-invariant element is a fixed scalar times a radical using $p$,
+and the fixed field is unramified at $p$. Thus $p\le4H(y)^2$.
+The intersection of the fixed fields for all larger primes uses
+only finitely many primes, giving a common prefix. Necessity in
+Theorem~\ref{equiv} still follows from single terms.
+
+\subsection*{An infinite-rank example}
+Take pairwise coprime odd squarefree labels
+$a_i,b_i,c_i\equiv3\bmod4$, with $a_i\asymp c_i\to\infty$
+and $b_i/c_i\to\infty$. Use $w_i=a_ic_i$ and $v_i=b_ic_i$
+as a basis and pivot at any prime of $a_i$.
+Every block contributes rank two. But a block meeting $S_U$
+leaves just the $v_i$ direction in $H_U$, of cost $b_i/c_i$.
+The local rank is zero even for arbitrary finite $U$. Outside the
+mask the nonempty costs tend to infinity as well, and costs multiply
+across blocks. Thus descent and the transfer hold with no rate
+assumption on this growth. For $K_*=K$ we may take $m=D$.
+Correction to another $K_*$ adds at most a fixed support of
+denominator primes after discarding the affected pivots. It
+preserves descent by clearing these primes in both directions.
+To obtain such labels use $x,x+12$ with $x\equiv7\bmod12$ for
+$a_i,c_i$ and take $b_i$ separately much larger, using the
+square-factor count on the next page.
+
+\newpage
+\section{What the hypotheses exclude}
+\subsection*{The full field can give a false obstruction}
+Take disjoint triples of odd squarefree labels $a_i,b_i,c_i\equiv1\bmod4$
+with $a_i\asymp c_i\to\infty$ and $b_i/c_i\to\infty$.
+Use $w_i=a_ic_i$ and $v_i=b_ic_i$ as a basis. Pick a pivot in $a_i$.
+The rank is zero since the primes of each label always occur together.
+On $H_U$ the $i$-th component for $i\in U$ is either empty or $v_i$,
+of respective costs $1,b_i/c_i$. Outside $U$ the denominator is absent.
+Therefore \eqref{test} holds, even with all finite sets.
+Testing $w_i$ in the full field against $c_i$ would give bounded
+cost $a_i/c_i$. In fact in any generating sequence every word touching
+a triple uses two labels, at least one of which occurs in another
+generator, since their coordinates can be separated. A mask containing
+the entire shared part then makes $w_i$ cheap if $a_i$ or $c_i$ is
+shared, and makes $v_i$ cheap if $b_i$ is shared. Any infinite
+independent candidate set touches arbitrarily late triples.
+This rules out uniform full-field descent for those masks in every
+presentation.
+
+\subsection*{Singletons need not suffice}
+Take disjoint triples of labels as above but now all three in
+$[L_i,2L_i]$ for $L_i\ge4$ tending to infinity. Take new primes
+$p_i\equiv1\bmod4$ larger than $i\prod_{h\le i} a_hb_hc_h$.
+Use the basis
+\[
+ d_i=a_i b_i c_i,\qquad w_i=p_i b_i\prod_{h<i}a_h
+\]
+with the indicated candidates $w_i$. The rank is again zero.
+A singleton mask meets each triple in at most one label. If $w_l$
+is the last candidate in an expansion of a test word, the cost
+through $l$ exceeds $l$ by the private prime $p_l$. Each later
+$d_h$ in the expansion contributes at least $L_h/2$, as do all
+$d_h$ if there is no candidate. Thus the singleton test holds.
+Yet $d_i\in H_{\{i,j\}}$ for $i<j$ has cost $c_i/(a_ib_i)\to0$.
+No infinite subsequence of this pool passes the pair test.
+
+Here are elementary existence details. For fixed previously used
+primes take $x,x+12,x+24$ with $x\equiv1\bmod12$ and avoid
+divisibility of all three numbers by each old prime greater than three
+by prescribing a suitable residue. The three numbers are pairwise
+coprime. In a long interval with these fixed congruences the proportion
+lost to square factors is at most
+$3\sum_{n\ge5} n^{-2}+o(1)\le3/4+o(1)$ by counting each excluded
+progression with error at most one up to the square root of the
+endpoint. Take $x\in[L_i,2L_i-24]$ for sufficiently large $L_i$.
+For the preceding example use two of the three labels and a much
+larger new prime. Arbitrarily large primes congruent to one modulo
+four follow by taking prime factors of $(2P')^2+1$ with $P'$ the
+product of the primes to avoid.
+
+\newpage
+\linespread{1.095}\selectfont
+\section{Sharpness and failure at unbounded rank}
+Work over $\Q$. In each block take even $k\ge2$, $m=2^k$,
+$1<L\le m$, and $0<\delta\le m^{-3}$. For each nonzero
+$u\in\F_2^{k+1}$ choose pairwise coprime odd squarefree labels with
+\[
+ L^{1/m}<a_u/b_u<L^{1/m}(1+\delta),\qquad b_u\equiv1\bmod4.
+\]
+Require $a_u\equiv3\bmod4$ exactly for $e_1,\ldots,e_k$ and the
+$k/2$ sums of consecutive paired basis vectors
+$e_{2j-1}+e_{2j}$. Take $b_u$ a sufficiently large new prime.
+The interval for $a_u$ is inside $(b_u,2b_u)$. Prescribe the residue
+modulo four and avoid old primes. The same square-factor count
+in this fixed progression loses at most $\sum_{n\ge3}n^{-2}+o(1)<1$.
+Use disjoint supports across blocks.
+
+Set $S=\prod_u b_u$. Use $k+1$ core words $\prod_{u_j=1}a_ub_u$
+and an auxiliary candidate $cS$ with a fresh pivot prime
+$c\equiv1\bmod4$ exceeding $mS$. Every word is $1\bmod4$ and has
+a private prime. Write $d_v=\prod_{u\cdot v=1}a_u b_u$ for core
+combinations. For $v\ne0$, exactly $m$ factors occur, so
+\[
+ L<R_S(d_v)<L(1+\delta)^m,\qquad
+ R_S(d_v\oplus(cS))=c\,d_v/S>m
+\]
+with the second assertion also valid at $v=0$. The form on the
+first $k$ directions is a sum of nonsingular alternating planes.
+The final core direction and auxiliary direction lie in its radical.
+
+Write $v=(z,1)$ with $z\in\F_2^k$. Use the phase from
+Lemma~\ref{height} and put
+\[
+ x=\frac1m\sum_z (-1)^{Q_S(d_v)}\frac{\sqrt{d_v}}{\gcd(S,d_v)}.
+\]
+The vector $Z$ in that proof is now the character average over an
+affine plane, hence takes values $0,1,-1$. Invertibility at two
+proves dyadic integrality. Odd places satisfy the type termwise.
+Thus $x\in\mathcal D_{\{\text{auxiliary}\}}$.
+Replacing every radical quotient by $\sqrt L$ gives absolute
+value $\sqrt{L/m}$ at every sign by the nonsingular Walsh formula.
+The error is at most $\sqrt L((1+\delta)^{m/2}-1)$.
+Thus for fixed $k$ the factor $2^{k/2}$ in \eqref{sharp} is optimal
+as $\delta$ tends to zero. Taking $k\to\infty$ and $L=\sqrt m$ gives
+$H(x)\to0$. Yet over all finite products of the block masks, costs
+of individual radicals diverge uniformly outside finite prefixes
+by multiplicativity. The pair test therefore cannot imply descent
+without a rank hypothesis in general. This is no obstruction to a
+different proof of length bounds.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}},
+\texttt{mq-exact-length-v1}, 2026.
+\bibitem{private} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-private-descent-v1/infinite-multiquadratic/papers/mq-private-descent/mq-private-descent.pdf}{\emph{Private primes and uniform descent for long sums of squares}},
+\texttt{mq-private-descent-v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Simultaneous shears of binary lattices and multiquadratic sums of squares}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\operatorname{Gram}}
+\newcommand{\tr}{\mathsf T}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.126}
+\raggedbottom
+\title[Simultaneous shears and sums of squares]{Simultaneous shears of binary lattices\\ and multiquadratic sums of squares}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. The arguments and the separate asymptotic matrix input await external peer review and formal verification.}
+\begin{document}
+\begin{abstract}
+We study integral representations in the maximal real multiquadratic
+field along prescribed radicals $\sqrt{aJ}$ from disjoint prime blocks
+with $aJ\equiv 1\bmod 4$. For $a$ a product of
+two distinct odd primes tending to infinity it suffices that the
+prime $J$ satisfy $J/a\to\infty$. There is no separation condition
+between the two smaller primes. For boundedly many prime factors of
+$a$, the condition $J\ge c a^{5/3}$ suffices. We prove a bounded
+run theorem for three binary lattices by passing to horizontal
+limit lattices and extending linear identities along real shears.
+On selected degree-$D$ fields an elementary construction gives
+all lengths through $3D/2$. A separate matrix input raises the
+asymptotic lower bound to order $D^2/\log^2 D$.
+\end{abstract}
+\maketitle
+
+\section{Results along prescribed radicals}
+
+Write $\Omega=\Q(\sqrt n:n\ge1)$. For a totally real algebraic field
+$F$, let $\ell_F$ be the least number of integral squares in a
+representation. Write $P(\OO_F)$ for the supremum of the finite
+lengths. Uniqueness is taken up to signs, order and zero terms.
+
+Take disjoint blocks of odd primes, each of size at least two and
+at most a fixed bound. In each block designate a prime $J$ and
+write $a$ for the product of the others. Assume
+\begin{equation}\label{basic}
+ w=aJ\equiv1\bmod4,\qquad \min_{p\mid a}p\to\infty,\qquad
+                         J/a\to\infty .
+\end{equation}
+For a finite set $\mathcal D$ of positive integers put
+\[
+ \Delta(\mathcal D)=\max\left(\{1\}\cup
+ \left\{\min\left(T,T',\frac{TT'}{\gcd(T,T')^2}\right):
+          T,T'\in\mathcal D,\ T\ne T'\right\}\right).
+\]
+Let $\mathcal D(a)$ consist of the divisors of $a$ greater than one.
+
+\begin{thm}\label{main}
+If the blocks have size at most three, assume only \eqref{basic}.
+For general bounded block size assume in addition that, for a fixed
+$c>0$,
+\begin{equation}\label{bound}
+                   J\ge c\,a\Delta(\mathcal D(a)).
+\end{equation}
+For each power of two $D=2^d\ge2$, one can choose $d$ prescribed
+radicals $\sqrt w$ generating a degree-$D$ field $F$ and find
+$n=3D/2$ nonzero $y_j\in\OO_F$ such that all subset sums
+$S_I=\sum_{j\in I}y_j^2$ have only the prescribed representation in
+$\OO_\Omega$. Thus
+\[
+                 \ell_F(S_I)=\ell_\Omega(S_I)=|I|.
+\]
+The absolute traces of these sums are distinct. Every nonempty finite
+product of nonzero differences $S_I-S_{I'}$ is completely normal
+in $F/\Q$, meaning its relative conjugates form a basis over every
+intermediate field. Repetitions are allowed. Infinitely many distinct
+$F$ can be chosen for each $D$.
+
+Assuming the asymptotic matrix input of \cite[Section 1]{gram}, for
+all sufficiently large powers of two $D$ we can also take
+\[
+ n=\left\lfloor e^{-10^7}D^2/(2\log^2D)\right\rfloor,\qquad
+                  P(\OO_F)\gg D^2/\log^2D.
+\]
+\end{thm}
+
+For $a=bL$ the earlier result \cite{three} required $L/b\to\infty$.
+We now allow even $L/b\to1$. In \eqref{bound} it suffices that
+$J\ge c a^{5/3}$, since the three entries in the minimum have
+product $\operatorname{lcm}(T,T')^2\le a^2$. If $q$ is the largest
+prime of $a$, then $\Delta(\mathcal D(a))\le a/q$ as well. Indeed
+either one divisor omits $q$, or it cancels in the third entry.
+The new results concern the selection of fields. The quantitative
+matrix input and its asymptotic order are unchanged.
+
+\section{An obstruction to long runs}
+
+Write $U_t=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$
+and $\A_P X=PXP^\tr$. For odd positive integers $T_1,\ldots,T_m$
+and $s_0\in\frac12\Z$ let $P_j$ be an oriented basis matrix, with
+basis vectors as columns, of
+\[
+ \Lambda_j=\frac{1}{\sqrt{T_j}}
+ \{(r,h)^\tr\in\Z^2:r+s_0h\equiv0\bmod T_j\}.
+\]
+Use the inverse of two at odd moduli. Each lattice has area one,
+$\A_{P_j}$ is rational, and nonzero horizontal vectors have length
+at least $\sqrt{T_j}$. Translating the origin to an integer $k_0$
+amounts to applying $U_{-k_0}$ to every lattice and adding $k_0$
+to $s_0$.
+
+Fix $N\ge1$ and a positive integer $W$. Call $k\in W\Z$ admissible
+if there are symmetric positive semidefinite matrices
+$H,C_1,\ldots,C_m$ of totally real algebraic integers with
+\begin{equation}\label{dec}
+ 0<H_{22}\le N,\qquad H_{11}\le N,\qquad
+ X=\A_{U_k}H=\sum_{j=1}^m\A_{P_j}C_j .
+\end{equation}
+All inequalities, including positivity, hold at every embedding.
+The coefficient field can vary with the position. Changing an
+oriented basis by an integral unimodular matrix preserves the
+condition.
+
+\begin{thm}\label{runs}
+Fix $m,N,W$ and let $\min_j T_j\to\infty$, allowing $s_0$ to vary.
+If $m\le3$, there is a uniform bound on the lengths of consecutive
+admissible runs in $W\Z$ once the moduli are sufficiently large.
+For arbitrary fixed $m$, if runs have spans $K$ tending to infinity,
+then along a subsequence some two indices $j,l$ have
+\begin{equation}\label{necessary}
+       K^2=o\left(\min\left(T_j,T_l,
+                 \frac{T_j T_l}{\gcd(T_j,T_l)^2}\right)\right).
+\end{equation}
+More precisely, these two lattices have nonparallel vectors whose
+lengths after applying $U_{-t}$ tend uniformly to zero for all real
+$t$ between the endpoints of the run.
+\end{thm}
+
+The theorem controls runs, without asserting a rate of decay for
+the density of admissible positions. For intervals on which
+each lattice vector has a uniform lower bound on its \emph{maximum}
+length, the companion note \cite{compact} gives an effective density
+bound. The argument below also covers vectors staying short
+throughout the interval.
+
+\section{Simultaneous choice of origins}
+
+Assume that there are runs with span tending to infinity, indexed by
+$i$. Denote the real intervals by $I_i$ and pass to subsequences
+freely. For each lattice consider
+\[
+   \min_{0\ne v\in\Lambda_j}\ \max_{t\in I_i}\|U_{-t}v\| .
+\]
+Split the indices according as this quantity tends to zero or
+is bounded below by a positive constant. In the first group fix
+primitive minimizing vectors. Call them the short vectors.
+They are nonhorizontal. We count parallel short vectors as giving
+a single direction.
+
+\begin{lemma}\label{avoid}
+Suppose that on a real interval $I$ each nonzero vector of a
+unimodular plane lattice has maximum sheared length at least
+$0<\eta<1$. The set of times when the shortest length is below
+$\epsilon<\eta$ has measure at most $2\epsilon |I|/\eta$.
+\end{lemma}
+\begin{proof}
+For each primitive vector up to sign, the times with length below
+$\eta$ form a relative interval. These intervals are disjoint by
+the area bound. The closure of each nonempty interval contains a
+point of length $\eta$. If the portion below $\epsilon$ has length
+$l>0$, the affine vector function has speed at most $2\epsilon/l$.
+Reaching $\eta$ requires a further distance at least
+$(\eta-\epsilon)l/(2\epsilon)$. Sum over the disjoint intervals.
+\end{proof}
+
+Apply the lemma to the second group with a common $\eta$ and small
+$\epsilon$. Choose an origin in the middle half of $I_i$ where every
+lattice in this group has shortest length bounded below. Also avoid
+the intervals of radius $\sqrt K$ around $r/h$ for all short vectors
+proportional to $(r,h)^\tr$. Rounding to a multiple of $W$ costs
+only a bounded factor in the length estimates. The short directions
+now tend to the horizontal.
+
+In the second group use a shortest first vector of length $l$ and
+reduce the second vector along it. The second length is at most
+$\sqrt{l^{-2}+l^2/4}$ and at least $l$, so the bases are bounded.
+Pass to limits of determinant one.
+
+\begin{lemma}\label{horizontal}
+After further changes of origin in $W\Z$, basis changes and passage
+to subsequences, every limiting lattice of the second group has
+a nonzero horizontal vector. The origins still have distance tending
+to infinity from the endpoints, and the short directions still tend
+to the horizontal.
+\end{lemma}
+\begin{proof}
+First work on the limiting lattices. If one lacks a horizontal
+vector, the ratio of the two vertical coordinates of a basis is
+irrational. By the pigeonhole principle it has primitive vectors
+$(x,y)^\tr$ with $0<|y|\to0$. At times $t_n=x/y$ its shortest
+length tends to zero. Pass to a subsequence splitting all limiting
+lattices according as the shortest length at these times tends
+to zero or stays bounded below. Lattices already having horizontal
+vectors have a uniform lower bound at all times, by area and
+invariance of the primitive horizontal vector.
+
+For each lattice becoming short take a shortest vector at time
+$t_n$, of vertical coordinate $y_{j,n}\ne0$. Put
+$d_n=\min_j |y_{j,n}|\to0$. On $[t_n,t_n+1/d_n]$ every nonzero
+vector in every lattice has maximum length bounded below uniformly.
+Indeed each chosen vector changes its horizontal coordinate by at
+least one, and the same holds for its nonzero integer multiples.
+Independent vectors are already long at $t_n$ by area. The other
+lattices have the required bound at $t_n$.
+
+Apply Lemma~\ref{avoid} and round to a multiple of $W$ to make all
+bases bounded again. For an index realizing $d_n$, fixed along a
+subsequence, the chosen vector still has bounded length, and its
+vertical coordinate tends to zero. Its integer coordinates in the
+new bases are bounded. Thus its nonzero limit is horizontal.
+The previous horizontal vectors persist by the same argument.
+
+To realize this operation on the original sequence, first fix the
+$n$th time and the corresponding integral changes of basis. Take an
+original interval sufficiently late for the transformed basis
+errors to be less than $1/n$, the new origin to be at least $nW$
+from the endpoints, and the new short slopes to have absolute value
+at least $n$. This is possible for each fixed time. A diagonal
+choice gives the desired increase in the number of limiting
+lattices with horizontal vectors. Repeat at most $m$ times.
+\end{proof}
+
+Write $\mathcal J$ for the second group. Choose limiting bases
+starting with a positive primitive horizontal vector and make the
+corresponding fixed integral changes on the sequence. We have
+\begin{equation}\label{B}
+                 P_{j,i}\to B_j=
+             \begin{pmatrix}h_j&g_j\\0&1/h_j\end{pmatrix},
+           \qquad h_j>0,\quad j\in\mathcal J .
+\end{equation}
+The actual first columns have nonzero vertical coordinates for
+large $i$, since the nonzero horizontal lengths tend to infinity.
+
+\section{Finitely many conjugate spans}
+
+Each fixed positive multiple $k$ of $W$ is eventually admissible.
+In the first group start a basis with the short vector $v$.
+Then $(C_j)_{22}$ is the corresponding summand of \eqref{dec}
+paired twice with $(-v_2,v_1)$. Its conjugates are bounded by
+$O_{N,k}(\|v\|^2)=o(1)$, so this algebraic integer vanishes.
+Positivity makes the summand a multiple of $vv^\tr$. It is bounded
+at this $k$, and its $12$ and $22$ entries tend to zero since its
+direction tends to the horizontal. In particular $\mathcal J$ is
+nonempty, by taking the norm of $H_{22}$.
+
+For $j\in\mathcal J$ put
+\[
+ n_j(k)=\lfloor k/h_j^2\rfloor,\qquad C'_j=\A_{U_{-n_j(k)}} C_j.
+\]
+For every fixed $k$, at all sufficiently late indices $i$,
+the conjugates of
+\[
+                     Y=(H,(C'_j)_{j\in\mathcal J})
+\]
+are bounded independently of $k$. Indeed each original summand is
+bounded above by $X$ in positive semidefinite order, and
+\[
+ U_{-n_j(k)}P_{j,i}^{-1}U_k\ \longrightarrow\
+                    U_{k/h_j^2-n_j(k)}B_j^{-1}.
+\]
+The limiting matrices are uniformly bounded. The starting index
+may depend on $k$.
+
+Take the real span of the rows given by all conjugates of one
+chosen $Y$. There are only finitely many such spaces. Choose a
+maximal independent set of rows in a totally real normal closure.
+Under each automorphism all its maximal minors are multiplied by
+the same change-of-basis determinant. Thus their ratios are rational.
+For a nonzero ratio $a/b$ in lowest terms the two minors are
+divisible by $a,b$ respectively, by B\'ezout's identity. The norm
+bounds $|a|,|b|$ by the common bound for the conjugates of these
+minors. Normalizing on pivot columns now gives only finitely many
+rational bases.
+
+If linear forms have convergent coefficients and tend uniformly to
+zero on the conjugate rows of a fixed span, their limit vanishes on
+the whole span. Indeed, a nonzero pivot minor has a conjugate of
+absolute value at least one. Using those conjugated rows gives a
+uniformly bounded inverse on the pivot columns.
+
+Pass to a diagonal subsequence so that for each $k$ the space is
+eventually $V_k$. On $Y\in V_k$ set
+\[
+      X=\A_{U_k}H,\qquad G_j=\A_{B_j U_{n_j(k)}} C'_j .
+\]
+By \eqref{B} and the estimates for the short vectors, the preceding
+observation gives exact linear identities on $V_k$,
+\begin{equation}\label{moments}
+           X_{22}=\sum_{j\in\mathcal J}(G_j)_{22},\qquad
+           X_{12}=\sum_{j\in\mathcal J}(G_j)_{12}.
+\end{equation}
+Positivity is imposed only on actual witnesses and their conjugates.
+
+\section{Extending linear identities along a shear}
+
+\begin{lemma}\label{color}
+Color the positive multiples of $W$ with finitely many colors and
+put $n(k)=\lfloor k\alpha\rfloor$ coordinatewise for a fixed real
+vector $\alpha$. There is an infinite monochromatic set $\mathcal K$
+such that every real polynomial vanishing on $(k,n(k))$ for
+$k\in\mathcal K$ also vanishes on every line
+\[
+                  (k+t,n(k)+t\alpha),\quad t\in\R,\quad
+                  k\in\mathcal K .
+\]
+\end{lemma}
+\begin{proof}
+Restrict to multiples of a common multiple $W'$ of $W$ and the
+denominators of the rational coordinates. Their errors vanish
+identically and may be dropped. If no coordinates remain, use an
+infinite color class and the assertion for one-variable polynomials.
+
+In the remaining coordinates the errors $n(k)-k\alpha$ are the
+representatives in $(-1,0)^s$ of positive multiples of $-W'\alpha$.
+Every tail is dense locally in the closed additive group generated
+by this vector and $\Z^s$. Indeed the pigeonhole principle gives
+arbitrarily late positive returns approaching zero modulo $\Z^s$.
+These approximate every integer multiple by late positive multiples.
+
+The closed group is locally an affine plane. Take a vector subspace
+of maximal dimension in it. Its orthogonal complement meets the
+group in a discrete subgroup, since otherwise integer multiples of
+nonzero vectors tending to zero along a limiting direction would
+give a new line. Choose a relatively open patch inside the open box.
+The closed sets of tail limit points of the colors cover this patch,
+so one contains a nonempty relatively open subpatch. Keep that
+color with errors in this subpatch. Write a vanishing polynomial as
+$\sum k^j P_j(n-k\alpha)$. Divide by the highest power and take
+tail limits at each point of the subpatch. The top coefficient
+vanishes there, hence on all the chosen errors. Descend through
+the degrees. This proves the assertion since the error stays fixed
+along the displayed line.
+\end{proof}
+
+Use the spaces $V_k$ as colors with $\alpha_j=1/h_j^2$. Fix the
+resulting $\mathcal K$ and its common space $V$. Suppress $i$ in
+$D_j=P_{j,i}B_j^{-1}$. These matrices have determinant one and
+$(D_j)_{21}\ne0$. Let $\mathcal R_i$ be the real span of the
+matrices $vv^\tr$ from the short vectors. For all sufficiently
+large $i$, simultaneously for every $k\in\mathcal K$ and $Y\in V$,
+\begin{equation}\label{curve}
+ F(t)=\A_{U_t}X-\sum_{j\in\mathcal J}\A_{D_j U_t}G_j
+                           \ \in\mathcal R_i\qquad(t\in\R).
+\end{equation}
+
+To see the order of quantifiers, first take $t=0$, a basis of $V$
+and any linear functional annihilating $\mathcal R_i$. The result
+is a polynomial of degree at most two in $(k,n)$. Fix finitely many
+positions of $\mathcal K$ whose monomial evaluation vectors span all
+such evaluation vectors. For these positions, \eqref{dec} gives the
+required linear identities on all conjugate rows and thus on $V$,
+once $i$ is sufficiently large. They then hold on $\mathcal K$.
+Lemma~\ref{color} and $B_j U_{t/h_j^2}=U_t B_j$ give \eqref{curve}.
+For any fixed finite list of positions we can also take $i$ large
+enough for their actual witnesses to be present and $F(0)\succeq0$
+there. We have extended linear identities only.
+
+\section{One or two short directions}
+
+Put $p_r=(r,1)^\tr$, $n_r=(1,-r)$.
+
+\subsection*{At most one short direction}
+Here $F(t)\in\R p_r p_r^\tr$, with arbitrary $r$ if there are no
+short vectors. At an actual position set $f=X_{22}$,
+$f_j=(G_j)_{22}$ and write
+\[
+       q_j=e_2^\tr D_j,\quad a_j=n_rD_j,\quad
+       \nu_j=a_j e_1,\quad z_j=q_j e_1\ne0 .
+\]
+Compare the quadratic coefficient of $n_rF(t)n_r^\tr$ and the
+derivative at zero of $n_rF(t)e_2$, both identically zero. We get
+\[
+ \sum_j \nu_j^2 f_j=f,\qquad
+       \sum_j(\nu_j q_j+z_j a_j)G_j e_2=f.
+\]
+Since $\nu_j q_j-z_j a_j=e_2^\tr$ by determinant one,
+\eqref{moments} gives $\sum_j\nu_j q_jG_j e_2=f$. Completing the
+square yields
+\[
+ -F_{22}(0)=\sum_j(q_j-\nu_j e_2^\tr)G_j(q_j-\nu_j e_2^\tr)^\tr\ge0 .
+\]
+Positivity of $F(0)$ forces equality term by term. In particular
+\begin{equation}\label{linear}
+             z_j(G_j)_{12}+((D_j)_{22}-\nu_j)(G_j)_{22}=0 .
+\end{equation}
+This linear relation holds on every conjugate of the actual
+witness and hence on $V$. At a fixed $i$, the coefficients $D_j,\nu_j$
+are common, while
+\[
+ (G_j)_{12}=(C'_j)_{12}+(n_j(k)+g_j/h_j)(C'_j)_{22},\qquad
+ (G_j)_{22}=(C'_j)_{22}/h_j^2 .
+\]
+Select two fixed positions of $\mathcal K$ far enough apart to
+change every $n_j(k)$, then take $i$ large enough for both.
+Subtracting \eqref{linear} as identities on $V$ forces every
+$(C'_j)_{22}$ to vanish there. This contradicts \eqref{moments}
+and $f>0$. The argument allows any fixed number of bounded bases.
+
+\subsection*{Two distinct short directions and one bounded basis}
+Suppress the sole index and let $p_r,p_s$ be the two directions.
+By \eqref{moments}, $X_{22}=G_{22}=f>0$ and $X_{12}=G_{12}$.
+By \eqref{curve}, $n_r F(t)n_s^\tr=0$. With $u=t+X_{12}/f$ and
+$(\nu_l,\omega_l)=n_l D$ we get
+\[
+ (u-r)(u-s)+\det X/f^2
+ =(\nu_r u+\omega_r)(\nu_s u+\omega_s)+\nu_r\nu_s\det G/f^2 .
+\]
+Comparing quadratic coefficients gives $\nu_r\nu_s=1$. Also
+$\nu_r\omega_s-\nu_s\omega_r=r-s$. Comparing discriminants now
+gives $\det X=\det G$, hence $X=G$. The linear term and the
+determinant identity give $\omega_l/\nu_l=-l$ for $l=r,s$.
+Thus $D$ preserves both lines.
+
+At each actual position $DXD^\tr\preceq X$. If $X$ is positive
+definite, equality of determinants forces equality of matrices.
+Then $D$ is conjugate to a rotation and preserves a real line, so
+$D=\pm I$, impossible. If $X$ has rank one, its image is an
+invariant line with eigenvalue of absolute value at most one.
+Since $D$ has determinant one, two distinct real eigenlines and
+$D_{21}\ne0$, this must be its unique contracting line.
+At an embedding with $H_{22}\ge1$ the slope $k+H_{12}/H_{22}$
+differs from $k$ by at most $N$. Two fixed positions of the chosen
+color more than $2N$ apart cannot both give this line at the same
+large $i$. This excludes the second case.
+
+\subsection*{Conclusion of the run theorem}
+For $m\le3$ the cases are exhaustive since $\mathcal J$ is nonempty.
+In general, at least two nonparallel short vectors must occur.
+Fix their indices along a subsequence. Write the original vectors
+as $(r,h)^\tr/\sqrt T,(r',h')^\tr/\sqrt{T'}$. Parallelism is
+unchanged by the common shear. Across the full interval
+$|h|/\sqrt T, |h'|/\sqrt{T'}=o(1/K)$, so $K^2=o(T),o(T')$.
+Evaluating the determinant at any common time gives
+\[
+       0<\gcd(T,T')\le|rh'-r'h|=o(\sqrt{TT'}/K)
+\]
+by the two congruences with the same $s_0$. This proves
+\eqref{necessary} and Theorem~\ref{runs}.
+
+\section{The arithmetic decomposition}
+
+We first describe the setting allowing more general labels.
+One can simply take $K=\Omega$ and $B_0=\Q$ for Theorem~\ref{main}.
+As in \cite{descent}, allow a real multiquadratic $K$ and a totally
+real algebraic $B_0$ whose finite subfields are unramified at the
+odd primes used in $K$. Suppose that $\sqrt{wF_0}\in K$ with
+fixed squarefree $F_0$ and disjoint odd squarefree words $w$
+coprime to $F_0$. The block is precisely the support of $w$.
+
+Each prime $p$ of $w$ gives a sign change $\tau_p$ on $K$, acting
+trivially on $B_0$. Its fixed field is unramified at $p$ and
+a nonzero anti-invariant element has nonintegral half-integer
+valuation at every place over $p$, with $v_p(p)=1$. This follows
+by adjoining the other prime radicals first and then $\sqrt p$.
+Choose a main sign change $\tau$ and let $J$ be the product of
+all block primes with that change. Put $a=w/J$. In the fixed field
+of $\tau$ let $\mathcal G$ be the group generated by the other block
+changes. For each nontrivial character take the label
+\[
+                    T_\chi=\prod_{p\mid a,\ \chi(\tau_p)=-1}p .
+\]
+These are distinct and greater than one. Assume $2\le|\mathcal G|$
+is bounded, the minimum label tends to infinity and $J/a\to\infty$.
+For the set $\mathcal D$ of labels assume either $|\mathcal D|\le3$
+or $J\ge c a\Delta(\mathcal D)$. In $\Omega$ the labels are exactly
+$\mathcal D(a)$. This more general formulation allows products
+of primes that give the same sign change on the competing field.
+
+We recall the pair comparison from \cite[Section 3]{descent}.
+Use $W=1$ for the main theorem. In general let $W$ be a fixed
+odd squarefree factor coprime to the current block with
+$wW\equiv1\bmod4$ and $\sqrt{wW}\in K$. Set $S=1$ or $W$,
+$S'=W/S$, $z=\sqrt{wW}/S$, and write $z_+$ for its positive value.
+A column has type $S$ if each entry $v$ has $Sv^2$ integral.
+Take prescribed columns $V,Z$ of types $S,S'$ fixed by the
+block changes, with squared norms at most $N_1$ at all embeddings.
+Let $2s$ be an odd multiple of $W$ with
+\[
+                    0<s-z_+/2\le\epsilon\sqrt{J/a} .
+\]
+For any column $Y'$ in $B_0K$ of type $S$ with the same squared
+norm as $V+(s+z/2)Z$ put
+\[
+       U=(Y'+\tau Y')/2,\qquad A=(Y'-\tau Y')/z,\qquad R=U-sA .
+\]
+The local calculation gives types $aS,aS'$ for $R,A$, using
+invariance at $J$. Comparing both real signs of $z$ gives
+\[
+              z_+|\|A\|-\|Z\||\le2(1+\epsilon\sqrt{J/a})\sqrt{N_1}.
+\]
+The algebraic integer $aW(Z\cdot Z-A\cdot A)$ has all conjugates
+$O_{N_1,W}(\sqrt{a/J}+\epsilon)$ for $0<\epsilon\le1$.
+Fix $\epsilon$ sufficiently small before taking the block late.
+This integer vanishes. Comparing the two squared equations gives
+$\G(R,A)=\G(V,Z)$.
+
+Decompose under $\mathcal G$, with subscript zero for the constant
+component. Write $G_\chi=\G(R_\chi,A_\chi)$ and $D_1=W|\mathcal G|$.
+Averaging gives
+\[
+    H=D_1^2\big(\G(V,Z)-G_0\big)=D_1^2\sum_{\chi\ne0}G_\chi.
+\]
+The constant columns multiplied by $D_1$ are integral. At primes of
+$a$ the half-step denominator disappears by invariance, and the
+other denominators have been cleared. Thus $H$ is integral, positive
+semidefinite and has diagonals at most $D_1^2N_1$.
+If $H_{22}=0$ then $A=A_0$. Each nonconstant $R_\chi=U_\chi$
+is integral at the primes of $a$. The squared norm of $D_1R_\chi$
+divided by $T_\chi$ is integral by anti-invariance, and vanishes
+by the norm bound for late blocks.
+
+Otherwise write $s=s_0+k$ and for $T=T_\chi$ form, row by row,
+\[
+             (r,h)^\tr=D_1\sqrt T\,(R_\chi+kA_\chi,A_\chi)^\tr .
+\]
+One may temporarily adjoin $\sqrt T$. Both entries are integral
+by invariance at $a/T$ and the factor $\sqrt T$ at $T$.
+The quantity $r+s_0h=D_1\sqrt T\,U_\chi$ is divisible locally by
+each prime of $T$, since $U_\chi$ is integral and anti-invariant
+there. The coordinates in the basis $\sqrt T P_\chi$ are therefore
+algebraic integers, as seen using $(T,0)^\tr,(-s_0\bmod T,1)^\tr$.
+The sum of their outer products gives $C_\chi$ in \eqref{dec}.
+This necessary condition includes every competing row count and
+all prescribed row subsets simultaneously.
+
+\section{Transfer to lengths}
+
+At each level there are a fixed finite number of prescribed pairs.
+In order of nonincreasing $z_+$ assign increasing disjoint subintervals
+of the offset interval to them. The lengths and gaps can each be
+fixed positive fractions of $\epsilon\sqrt{J/a}$, with the first
+offset and each gap greater than $8WN_1$. Each subinterval has an
+allowed arithmetic progression of step $W$ and span comparable
+to $\sqrt{J/a}$. If every position of one such progression were
+admissible along infinitely many blocks, Theorem~\ref{runs} would
+give either an immediate contradiction for at most three labels,
+or $J/a=o(\Delta(\mathcal D))$, again impossible. We may pass to
+a subsequence with fixed label count. Each pair thus admits a
+choice restoring invariance, hence the types $S,S'$.
+
+For clarity we describe the remaining argument of
+\cite[Sections 7 and 8]{three}. For two pairs indexed by $\nu<\mu$
+write $a',h,g,l$ for the changes in $VV,ZV,VZ,ZZ$ products.
+Each has size at most $2N_1$ and becomes integral on multiplication
+by $W$. With $q=z_\mu/z_\nu\in\Q\cap(0,1]$ the anti-invariant part
+gives $h+qg+(s_\mu+qs_\nu)l=0$, so $l=0$ by taking norms.
+The invariant part gives $a'+(s_\mu-qs_\nu)g=0$. The offset gap
+implies $g=0$, then $h=a'=0$. This recovers all cross products.
+
+The input is an integer matrix with $D$ columns and distinct Gram
+matrices for all row subsets, each having only the prescribed
+representation over every totally real ring of integers. For the
+elementary count take $D/2$ diagonal blocks with rows $(1,0)$,
+$(0,1)$ and $(1,1)$. As proved in \cite{three}, single rows and
+pairs reduce to unit columns. For three rows the squared norms
+are two and the inner product is one. A nonzero totally real
+integer has mean squared conjugate at least one, with equality
+only for signed units $1,-1$. Hence both columns must be pairs of
+signed units overlapping once, since a single $\pm\sqrt2$ entry
+is incompatible with inner product one. On such a block any
+external column restricts up to signs to $(-x,-x,x)^\tr$, forcing
+$x=0$ by its squared norm bound two. On smaller blocks use full
+row rank. Thus the blocks have disjoint supports, and their
+subset Gram matrices determine the selection bits. The larger
+input is the separate assertion of \cite{gram}.
+
+Use an integral unimodular column change making every nonzero
+subset Gram difference strictly of one sign entrywise. Take a
+first column $v$ of first coordinate one avoiding the finitely
+many difference quadrics, then columns $Mv+e_j$, $j\ge2$, for
+large $M$. Label the columns by binary strings of length $d$ and
+merge one bit at a time, first bounding all prescribed columns
+before choosing each new block. In reverse, any scalar competitor
+recovers the entire leaf Gram matrix. Its uniqueness and forward
+recombination give scalar uniqueness. The independent supports give
+degree $D$. All path coefficients in the radical basis are
+nonnegative and the path taking the second column throughout has
+all coefficients positive. Thus the coordinates of each nonzero
+difference have strictly one sign. Its constant coordinate
+separates traces. The sign property persists under products, and
+each character of a subgroup extends to the full group, so each
+relative character projection retains a nonempty set of basis
+terms. This proves complete normality. Avoiding finitely many
+previous ramified supports proves infinitude and completes the
+proof of Theorem~\ref{main}.
+
+In the general setting one may prescribe a finite-index subfield
+$K_*$ of $K$. Use $W=1$ on an infinite compatible subsequence with
+$w\equiv1\bmod4$ and $\sqrt w\in K_*$. Otherwise fix a common
+residue class modulo four and a common character of $\sqrt{wF_0}$
+on $\operatorname{Gal}(K/K_*)$. Use one earlier word for $W$,
+so $\sqrt{wW}\in K_*$ for each later choice. Use $D/2$ columns
+with copies at the odd-parity leaves as in \cite{three}, assigning
+types according to the parity of remaining bits. The recovered Gram
+matrix makes the squared norm of each copy minus its original zero,
+so the copies too are integral. With competitors in $\OO_{B_0K}$,
+this gives $3D/4$ rows for $D\ge4$ or the asymptotic count with
+$D/2$ in place of $D$.
+
+\section{Two independent short directions can persist}
+
+We exhibit the limit of the argument forcing all short vectors
+to be parallel. Here the main label may be composite. Fix
+$0<\delta<1/4$. Choose arbitrarily large $x$ for which $[x,2x]$
+contains distinct odd primes $A,B,C$. Such dyadic intervals exist
+since otherwise the sum of reciprocal primes would converge,
+contradicting the finite Euler product bound for the harmonic sums.
+
+Put $a=ABC$, $K=x^{1-\delta}$ and take a power of two
+$h\asymp x^{\delta/2}$. Let $m$ be a nearest integer to $A/h$
+and $r=hm-A$. Choose an odd half-integer $s_0$ in $[aK,aK+a]$
+by the congruences
+\[
+                 s_0\equiv-m\bmod AC,\qquad s_0\equiv-r/h\bmod B .
+\]
+Then $(r,h)^\tr,(m,1)^\tr$ satisfy the lattice congruences for
+$AB,AC$ respectively and have determinant $-A$. After normalization
+by the respective square roots their sheared lengths are
+$O_{c_1}(x^{-\delta/2})$ for all $|k|\le c_1 K$ with fixed $c_1$.
+Here $\Delta(\mathcal D(a))\asymp x^2\asymp a^{2/3}$.
+
+We can put the arithmetic center within this window. Choose an
+odd squarefree $J$ coprime to $a$ with
+\[
+                 4s_0^2/a<J<4(s_0+K)^2/a,\qquad J\equiv a\bmod4 .
+\]
+Then $J\asymp aK^2\asymp a^{5/3-2\delta/3}$. To avoid the product
+$P$ of previously used odd primes, impose $J\equiv1\bmod P$ and
+take $x$ sufficiently large after fixing $P$. Write $Y$ for the
+left endpoint and $H$ for the length. We have
+$Y\asymp x^{5-2\delta}$, $H\asymp x^{2-2\delta}$ and
+$Y^{1/3}=o(H)$. Of the $H/(4P)+O(1)$ candidates, multiples of
+$A,B,C$ cost $o_P(H)$. Squares of primes up to $Y^{1/3}$ coprime
+to $4P$ cost at most
+\[
+              \frac H{4P}\sum_{n\ge2}n^{-2}+O(Y^{1/3}).
+\]
+Larger square divisors give $J=d^2 l$ with $l\ll Y^{1/3}$.
+Counting $d$ for each $l$ costs $O(1+H/\sqrt{lY})$, in total
+$o(H)$. This proves the choice. Use the field generated separately
+by the radicals of the four labels in each disjoint block, keeping
+the primes of $J$ together.
+
+Consequently the exponent $5/3$ cannot be lowered uniformly by
+the parallelism test alone in this setting. The construction gives
+no additional representation and does not establish an optimal
+growth exponent for the transfer. Four finite examples in
+\cite{geometry} have prime $J$ as well. In the largest, both
+normalized lengths are less than $3/4$ on an interval containing
+$119\,537\,665$ integer positions, as checked at its two endpoints
+by convexity. The infinite construction above only requires
+squarefree $J$. Removing \eqref{bound} for larger blocks and
+extending the transfer to arbitrary infinite real multiquadratic
+fields remain open.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}, Section 1.
+\bibitem{descent} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-gram-descent-v1/infinite-multiquadratic/papers/mq-gram-descent/mq-gram-descent.pdf}{\emph{Gram descent and quadratic congruences for sums of squares in multiquadratic fields}}.
+\bibitem{three} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-labels-v1/infinite-multiquadratic/papers/mq-three-labels/mq-three-labels.pdf}{\emph{Four shifts and integral sums of squares along prescribed three-prime directions}}.
+\bibitem{compact} Accompanying note,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-lattices-v1/infinite-multiquadratic/research/open-directions/mq-compact-count.md}{\emph{Counting admissible positions for finitely many binary lattices}}.
+\bibitem{geometry} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-lattices-v1/infinite-multiquadratic/verification/mq-three-lattices/geometry.json}{prime certificates and geometric examples} and
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-lattices-v1/infinite-multiquadratic/verification/mq-three-lattices/geometry.py}{verification code}.
+\end{thebibliography}
+\endgroup
+\end{document}

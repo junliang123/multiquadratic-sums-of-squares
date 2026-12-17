@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Descent by even products for unique sums of squares}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\om}{\Omega}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.18}
+\raggedbottom
+\title[Descent by even products]{Descent by even products for unique sums of squares}
+\date{16 December 2026}
+\thanks{AI-assisted research supplement. Independent review is invited.}
+\begin{document}
+\begin{abstract}
+We give a descent argument for unique sums of squares when an infinite
+multiquadratic field contains pairwise products of prime radicals.
+The roots lie in one subfield of prescribed degree, while uniqueness
+holds in the compositum of all real quadratic fields. Products of
+differences of subset sums are completely normal. For subfields of
+finite index in this compositum we also bound the sizes of the
+conjugates in terms of the degree.
+\end{abstract}
+\maketitle
+\section{Statement}
+Let $\om=\Q(\sqrt p:p\ \text{prime})$. Write $\OO_L$ for the ring
+of integers of an algebraic field $L$. Equivalence of square
+representations allows permutations, individual signs and zero terms.
+A completely normal element of a finite Galois extension $F/\Q$ is
+one whose conjugates over $E$ form an $E$-basis of $F$ for every
+intermediate field $E$. We make no assertion about integral bases.
+
+\begin{thm}\label{main}
+Let $K\subseteq\om$. Suppose there are infinitely many distinct
+primes $p_i$ with $\sqrt{p_i p_j}\in K$ for all $i,j$. For each
+sufficiently large power of two $D$ there exist infinitely many
+subfields $F\subseteq K$ of degree $D$ with the following property.
+There are $n\gg D^2/(\log D)^2$ elements $y_i\in\OO_F$ such that,
+writing $S_I=\sum_{i\in I} y_i^2$ for $I\subseteq[n]$,
+\begin{enumerate}
+\item each $S_I$ has exactly the indicated representation up to
+equivalence over $\OO_\om$, so its length there is $|I|$,
+\item every nonempty product of differences $S_I-S_J$ with $I\ne J$
+is completely normal in $F/\Q$, allowing repetitions.
+\end{enumerate}
+The implied constant is absolute.
+\end{thm}
+
+Taking $J=\varnothing$ gives $[\Q(S_I):\Q]=D$ for $I\ne\varnothing$.
+The subset sums have pairwise different traces. In particular the
+Pythagoras number of $\OO_F$ is at least $n$.
+An example is $K=\Q(\sqrt{pq}:p,q\ \text{distinct primes})$,
+the fixed field of the simultaneous sign change on every prime radical.
+It contains no individual prime radical. Every $K$ of finite index in
+$\om$ satisfies the hypothesis, since the restrictions of the prime
+characters to the finite group $\operatorname{Gal}(\om/K)$ take only
+finitely many values.
+
+We use the following result of the companion research draft
+\cite[Theorem 2]{mainpaper}. For every sufficiently large $m$ there are
+$n\gg m^2/(\log m)^2$ nonzero rows of width $m$ with entries
+in $\{0,1,-1\}$, distinct up to sign, whose Gram representation is
+unique over all totally real algebraic integers, with no restriction
+on the number of rows. We can take
+$n=\lfloor e^{-10^7}m^2/(2(\log m)^2)\rfloor$. This is the only
+research input to the argument below.
+
+\section{Making all differences have one sign}
+Let $G_I$ be the Gram of a subset of these rows. Every such
+representation is unique by adding back the omitted rows and cancelling
+the same multiset on both sides. The $G_I$ are pairwise distinct.
+
+\begin{lemma}\label{positive}
+There exists $P\in\mathrm{GL}_m(\Z)$ such that for every $I\ne J$
+the entries of $P^{\mathsf T}(G_I-G_J)P$ are either all strictly
+positive or all strictly negative. We can take
+$\log(2+\max_{i,j}|P_{ij}|)=O(n)$.
+\end{lemma}
+\begin{proof}
+For every difference $B=G_I-G_J$, the polynomial $v^{\mathsf T}Bv$
+is nonzero even after imposing $v_1=1$, by homogeneity. The product
+over the distinct pairs of subsets has degree at most $2\cdot4^n$.
+By the univariate root bound applied successively to each variable,
+some $v=(1,v_2,\ldots,v_m)^{\mathsf T}$ with all entries in
+$[1,2\cdot4^n+1]\cap\Z$ makes every factor nonzero.
+
+Take $P$ with columns $v,Mv+e_2,\ldots,Mv+e_m$.
+It is unimodular by subtraction of multiples of the first column.
+Let $B_0=mn\max_i|v_i|$ and take $M=4B_0+4$. All entries of $B$
+and $Bv$ have absolute value at most $B_0$. With $a=v^{\mathsf T}Bv$
+a nonzero integer, the mixed entries are $Ma$ up to error $B_0$,
+and the remaining block has entries $M^2a$ up to error
+$(2M+1)B_0$. This proves both assertions since $\log m=O(n)$.
+\end{proof}
+
+\section{Specialization with several groups of primes}
+Fix $b$ fresh odd primes $p_1,\ldots,p_b$ to be selected successively,
+partitioned into $h$ nonempty groups of sizes at least two. In each
+group choose a distinct auxiliary odd prime $r$ outside the list,
+with all primes in this group congruent to $r$ modulo four. Write
+$r(i)$ for the auxiliary prime of the group of $p_i$. Assume
+$\sqrt{r(i)p_i}\in K$. We will use
+\[
+ D=2^b,\qquad m=2^{b-h},\qquad
+ F=\Q(\sqrt{r(i)p_i}:1\le i\le b)\subseteq K .
+\]
+Each $p_i$ occurs in just one of these radicands, so the degree is $D$.
+
+Take the rows after multiplication by $P$ in Lemma~\ref{positive}.
+Index $D$ columns by subsets $B\subseteq[b]$. Place the $m$ columns
+in the positions $B$ meeting each group in an even number of indices,
+and set the other columns to zero. Multiplication by $P$ is invertible
+over the integers. Padding preserves uniqueness since a zero diagonal
+entry forces a zero column.
+
+At stage $i$, pair columns indexed by sets differing at $i$ among
+the remaining indices. Write $U_j,V_j$ for a pair, with $V_j$ the
+column using $i$. Replace them by $U_j+t_jV_j$, where
+\[
+ t_j=\frac{\sqrt{p_i}+\sqrt r}{2}+c_j\sqrt r,\quad
+ c_j=\left\lfloor\frac{\sqrt{p_i}}{2\sqrt r}\right\rfloor+l_j,
+ \qquad r=r(i).
+\]
+Here $l_j$ are nonnegative integers. Let $H\ge1$ bound all squared column
+norms at all real places, for every subset before this stage.
+Index $j$ from zero, take $l_j=j(\lceil2H\rceil+1)$ and put
+$M_0=1+(\max_j l_j+1)\sqrt r$. Require
+\[
+                         s=\sqrt{p_i}>8HM_0 .                 \tag{1}
+\]
+
+\subsection*{Why this substitution preserves representations}
+Take $B_0'$ to be the field generated by the prime radicals other
+than $\sqrt{p_i}$. With $\theta=(\sqrt{p_i}+\sqrt r)/2$ we have
+$\OO_\om=\OO_{B_0'}\oplus\theta\OO_{B_0'}$. Indeed over finite
+layers of $B_0'$ containing $\sqrt r$, the polynomial
+$X^2-\sqrt r X+(r-p_i)/4$ is integral and its discriminant generates
+the squarefree ideal $(p_i)$ by unramifiedness at $p_i$. The index-discriminant formula and passage to the union
+give the assertion.
+
+In the two extensions of a real place, label as small the one where
+$\sqrt{p_i}$ and $\sqrt r$ have opposite signs. There
+$1+|t_j|\le M_0$ and the gap between branches has absolute value $s$.
+Every representation of the input over $\OO_\om$ has entries in
+$\OO_{B_0'}$. In fact the coefficient of $\theta$ is integral and has
+all conjugates bounded by $2\sqrt H/s<1$ by subtraction of the two
+branch values. The displayed rows themselves use only earlier primes
+and the auxiliaries.
+
+
+Conversely take a representation of the output with the same Gram.
+Each column decomposes uniquely as $U'_j+t_j V'_j$ over $\OO_{B_0'}$.
+Use $\Delta$ for a primed inner product minus its unprimed counterpart.
+At every place the two output norms for each column, on the small
+and large branches respectively, are at most $\sqrt H M_0$ and
+$\sqrt H(s+M_0)$. This applies to both representations by the common
+Gram. Subtract the branches of each column and take the inner product
+of these differences for columns $j,k$. The same-branch inner products
+cancel under $\Delta$, and the two cross terms give
+\[
+ |\Delta\langle V_j,V_k\rangle|
+ \le \frac{4HM_0(s+M_0)}{s^2}<1 .
+\]
+The gap has the same sign for all columns at a fixed place. Hence
+$\Delta\langle V_j,V_k\rangle=0$ by integrality.
+
+What remains of the Gram identity is
+\[
+ u+t_j v+t_k w=0,\qquad
+ (u,v,w)=\Delta\big(\langle U_j,U_k\rangle,
+ \langle V_j,U_k\rangle,\langle U_j,V_k\rangle\big).
+\]
+It gives $v+w=0$ and $u+(c_j-c_k)\sqrt r\,v=0$.
+On the diagonal $v=w$, so both vanish and $u=0$. This recovers the
+norms of all $U'_j$, whence $|u|\le2H$ everywhere. For $j\ne k$,
+the shifts differ by more than $2H$, giving $|v|<1$ everywhere and
+thus $v=w=u=0$. This recovers the entire input Gram at any row count.
+The conversion commutes with signs, zero rows and permutations.
+Induction proves uniqueness for every subset after all stages.
+
+\subsection*{Descent and complete normality}
+A column initially indexed by $B$ contributes with multiplier
+$T_B=\prod_{i\in B}t_{j(i,B)}$, using the stage-$i$ shift on its
+path through the successive pairs. Write
+$\beta_A=\prod_{i\in A}\sqrt{r(i)p_i}$ for $A\subseteq[b]$.
+For an active $B$, expand $T_B$ by choosing the $\sqrt{p_i}$ terms
+exactly for $i\in A\subseteq B$. In each group, the count of remaining
+$\sqrt r$ factors has the same parity as the count of chosen indices.
+Consequently the term is a positive rational multiple of $\beta_A$.
+The final entries $y_i$ thus lie in $F$, and are integral by construction.
+
+Products satisfy $\beta_A\beta_{A'}\in\Q_{>0}\beta_{A\triangle A'}$.
+In particular $T_BT_C$ contains every coordinate indexed by a subset
+of $B\cup C$ with a positive coefficient, by splitting this subset
+between $B$ and $C$. There are active $B,C$ with $B\cup C=[b]$.
+In an even group take the whole group and the empty set. In an odd
+group take all but the first index and the first two indices.
+It follows from Lemma~\ref{positive} that
+\[
+ S_I-S_J=T^{\mathsf T}P^{\mathsf T}(G_I-G_J)PT
+\]
+has every radical coefficient strictly of the same sign for $I\ne J$.
+Here $T$ lists only active multipliers. This property persists under
+any nonempty product. The constant coordinates give distinct traces. Each nontrivial
+automorphism changes some signs and fixes the constant coordinate,
+so the absolute value strictly decreases from the identity embedding.
+
+Let $x$ be such a product and $A_0=\operatorname{Gal}(F/E)$.
+Each character $\chi$ of $A_0$ extends to $\operatorname{Gal}(F/\Q)$
+by linear algebra over $\mathbb F_2$. Thus the projection
+$|A_0|^{-1}\sum_{\sigma\in A_0}\chi(\sigma)\sigma(x)$ is a nonempty
+sum of distinct radical terms with nonzero rational coefficients.
+These projections are nonzero and lie in distinct eigenspaces over
+$E$. Their $E$-linear independence proves complete normality.
+
+To finish Theorem~\ref{main}, take a single infinite residue class
+modulo four among the given primes, use one as the auxiliary and
+choose the others in turn satisfying (1). Now $m=D/2$.
+Varying the last prime gives infinitely many distinct square-class
+spaces and hence distinct fields.
+
+\subsection*{Optional strengthening}
+One can make the roots themselves completely normal as well.
+Applying Lemma~\ref{positive} to individual rows shows that, after
+row signs, all transformed entries are positive. The $y_i$ therefore
+have nonnegative rational coordinates with nonempty support. For each
+$j$ take a Pell unit $a_j+b_j\sqrt{r(j)p_j}$ with positive integral
+coefficients and norm one. Their product $\epsilon$ is a unit with
+strictly positive coordinates throughout. Replace $y_i$ by
+$\epsilon y_i$. Scaling by the unit is a bijection on representations
+of the corresponding sums. The roots and all differences now have
+full support with one sign, also after arbitrary products.
+The size estimate below concerns the original construction.
+
+\section{A size estimate for fields of finite index}
+\begin{cor}
+If $[\om:K]<\infty$, then for every sufficiently large $D=2^b$
+one can choose a field $F\subseteq K$ of degree $D$ satisfying both
+conclusions of Theorem~\ref{main} with $n\gg_K D^2/(\log D)^2$ and
+\[
+ \log\left(2+\max_{\sigma,I}|\sigma(S_I)|\right)
+ \ll_K \frac{D^{2+\log_2 5}}{(\log D)^2}.
+\]
+The same upper bound applies with the maximum replaced by the largest
+absolute value of any conjugate of any root, or by the largest prime used.
+\end{cor}
+\begin{proof}
+Color the odd primes by their class modulo four and by the restriction
+of their sign character to $\operatorname{Gal}(\om/K)$. There are at
+most $R=2[\om:K]$ colors. Fix one auxiliary prime in each nonempty
+color. Within a color the required pair radicals belong to $K$.
+
+Take $b>2R$. Before choosing the groups, use
+$H_0=\exp(C D^2/(\log D)^2)$ as a simultaneous bound on initial squared
+column norms for $m=2^{b-h}$, $1\le h\le R$. This follows from
+Lemma~\ref{positive} and our specified $n$ since the norms squared
+are at most $nm^2\max|P_{ij}|^2$. For any group and step the bound
+$H$ gives $M_0\le C_1 DH$ with a constant depending only on the
+auxiliaries. Select $b+R$ candidate primes. At step $j$, put
+\[
+ X_j=\left\lceil(C_2 D H_{j-1}^{\,2})^2\right\rceil,\quad
+ X_j<p<2X_j,\qquad H_j=C_3 D^2 H_{j-1}^{\,5}.
+\]
+Fix the constants before selecting primes. Take $C_2>8C_1$ exceeding
+all auxiliary primes and
+$C_3\ge 2+(\sqrt{2(C_2^2+1)}+C_1)^2$. Then $H_j$ bounds
+$H_{j-1}(\sqrt p+M_0)^2$ for every candidate and $H_j\ge2H_{j-1}$,
+so the intervals are disjoint. Bertrand's postulate supplies a prime
+in each interval, satisfying (1).
+
+Discard colors occurring only once among the candidates. At least
+$b$ primes remain. While more than $b$ remain, some color occurs at
+least three times since $b>2R$. Remove one prime of such a color.
+Use the final $b$ primes in their original order, taking the colors
+as groups. At a skipped step the bound $H_j$ only increases. Thus
+every actual substitution is valid with the predetermined bounds,
+and $m\ge D/2^R$ gives the stated order of $n$. Finally
+\[
+ \log H_{b+R}\le 5^{b+R}\big(\log H_0+O_K(\log D)\big).
+\]
+This bounds the logarithmic size of the final squared column norms
+and suffices for the primes and roots as well.
+\end{proof}
+
+For comparison, the $2^n$ distinct nonnegative integral traces force
+$\max_{\sigma,I}|\sigma(S_I)|\ge(2^n-1)/D$.
+The upper estimate leaves a gap and only asserts existence of one
+suitable field at each degree. The proof does not cover arbitrary
+infinite subfields of $\om$.
+
+\begin{thebibliography}{1}
+\bibitem{mainpaper}
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/papers/mq-exact-length/mq-exact-length.pdf}{\emph{Unique sums of squares and normal elements in real multiquadratic fields}},
+companion research draft, version mq-exact-length-v1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,522 @@
+{
+  "status": "PASS",
+  "script_sha256": "2d51b6dd8f90020b0cd340e9cdb66549ab4b5b618b0194eacc426529571ba4d0",
+  "scope": "Exact finite CRT counts, weighted projected bases, nearest-plane and dual certificates, with independent integer PSD and PD searches. No test of all totally real fields, asymptotics or representation lifting.",
+  "crt": [
+    {
+      "L": 15,
+      "X": 6,
+      "sign_classes": 1098,
+      "nontrivial_content": 75,
+      "sum_of_roots": 1170,
+      "positions": 15
+    },
+    {
+      "L": 35,
+      "X": 6,
+      "sign_classes": 1098,
+      "nontrivial_content": 13,
+      "sum_of_roots": 1132,
+      "positions": 35
+    },
+    {
+      "L": 105,
+      "X": 6,
+      "sign_classes": 1098,
+      "nontrivial_content": 75,
+      "sum_of_roots": 1282,
+      "positions": 105
+    },
+    {
+      "L": 107,
+      "X": 6,
+      "sign_classes": 1098,
+      "nontrivial_content": 0,
+      "sum_of_roots": 1208,
+      "positions": 107
+    }
+  ],
+  "bases": 1677,
+  "residue_size_pairs": 9972,
+  "branches": {
+    "exception": 2354,
+    "primitive_rank_one": 246,
+    "nearest": 2010,
+    "nonzero_discriminant": 4626,
+    "proper_content": 206,
+    "large_rank_one": 530
+  },
+  "models": [
+    {
+      "L": 9,
+      "factors": [
+        3,
+        3
+      ],
+      "residue_classes": 9,
+      "rows": [
+        {
+          "M": 1,
+          "integer_psd": 9,
+          "integer_pd": 0,
+          "rational_obstructions": 1,
+          "branches": {
+            "exception": 9
+          }
+        },
+        {
+          "M": 2,
+          "integer_psd": 9,
+          "integer_pd": 4,
+          "rational_obstructions": 1,
+          "branches": {
+            "exception": 9
+          }
+        },
+        {
+          "M": 3,
+          "integer_psd": 9,
+          "integer_pd": 8,
+          "rational_obstructions": 0,
+          "branches": {
+            "exception": 9
+          }
+        },
+        {
+          "M": 9,
+          "integer_psd": 9,
+          "integer_pd": 9,
+          "rational_obstructions": 0,
+          "branches": {
+            "primitive_rank_one": 3,
+            "nearest": 6
+          }
+        }
+      ]
+    },
+    {
+      "L": 27,
+      "factors": [
+        3,
+        3,
+        3
+      ],
+      "residue_classes": 27,
+      "rows": [
+        {
+          "M": 1,
+          "integer_psd": 9,
+          "integer_pd": 0,
+          "rational_obstructions": 7,
+          "branches": {
+            "exception": 27
+          }
+        },
+        {
+          "M": 3,
+          "integer_psd": 27,
+          "integer_pd": 18,
+          "rational_obstructions": 1,
+          "branches": {
+            "exception": 27
+          }
+        },
+        {
+          "M": 4,
+          "integer_psd": 27,
+          "integer_pd": 22,
+          "rational_obstructions": 1,
+          "branches": {
+            "primitive_rank_one": 7,
+            "nonzero_discriminant": 14,
+            "proper_content": 6
+          }
+        },
+        {
+          "M": 5,
+          "integer_psd": 27,
+          "integer_pd": 22,
+          "rational_obstructions": 1,
+          "branches": {
+            "primitive_rank_one": 7,
+            "nonzero_discriminant": 14,
+            "proper_content": 6
+          }
+        },
+        {
+          "M": 16,
+          "integer_psd": 27,
+          "integer_pd": 26,
+          "rational_obstructions": 0,
+          "branches": {
+            "primitive_rank_one": 3,
+            "nearest": 22,
+            "proper_content": 2
+          }
+        }
+      ]
+    },
+    {
+      "L": 45,
+      "factors": [
+        3,
+        3,
+        5
+      ],
+      "residue_classes": 45,
+      "rows": [
+        {
+          "M": 1,
+          "integer_psd": 9,
+          "integer_pd": 0,
+          "rational_obstructions": 8,
+          "branches": {
+            "exception": 45
+          }
+        },
+        {
+          "M": 3,
+          "integer_psd": 17,
+          "integer_pd": 8,
+          "rational_obstructions": 3,
+          "branches": {
+            "exception": 45
+          }
+        },
+        {
+          "M": 4,
+          "integer_psd": 29,
+          "integer_pd": 16,
+          "rational_obstructions": 3,
+          "branches": {
+            "primitive_rank_one": 7,
+            "nonzero_discriminant": 18,
+            "large_rank_one": 14,
+            "proper_content": 6
+          }
+        },
+        {
+          "M": 6,
+          "integer_psd": 45,
+          "integer_pd": 36,
+          "rational_obstructions": 1,
+          "branches": {
+            "primitive_rank_one": 7,
+            "nonzero_discriminant": 18,
+            "large_rank_one": 6,
+            "proper_content": 14
+          }
+        },
+        {
+          "M": 21,
+          "integer_psd": 45,
+          "integer_pd": 44,
+          "rational_obstructions": 0,
+          "branches": {
+            "primitive_rank_one": 3,
+            "nearest": 40,
+            "proper_content": 2
+          }
+        }
+      ]
+    },
+    {
+      "L": 105,
+      "factors": [
+        3,
+        5,
+        7
+      ],
+      "residue_classes": 105,
+      "rows": [
+        {
+          "M": 1,
+          "integer_psd": 3,
+          "integer_pd": 0,
+          "rational_obstructions": 17,
+          "branches": {
+            "exception": 105
+          }
+        },
+        {
+          "M": 2,
+          "integer_psd": 3,
+          "integer_pd": 0,
+          "rational_obstructions": 11,
+          "branches": {
+            "exception": 105
+          }
+        },
+        {
+          "M": 4,
+          "integer_psd": 31,
+          "integer_pd": 18,
+          "rational_obstructions": 7,
+          "branches": {
+            "primitive_rank_one": 7,
+            "large_rank_one": 40,
+            "nonzero_discriminant": 52,
+            "proper_content": 6
+          }
+        },
+        {
+          "M": 5,
+          "integer_psd": 63,
+          "integer_pd": 38,
+          "rational_obstructions": 4,
+          "branches": {
+            "primitive_rank_one": 7,
+            "large_rank_one": 28,
+            "nonzero_discriminant": 52,
+            "proper_content": 18
+          }
+        },
+        {
+          "M": 10,
+          "integer_psd": 105,
+          "integer_pd": 86,
+          "rational_obstructions": 3,
+          "branches": {
+            "primitive_rank_one": 11,
+            "nonzero_discriminant": 52,
+            "proper_content": 34,
+            "large_rank_one": 8
+          }
+        },
+        {
+          "M": 31,
+          "integer_psd": 105,
+          "integer_pd": 102,
+          "rational_obstructions": 0,
+          "branches": {
+            "primitive_rank_one": 7,
+            "nearest": 88,
+            "proper_content": 10
+          }
+        }
+      ]
+    },
+    {
+      "L": 225,
+      "factors": [
+        3,
+        3,
+        5,
+        5
+      ],
+      "residue_classes": 225,
+      "rows": [
+        {
+          "M": 1,
+          "integer_psd": 45,
+          "integer_pd": 0,
+          "rational_obstructions": 37,
+          "branches": {
+            "exception": 225
+          }
+        },
+        {
+          "M": 3,
+          "integer_psd": 45,
+          "integer_pd": 0,
+          "rational_obstructions": 13,
+          "branches": {
+            "exception": 225
+          }
+        },
+        {
+          "M": 6,
+          "integer_psd": 167,
+          "integer_pd": 86,
+          "rational_obstructions": 8,
+          "branches": {
+            "primitive_rank_one": 7,
+            "large_rank_one": 66,
+            "nonzero_discriminant": 134,
+            "proper_content": 18
+          }
+        },
+        {
+          "M": 7,
+          "integer_psd": 171,
+          "integer_pd": 98,
+          "rational_obstructions": 7,
+          "branches": {
+            "primitive_rank_one": 7,
+            "large_rank_one": 66,
+            "nonzero_discriminant": 134,
+            "proper_content": 18
+          }
+        },
+        {
+          "M": 15,
+          "integer_psd": 225,
+          "integer_pd": 202,
+          "rational_obstructions": 3,
+          "branches": {
+            "primitive_rank_one": 11,
+            "large_rank_one": 38,
+            "nonzero_discriminant": 112,
+            "proper_content": 42,
+            "nearest": 22
+          }
+        },
+        {
+          "M": 45,
+          "integer_psd": 225,
+          "integer_pd": 220,
+          "rational_obstructions": 1,
+          "branches": {
+            "primitive_rank_one": 9,
+            "nearest": 192,
+            "proper_content": 24
+          }
+        }
+      ]
+    },
+    {
+      "L": 257,
+      "factors": [
+        257
+      ],
+      "residue_classes": 257,
+      "rows": [
+        {
+          "M": 1,
+          "integer_psd": 5,
+          "integer_pd": 2,
+          "rational_obstructions": 79,
+          "branches": {
+            "exception": 257
+          }
+        },
+        {
+          "M": 3,
+          "integer_psd": 37,
+          "integer_pd": 34,
+          "rational_obstructions": 27,
+          "branches": {
+            "exception": 257
+          }
+        },
+        {
+          "M": 6,
+          "integer_psd": 189,
+          "integer_pd": 182,
+          "rational_obstructions": 11,
+          "branches": {
+            "primitive_rank_one": 7,
+            "large_rank_one": 28,
+            "nonzero_discriminant": 222
+          }
+        },
+        {
+          "M": 7,
+          "integer_psd": 209,
+          "integer_pd": 202,
+          "rational_obstructions": 11,
+          "branches": {
+            "primitive_rank_one": 7,
+            "large_rank_one": 28,
+            "nonzero_discriminant": 222
+          }
+        },
+        {
+          "M": 16,
+          "integer_psd": 257,
+          "integer_pd": 246,
+          "rational_obstructions": 5,
+          "branches": {
+            "primitive_rank_one": 23,
+            "large_rank_one": 8,
+            "nonzero_discriminant": 194,
+            "nearest": 32
+          }
+        },
+        {
+          "M": 49,
+          "integer_psd": 257,
+          "integer_pd": 254,
+          "rational_obstructions": 1,
+          "branches": {
+            "primitive_rank_one": 11,
+            "nearest": 246
+          }
+        }
+      ]
+    },
+    {
+      "L": 1009,
+      "factors": [
+        1009
+      ],
+      "residue_classes": 1009,
+      "rows": [
+        {
+          "M": 1,
+          "integer_psd": 5,
+          "integer_pd": 2,
+          "rational_obstructions": 307,
+          "branches": {
+            "exception": 1009
+          }
+        },
+        {
+          "M": 5,
+          "integer_psd": 209,
+          "integer_pd": 202,
+          "rational_obstructions": 63,
+          "branches": {
+            "primitive_rank_one": 7,
+            "large_rank_one": 64,
+            "nonzero_discriminant": 938
+          }
+        },
+        {
+          "M": 10,
+          "integer_psd": 713,
+          "integer_pd": 698,
+          "rational_obstructions": 31,
+          "branches": {
+            "primitive_rank_one": 15,
+            "large_rank_one": 56,
+            "nonzero_discriminant": 938
+          }
+        },
+        {
+          "M": 11,
+          "integer_psd": 809,
+          "integer_pd": 794,
+          "rational_obstructions": 27,
+          "branches": {
+            "primitive_rank_one": 15,
+            "large_rank_one": 56,
+            "nonzero_discriminant": 938
+          }
+        },
+        {
+          "M": 31,
+          "integer_psd": 1009,
+          "integer_pd": 990,
+          "rational_obstructions": 9,
+          "branches": {
+            "primitive_rank_one": 39,
+            "large_rank_one": 24,
+            "nearest": 372,
+            "nonzero_discriminant": 574
+          }
+        },
+        {
+          "M": 96,
+          "integer_psd": 1009,
+          "integer_pd": 1002,
+          "rational_obstructions": 3,
+          "branches": {
+            "primitive_rank_one": 19,
+            "nearest": 990
+          }
+        }
+      ]
+    }
+  ]
+}

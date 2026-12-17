@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "script_sha256": "67eb890c613ba8c94745fe891f18afad05c102c8d036b1deadcbcda943ccf625",
+  "scope": "Finite radical identities and necessary congruences over Q only.",
+  "one_layer": {
+    "scalar_cases": 232,
+    "columns_with_nonintegral_entry": 16,
+    "Schur_checks": 208,
+    "sharp_examples": 8
+  },
+  "paired_columns": {
+    "joint_exclusion": {
+      "P": 1105,
+      "Gram": [
+        [
+          145,
+          157
+        ],
+        [
+          157,
+          170
+        ]
+      ],
+      "determinant": 1
+    },
+    "rank_one_possible_P": 17,
+    "mixed_masks_P": 65,
+    "mixed_cross_term": 130
+  },
+  "two_layers": {
+    "orbit_examples": 222,
+    "reused_prime": 72,
+    "masked_examples": 78,
+    "nonorbit_g_B_U_V": [
+      24,
+      165,
+      7,
+      10
+    ]
+  },
+  "complementary": {
+    "pairs_of_necessary_triples": 6099,
+    "example_P": 2257,
+    "example_Q": 73,
+    "necessary_triples_h37": [],
+    "necessary_triples_h61": [
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        6,
+        2,
+        4
+      ]
+    ]
+  }
+}

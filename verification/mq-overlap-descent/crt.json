@@ -1,0 +1,226 @@
+{
+  "status": "PASS",
+  "script_sha256": "07b06612350a45a7ec17490eb23e78804c68b2d080d725b5eab8507b100a1a5e",
+  "scope": "Finite CRT, coefficient boxes, square-class supports and branch bounds. No arbitrary representations or infinite families are certified.",
+  "polynomial": "(X^2-2)(X^2-3)(X^2-6)",
+  "slope_condition": "u divides A+h*B, h=2*C_j modulo U, 0 != (A,B) = Q*(a,b).",
+  "prime_scan": {
+    "odd_primes_through": 4096,
+    "number_of_primes": 563,
+    "selected_factor_counts": {
+      "2": 274,
+      "3": 146,
+      "6": 143
+    },
+    "hash_format": "Ascending p, UTF-8 lines p,x,v with x^2=v mod p, LF terminator.",
+    "local_roots_sha256": "99efa482796c0df095d5fae257e7d1777c10e706b84d96a6875419ef5ceaaa8e"
+  },
+  "examples": [
+    {
+      "delta_squared": 1,
+      "d": 6105073906417593056712278822744516566966359613494362845245,
+      "distinguished_prime": 2311,
+      "common_core_factors": [
+        2003,
+        2011,
+        2017,
+        2027,
+        2029,
+        2039,
+        2053,
+        2063,
+        2069,
+        2081,
+        2083,
+        2087,
+        2089,
+        2099,
+        2311
+      ],
+      "swap_generators": [
+        93,
+        185,
+        287,
+        473,
+        611,
+        901,
+        1121,
+        1403
+      ],
+      "field_degree": 512,
+      "p_containing_words": 256,
+      "distinct_omitted_products": 256,
+      "U": 111546435,
+      "h": 88030596,
+      "residues_p_x_v": [
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          5,
+          1,
+          6
+        ],
+        [
+          7,
+          3,
+          2
+        ],
+        [
+          11,
+          5,
+          3
+        ],
+        [
+          13,
+          4,
+          3
+        ],
+        [
+          17,
+          6,
+          2
+        ],
+        [
+          19,
+          5,
+          6
+        ],
+        [
+          23,
+          5,
+          2
+        ]
+      ],
+      "slopes": {
+        "Q": 4,
+        "absolute_slope_bound": 2,
+        "numerator_box": 8,
+        "nonzero_pairs": 288,
+        "divisor_pair_tests": 73728,
+        "solutions_including_trivial_modulus": 666,
+        "solutions_mod_u_gt_one_with_B_nonzero": 370,
+        "largest_modulus_with_solution": 4807,
+        "homogeneous_upper_bound": 9437184,
+        "divisors_above_upper_bound": 5
+      },
+      "shifts": [
+        39067486182302519170873905588,
+        39067486182302519173439473593,
+        39067486182302519176005041598,
+        39067486182302519178570609603
+      ],
+      "H": 11,
+      "R": 7752477235,
+      "min_separation": 2565568005,
+      "branch_pairs": 4,
+      "cleared_gram_error_upper_numerator": 2972996061480596899336590796057577484314190146100,
+      "cleared_gram_error_upper_denominator": 6105073906417593056712278822744516566966359613494362845245
+    },
+    {
+      "delta_squared": 3,
+      "d": 59015714428703399548218695286530326814008142930445507504035,
+      "distinguished_prime": 2311,
+      "common_core_factors": [
+        2003,
+        2011,
+        2017,
+        2027,
+        2029,
+        2039,
+        2053,
+        2063,
+        2069,
+        2081,
+        2083,
+        2087,
+        2089,
+        2099,
+        2311
+      ],
+      "swap_generators": [
+        155,
+        259,
+        451,
+        559,
+        799,
+        1007,
+        1357,
+        1769
+      ],
+      "field_degree": 1024,
+      "p_containing_words": 512,
+      "distinct_omitted_products": 256,
+      "U": 1078282205,
+      "h": 906037786,
+      "residues_p_x_v": [
+        [
+          5,
+          1,
+          6
+        ],
+        [
+          7,
+          3,
+          2
+        ],
+        [
+          11,
+          5,
+          3
+        ],
+        [
+          13,
+          4,
+          3
+        ],
+        [
+          17,
+          6,
+          2
+        ],
+        [
+          19,
+          5,
+          6
+        ],
+        [
+          23,
+          5,
+          2
+        ],
+        [
+          29,
+          8,
+          6
+        ]
+      ],
+      "slopes": {
+        "Q": 4,
+        "absolute_slope_bound": 2,
+        "numerator_box": 8,
+        "nonzero_pairs": 288,
+        "divisor_pair_tests": 73728,
+        "solutions_including_trivial_modulus": 536,
+        "solutions_mod_u_gt_one_with_B_nonzero": 244,
+        "largest_modulus_with_solution": 4807,
+        "homogeneous_upper_bound": 9437184,
+        "divisors_above_upper_bound": 16
+      },
+      "shifts": [
+        121465750757881745729357840323,
+        121465750757881745754158331038,
+        121465750757881745778958821753,
+        121465750757881745803759312468
+      ],
+      "H": 11,
+      "R": 74940613250,
+      "min_separation": 24800490715,
+      "branch_pairs": 8,
+      "cleared_gram_error_upper_numerator": 863746283444915910191497502122997021650500410570000,
+      "cleared_gram_error_upper_denominator": 59015714428703399548218695286530326814008142930445507504035
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "script_sha256": "f4baedc148a20ffb7510f24a4fddc57a20ee36a96df65fbc9c46a89a041a17ed",
+  "scope": "Finite prime examples, original-tail permutations and small generating sets.",
+  "swap_example": {
+    "rounds": 4,
+    "prime_count": 12,
+    "prime_bits": [
+      3,
+      5,
+      9,
+      9,
+      14,
+      28,
+      28,
+      43,
+      86,
+      86,
+      131,
+      261
+    ],
+    "proth_witnesses": 7,
+    "certificates_sha256": "2a2c7e8384357f2d052d780c4e0417daebdbf130ba0e4c8c571881530d4ebc59",
+    "original_minima": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "correction": "adjacent swaps",
+    "permutations": {
+      "all_orders": 40320,
+      "all_phi_above_one": 100
+    }
+  },
+  "rigid_example": {
+    "rounds": 4,
+    "prime_count": 16,
+    "prime_bits": [
+      4,
+      4,
+      8,
+      13,
+      18,
+      18,
+      36,
+      68,
+      75,
+      75,
+      149,
+      293,
+      302,
+      302,
+      603,
+      1198
+    ],
+    "proth_witnesses": 10,
+    "certificates_sha256": "1fd441c1511a57f7185343b6eb203d1c0e026d21f03fcd872736e7d454c71c0d",
+    "original_minima": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "correction": "earlier-word XOR",
+    "permutations": {
+      "all_orders": 40320,
+      "all_phi_above_one": 1
+    }
+  },
+  "local_links": {
+    "rounds": 6,
+    "residue_mod_four": 1,
+    "last_ratio_lower_bound": 405,
+    "two_round_enumeration": {
+      "spanning_subsets": 31232,
+      "bases": 840,
+      "with_singleton_private_triple": 3591
+    }
+  },
+  "common_prime": {
+    "rounds": 6,
+    "residue_mod_four": 3,
+    "last_ratio_lower_bound": 3677525,
+    "two_round_enumeration": {
+      "spanning_subsets": 31232,
+      "bases": 840,
+      "with_singleton_private_triple": 3591
+    }
+  }
+}

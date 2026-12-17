@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "script_sha256": "2b15141f1aa18ae8e8710c85d916280a812c8833f68379be4cc06fe15408fd92",
+  "scope": "Exact finite checks of the encoders, conditional moments, and two hand-scaled block reconstructions with singleton padding. No check of asymptotic probability, thresholds, or optimal length.",
+  "table": {
+    "tables": 16,
+    "encodings": 11200,
+    "with_repeated_chunks": 2680
+  },
+  "binary": {
+    "encodings": 527,
+    "independent_pairs": 98549,
+    "control_h1_h2_a": [
+      1,
+      1,
+      2
+    ],
+    "mean_if_shared": "3/2",
+    "mean_if_independent": "1/4"
+  },
+  "conditional": {
+    "support_rows": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "target_choices": 64,
+    "source_choices_per_target": 32,
+    "nonzero_conditional_means": 64,
+    "unconditional_binary_sum": 0,
+    "unconditional_table_sum": 0
+  },
+  "toy_examples": {
+    "table": {
+      "columns": 8,
+      "block_size": 3,
+      "original_rows": 8203,
+      "parameters": {
+        "p": 2,
+        "b": 2,
+        "R": 10
+      },
+      "encoded_rows_including_zeros": 480,
+      "nonzero_extra_pairs": 2,
+      "nonzero_residual_pairs": 7,
+      "minimum_remaining_diagonal": 745,
+      "rows_after_repair": 515,
+      "rows_with_identity": 523
+    },
+    "binary": {
+      "columns": 8,
+      "block_size": 3,
+      "original_rows": 8203,
+      "parameters": {
+        "t": 2
+      },
+      "encoded_rows_including_zeros": 27,
+      "nonzero_extra_pairs": 4,
+      "nonzero_residual_pairs": 6,
+      "minimum_remaining_diagonal": 983,
+      "rows_after_repair": 66,
+      "rows_with_identity": 74
+    }
+  }
+}

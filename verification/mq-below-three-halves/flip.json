@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "script_sha256": "10645ffc04d05416d122a0891b818107789eee71d838791eae201ac992c72abf",
+  "scope": "Finite integer weight samples, parity splits, translation tests and rational boundary comparisons. No enumeration of towers or representation lengths.",
+  "blocks": {
+    "instances": 35899,
+    "at_mark_threshold": 495,
+    "at_large_threshold": 330,
+    "full_union": 2,
+    "empty_union": 30,
+    "large_cases": 33759,
+    "exact_margin_cases": 2,
+    "parity_instances": 455,
+    "four_label_flips": 3970,
+    "longest_four_label_run": 17,
+    "small_cases": 2140,
+    "eighth_flips": 231,
+    "longest_eighth_run": 35
+  },
+  "thresholds": {
+    "r_min": "29/20",
+    "margin": "1/3000",
+    "after_seven_max": "679503072849/1356446145698",
+    "after_seven_mean": "67273364212051/135644614569800",
+    "eighth_small_min_upper": "792126326014783/1661646528480050",
+    "large_mean_upper": "2363/4900"
+  },
+  "negative_control": {
+    "denominator": 100,
+    "excluded_all_heavy_orientation": [
+      51,
+      49,
+      49,
+      49
+    ],
+    "after_common_flip": [
+      50,
+      48,
+      50,
+      50
+    ],
+    "explanation": "H+L starts at most M and never increases on a minimum-label flip. The common-atom branch only appears here after violating the initial orientation."
+  }
+}

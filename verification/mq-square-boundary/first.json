@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "script_sha256": "5aef453f5e12cb079bacced2b0a7a78697459840da492ead06f8f259d07a48df",
+  "scope": "Rational weights from all partitions of 1 through 18 into at most 9 parts. No assertion about arbitrary weights follows from this enumeration.",
+  "blocks": {
+    "partitions": 1409,
+    "normalized_projections": 70494,
+    "class_3": 4685,
+    "empty": 1409,
+    "single_atom_blocks": 18,
+    "max_at_1_3": 5832,
+    "second_at_4_9": 24,
+    "second_at_1_9": 4201,
+    "needs_second_support": 3736,
+    "class_1": 66,
+    "class_2": 65743,
+    "distinct_y_profiles": [
+      23,
+      186,
+      61
+    ],
+    "distinct_z_profiles": [
+      18,
+      215,
+      77
+    ]
+  },
+  "exponents": {
+    "table": [
+      {
+        "row": "I+",
+        "gap_at_1.49": "41/1800",
+        "threshold": "13/9"
+      },
+      {
+        "row": "II+",
+        "gap_at_1.49": "7/540",
+        "threshold": "22/15"
+      },
+      {
+        "row": "III",
+        "gap_at_1.49": "13/600",
+        "threshold": "16/11"
+      },
+      {
+        "row": "I- or II-",
+        "gap_at_1.49": "47/450",
+        "threshold": "4/3"
+      }
+    ],
+    "rho_grid_including_closure": [
+      "22/15",
+      "149/100",
+      "3/2",
+      "7/4",
+      "2"
+    ],
+    "parity_exponent_tests": 661390,
+    "profile_pairs_requiring_swap": 15888,
+    "minimum_gap_at_1.49_by_transition": {
+      "1 to 1": "9617/66600",
+      "1 to 2": "47/450",
+      "1 to 3": "47/450",
+      "2 to 2": "7/540",
+      "2 to 3": "47/450",
+      "3 to 3": "587/9900"
+    }
+  },
+  "initial_cases": 60,
+  "negative_control": {
+    "selected_atoms": [
+      "5/9",
+      "4/9"
+    ],
+    "adjacent_atoms": [
+      "51/100",
+      "49/100"
+    ],
+    "rho_both_layers": "3/2",
+    "wrong_gap": "-61/600",
+    "aligned_gaps": [
+      "19/30",
+      "33/200"
+    ],
+    "scope": "Failure of an exponent comparison with wrong parity or restricted support."
+  }
+}

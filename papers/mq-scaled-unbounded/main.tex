@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Uniform lower bounds for Pythagoras numbers in real multiquadratic fields}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sq}{\operatorname{Sq}}
+\newcommand{\spn}{\operatorname{span}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.14}
+\raggedbottom
+\title[Uniform lower bounds for Pythagoras numbers]{Uniform lower bounds for Pythagoras numbers\\
+in real multiquadratic fields}
+\date{16 December 2026}
+\thanks{AI-assisted research draft. Independent review is invited.}
+\begin{document}
+\begin{abstract}
+We give a uniform lower bound of order $\sqrt{\log [K:\Q]}$ for the
+Pythagoras number of the integer ring of a real multiquadratic number
+field. The bound persists in totally real extensions of bounded relative
+degree. For an infinite real multiquadratic field, lengths are unbounded
+even on any fixed positive integer multiple of the set of sums of
+squares. The proof combines a counting argument using polarization with
+successive orthogonal projections of families of representations.
+\end{abstract}
+\maketitle
+
+\section{The uniform statement}
+For a totally real algebraic field $E$ let $\sq(E)$ be the sums of finitely
+many squares in $\OO_E$, including zero. Write $\ell_E(S)$ for the least
+number of squares, with $\ell_E(0)=0$. For an integer $M\ge1$ put
+\[
+            P_M(E)=\sup_{S\in\sq(E)}\ell_E(MS).
+\]
+Thus $P_1(E)=P(\OO_E)$. All the arguments of $\ell_E$ here are
+representable, since positive integers are sums of squares.
+
+\begin{thm}\label{main}
+Let $K$ be real multiquadratic, with square class rank $b$ (possibly
+infinite), and let $E/K$ be totally real of degree $s<\infty$.
+For positive integers $M,r$,
+\[
+          P_M(E)\le r\quad\Longrightarrow\quad
+          b\le C\big((sr)^2+r\log M\big)
+\]
+with an absolute constant $C$.
+\end{thm}
+
+In particular if $[K:\Q]=2^b$ is finite then $P(\OO_K)\gg\sqrt b$
+uniformly in the radicands. If $b$ is infinite then $P_M(E)=\infty$
+for every $M$. In Section~\ref{last} we also restrict the inputs to
+sums of squares from $K$.
+
+Daans, Gajovi\'c, Man and Yatsyna \cite[Theorem 1.1 and \S4]{DG}
+proved unboundedness under a prime radical hypothesis, conjectured
+it for all infinite real multiquadratic fields and asked about bounds
+in terms of degree for totally real fields. The theorem treats the latter
+question for multiquadratic fields and extensions of fixed relative
+degree. An earlier project argument for $M=1$ used a different method
+\cite{inv}. The present proof is independent of that argument.
+
+\medskip
+\noindent\textit{Idea of the proof.}
+Suppose that every scaled target has a short representation.
+Polarization then limits how quickly the number of small algebraic
+integers can grow. We use this restriction to select many quadratic
+directions with a common supply of translations. At each step two
+translations give a nonzero linear functional on the differences of the
+representing vectors. Fixing one translation eliminates a dimension.
+The essential point is to retain the integrality of differences through
+all these projections.
+
+\newpage
+\section{A bound for the number of small integers}
+Use the normalized absolute trace $T$ computed in any finite layer
+containing the entries, and extend scalars to a common layer whenever
+necessary. The notation $T(|x|)$ means the average of $|\sigma x|$
+over embeddings, with absolute values taken after embedding. Write $\norm{x}^2=T(x\bar x)$ in a real or multiquadratic
+complex field. Every nonzero algebraic integer has norm at least one in
+this metric by the arithmetic--geometric mean inequality. Put
+\[
+  B_F(t)=\{x\in\OO_F:\norm{x}^2\le e^t\},\qquad
+  f_F(t)=\log |B_F(t)| \quad(t\ge0).
+\]
+
+\begin{lemma}\label{trace}
+For real multiquadratic $K$ one has $f_K(t)\ll e^{2t/3}$.
+For $E$ as in Theorem~\ref{main}, $f_E(t)\ll_{E,K}e^{2t/3}$.
+\end{lemma}
+\begin{proof}
+Work in the compositum of $\Q(\zeta_8)$ and all odd prime radicals.
+For an odd prime $p$ put $\xi_p^2=(-1)^{(p-1)/2}p$ and
+$w_p=(1+\xi_p)/2$. A finite layer using odd primes in $I$ has integral
+basis
+\[
+         \zeta_8^j\prod_{p\in a}w_p,\qquad 0\le j<4,\ a\subseteq I .
+\]
+The initial power basis has discriminant $2^8$ and is maximal at two
+by translating $X^4+1$ to an Eisenstein polynomial. Each new prime
+is unramified earlier. The relative basis $1,w_p$ has squarefree
+discriminant ideal $(p)$, so no local index can occur.
+
+Write an integer with coefficients $n_{ja}$ in this basis. Put
+$h_a=\prod_{p\in a}p$, $v_a=h_a/4^{|a|}$. Orthogonality of the
+powers of $\zeta_8$ and independent sign changes give
+\[
+ \norm{x}^2=\sum_{j,a}v_a(n_{ja}+\theta_{ja})^2,\qquad
+ \theta_{ja}=\sum_{c\supsetneq a}2^{|a|-|c|}n_{jc}.
+\]
+Encode $k_{ja}=n_{ja}+\operatorname{round}(\theta_{ja})$ with a fixed
+tie rule. Decoding in decreasing set size is unique. Enlarging the layer
+only pads zeros. The nearest integer inequality gives
+$|k_{ja}|\le2|n_{ja}+\theta_{ja}|$, so $\sum v_a k_{ja}^2\le4\norm{x}^2$.
+Since $h_a/v_a^2\le\prod_{3\le p<16}(16/p)<79$, distinct $a$ give
+distinct positive integers $h_a$ with $v_a\ge\sqrt{h_a/79}$.
+For $u>0$ the logarithm of the product of the one-dimensional Gaussian
+sums is bounded by
+\[
+ 8\sum_{l\ge1}\sum_{h\ge1}e^{-u l^2\sqrt{h/79}}
+ \le 8\sum_{l\ge1}\int_0^\infty e^{-u l^2\sqrt{x/79}}\,dx
+ \ll u^{-2}.
+\]
+Hence $f_K(t)\le4ue^t+O(u^{-2})$. Take $u=e^{-t/3}$.
+For $E$ use a fixed $K$-basis of $E$ consisting of algebraic integers.
+The relative traces of products with the basis elements determine $x$
+and have norm $\ll_{E,K}\norm{x}$ by Cauchy--Schwarz since the conjugates
+of the basis elements are bounded.
+\end{proof}
+
+\newpage
+\section{Polarization forces uniform doubling}
+\begin{lemma}\label{doubling}
+Suppose $P_M(E)\le r$. Set
+\[
+ n=16r,\qquad a=1-\frac1{2n},\qquad t_0=10n\log(10Mn).
+\]
+For every $t\ge t_0$ one has $f_E(t)\le2f_E(at)$. Consequently
+$f_E(ut)\le2u^{2n} f_E(t)$ for $u\ge1$.
+\end{lemma}
+\begin{proof}
+First allow any $n\ge16r$, with $a,t_0$ defined accordingly. Abbreviate
+$f=f_E$ and put $c=\log(4Mn)$. Choose a maximal subset $U$ of $B_E(t)$
+with pairwise distances greater than $e^{at/2}$. Covering by translates
+of $B_E(at)$ gives $\log|U|\ge f(t)-f(at)$.
+
+Let $B=\lceil4e^{t/(4n)}\rceil$. The map
+\[
+             (u_0,\ldots,u_{n-1})\longmapsto\sum_{i=0}^{n-1}B^i u_i
+\]
+is injective on $U^n$. At the highest differing position $j$ the norm
+of the difference exceeds $B^j e^{at/2}$, while the lower positions
+contribute at most $2e^{t/2}(B^j-1)/(B-1)$.
+Also $B^n\le5^ne^{t/4}\le e^{t/2}$. By polarization the ordered pair
+\[
+                    M\sum_i(u_i+B^i)^2,\qquad
+                    M\sum_i(u_i-B^i)^2
+\]
+determines the tuple. Each value has trace at most $4Mne^t$ and is a
+sum of $r$ squares after padding. Each root belongs to $B_E(t+c)$.
+Counting the pairs gives
+\begin{equation}\label{rec}
+                  f(t)\le f(at)+\frac{2r}{n}f(t+c).
+\end{equation}
+
+If $f(t)>2f(at)$, then $f(t+c)>(n/(4r))f(t)$. Since $a(t+c)\le t$
+and $n/(4r)>2$, the same strict failure holds at $t+c$ and hence at
+every $t+jc$. First choose $n$ so large that
+$n/(4r)>(4Mn)^{2/3}$. Iterating contradicts Lemma~\ref{trace}.
+Thus for this preliminary $n$ the doubling bound holds, giving at most
+polynomial growth in $t$ by iteration. More precisely, for $t\ge t_0$
+one can stop as soon as $a^j t\le t_0$ and use $f(t)\le2^j f(t_0)$
+with $j=O_n(1+\log t)$. Now return to $n=16r$.
+Any strict failure would give exponential growth along an arithmetic
+progression, again impossible. This removes all field dependence from
+the threshold. Finally one needs at most
+$\lceil\log u/(-\log a)\rceil$ iterations, proving the stated bound.
+\end{proof}
+
+\newpage
+\section{Counting square classes}
+Let $V$ consist of the positive squarefree $d$ with $\sqrt d\in K$.
+Addition is symmetric difference of prime supports. Put
+\[
+   V(t)=\{d\in V:\log d\le t\},\quad N(t)=|V(t)|,\quad
+   h(t)=\dim_{\F_2}\spn V(t).
+\]
+Finite layers are spanned by the radicals they contain, since the
+individual sign characters have distinct one-dimensional eigenspaces
+in a finite prime radical compositum. Thus $b=\dim_{\F_2}V$.
+
+\begin{lemma}\label{coeff}
+If $x=\sum c_d\sqrt d\in\OO_K$ with $c_d\in\Q$ and $T(|x|)\le D$,
+then each nonzero coefficient satisfies
+\[
+          |c_d|\sqrt d\le D,\qquad d\le79D^4.
+\]
+If the support is contained in a fixed list of $L\ge1$ radicals, all
+coefficients belong to $2^{-\lceil\log_2 L\rceil}\Z$.
+\end{lemma}
+\begin{proof}
+The first inequality follows by averaging with a sign character.
+Apply $1-\sigma_p$ for each $p\mid d$, $p\ge5$, where $\sigma_p$
+flips only $\sqrt p$. The result is nonzero and divisible as an algebraic
+integer by the product of the corresponding $\xi_p$, by the integral
+basis in Lemma~\ref{trace}. Each difference costs at most a factor two
+in $T(|\cdot|)$. A nonzero integer has mean absolute value at least one.
+Thus $W=\prod_{p\mid d,\,p\ge5}(p/4)\le D^2$, and
+$d/W^2\le6\prod_{5\le p<16}(16/p)<79$.
+
+For a specified character choose $k=\lceil\log_2 L\rceil$ independent
+uniform sign changes. The chance that any other listed character agrees
+on all of them is at most $(L-1)2^{-k}<1$. Fix a separating choice.
+Applying the $k$ corresponding operators $1\pm\sigma$, with signs
+retaining the specified term, gives the integer $2^kc_d\sqrt d$.
+Its square is a rational integer and $d$ is squarefree, as required.
+\end{proof}
+
+From now on assume $P_M(E)\le r$. All implicit constants below are
+absolute. For $t\ge10\log(10s)$,
+\begin{equation}\label{compare}
+      f_E(4t)\ge \tfrac12 tN(t),\qquad
+      f_E(t)\ll s tN(5t).
+\end{equation}
+For the lower bound take integral linear combinations of the radicals
+in $V(t)$ with coefficients from $0$ to $\lfloor e^{t/2}\rfloor$.
+Their squared norms are at most $N(t)e^{2t}\le e^{3t}$ by orthogonality.
+
+\newpage
+Relative trace estimates remain valid in infinite towers. For
+$E=K(\alpha)$ choose a finite subfield of $K$ containing the minimal
+polynomial coefficients and the coordinates of all elements
+under consideration in the power basis. The polynomial remains irreducible, so
+the resulting finite model preserves the degree and relative trace.
+
+For the upper bound select a basis $w_1,\ldots,w_l$ of the $K$-span of
+$B_E(t)$ from the ball itself. The trace form is positive definite at
+every real place, so the $l\le s$ tests $\tr_{E/K}(w_i x)$ determine
+$x$ in this span. For $x\in B_E(t)$ these tests are integral and
+\[
+       T(|\tr_{E/K}(w_i x)|)\le s\norm{w_i}\norm{x}\le se^t .
+\]
+Apply Lemma~\ref{coeff}. The support is in $V(5t)$, and each coefficient
+has $\exp(O(t))$ possibilities since $N(5t)\le e^{5t}$.
+This proves \eqref{compare}.
+
+\begin{lemma}\label{growth}
+Let $t_*=100(n\log(10Mn)+\log(10s))$. For $t\ge t_*$ and $u\ge1$,
+\[
+   N(ut)\le s(Cu)^{2n}N(t),\qquad
+   \log N(t),\ h(t)\ll t_*+n\log t .
+\]
+Moreover $h(ut)-h(t)\ll\log(2s)+ n\log(2nu)$.
+\end{lemma}
+\begin{proof}
+Compare $f_E(4ut)$ and $f_E(t/5)$ by Lemma~\ref{doubling} and
+\eqref{compare}. This gives the first bound. Start it at $t_*$ and
+use $N(t_*)\le e^{t_*}$ for the second.
+
+Put $\Delta=h(ut)-h(t)$. Choose $\Delta$ radicals in $V(ut)$ independent
+modulo $\spn V(t)$. Their subset sums translated by $V(t)$ are disjoint,
+and the weight $\log d$ is subadditive. Thus
+\[
+        2^\Delta N(t)\le N((1+u\Delta)t)
+                       \le s\big(C(1+u\Delta)\big)^{2n}N(t).
+\]
+Taking logarithms gives the increment estimate, since
+$\log(1+\Delta/n)$ can be bounded by a sufficiently small constant times
+$\Delta/n$ plus an absolute constant. Similarly, with $h=h(t)$ one has
+$2^h\le N((1+h)t)$. The same absorption and the second bound give
+$h\ll t_*+n\log t$, using $n\log n+\log s\ll t_*$.
+Here $C$ denotes an absolute constant.
+\end{proof}
+
+\section{Choosing successive sign changes}\label{window}
+List the radicals in order of increasing $d$, retaining one whenever
+it is independent of all those previously retained. Write $d_i$ for
+the retained terms and $u_i=\log d_i$. Choose $\tau_i$ on $K$ that
+negates $\sqrt{d_i}$ and fixes all the other retained radicals.
+Every radical moved by $\tau_i$ has weight at least $u_i$, since every
+lighter one was already in the preceding span. The sign choices extend
+compatibly over finite layers. We will act on coordinates over $K$,
+so these automorphisms need not extend to automorphisms of $E$.
+
+\newpage
+We will need $q=sr+1$ consecutive retained terms above a threshold.
+Use parameters
+\[
+    \eta=e^{-A sn},\qquad T_0=e^{B sn}(1+t_*)^2,
+\]
+where the constant $A$ is chosen large first and $B$ sufficiently
+large afterwards. Suppose that $b$ exceeds a sufficiently large constant
+times $(sn)^2+t_*$. We claim that
+there is a block $i,\ldots,i+q-1$ with $t=u_i>T_0$ such that
+\begin{align}
+ N(u_{i+q-1})&\le e^{4q}N(t),\label{ratio}\\
+ \spn_K B_E(\eta t)&=\spn_K B_E(2u_{i+q-1}).\label{span}
+\end{align}
+
+Indeed the nested spans have dimensions at most $s$, so there are at
+most $s$ jump parameters $v$ above zero. These are attained since each
+bounded ball is finite. Discard each index with $u_j\le T_0$, and for
+each jump discard indices with $u_j>T_0$ and $v/2\le u_j\le v/\eta$.
+The first deletion costs $O((sn)^2+t_*)$ by Lemma~\ref{growth}.
+For the second, when the interval meets $(T_0,\infty)$, one has
+$v/4\ge\eta T_0/4\ge t_*$. The cost per jump is at most
+\[
+              h(v/\eta)-h(v/4)\ll\log(2s)+ n\log(8n/\eta)\ll s n^2 .
+\]
+These deletions form at most $s+1$ intervals of indices. Also discard
+blocks crossing a jump, even if it lies in a gap between successive
+$u_j$. Each such boundary excludes at most $q$ further starts.
+In total at most $O((sn)^2+t_*)$ starts are lost, including those too
+near the end of a finite list.
+Thus among the first $l$ indices, for $l$ sufficiently large compared
+to $(sn)^2+t_*$, at least $l/2$ starting positions give whole surviving
+blocks satisfying \eqref{span}. Take $l=b$ in the finite case, and
+any sufficiently large finite $l$ otherwise.
+
+Since $N(u_l)\le2^l$, summing the nonnegative increments
+$\log N(u_{j+q-1})-\log N(u_j)$ over all starts through $l-q+1$
+gives at most $(q-1)l\log 2$ by telescoping. Thus some surviving
+block satisfies \eqref{ratio}. This proves the claim.
+
+Relabel this block $d_1,\ldots,d_q$ and the corresponding weights and
+sign changes the same way. Hereafter $t=u_1$. Take a basis
+$w_1,\ldots,w_l$ for the common span in \eqref{span} from $B_E(\eta t)$,
+reusing $l$ for its dimension. By Lemma~\ref{coeff} the entries of
+\[
+                   Q=(\tr_{E/K}(w_i w_j)/s)_{i,j}
+\]
+are fixed by every selected sign change. Indeed before dividing by $s$
+the tests have mean absolute value at most $s e^{\eta t}$, so their
+radicals have weight $<t$. The matrix is totally positive definite.
+
+\newpage
+\section{A common set of translations}
+Use the following set of integers of $K$ for all $q$ stages:
+\[
+ \mathcal D=\left\{\sum_{d\in V(t/4)} m_d\sqrt d:
+        m_d\in\Z,\ 0\le m_d\le e^{t/8}\right\},\qquad G=|\mathcal D|.
+\]
+Every selected sign change fixes this set pointwise. Lemma~\ref{growth}
+gives
+\begin{equation}\label{grid}
+ \log G\ge(t/8)N(t/4)\ge e^{-O(sn)}tN(t),\qquad
+ \max_{k\in\mathcal D,\,\sigma}|\sigma k|
+       \le N(t/4)e^{t/4}\le e^{t/3}.
+\end{equation}
+The last inequality uses $t>T_0$. Define the partial sums
+\[
+  S_j(k_1,\ldots,k_j)=\sum_{a=1}^j(m_a+k_a+\sqrt{d_a})^2,
+  \qquad m_a=\lfloor\sqrt{d_a}\rfloor,\qquad S_0=0 .
+\]
+All their conjugates are bounded above by $9q d_j$ for $j\ge1$.
+
+For each full tuple choose a representation of $MS_q$ by $r$ squares
+over $\OO_E$, padding if necessary. Its roots belong to $B_E(2u_q)$
+since $9Mq d_q\le d_q^2$. Expand them in the basis just chosen. We
+obtain vectors in $K^{lr}$ with squared norm $MS_q$ for the form
+$Q$ repeated $r$ times, by taking normalized relative trace.
+Denote the bilinear pairing by $\langle\ ,\ \rangle$ and its quadratic
+form by $Q_r$. All later projections are for this pairing. Repeated vectors are
+counted with their original tuple labels throughout. The number of
+groups in the next lemma counts distinct values, irrespective of the
+number of labels with the same value.
+
+\begin{lemma}\label{groups}
+Fix $1\le j\le q$. Consider any family of these vectors after translations
+by a common vector, with $Q_r(Y)\le 10Mq d_j$ at all embeddings.
+The number of distinct values of $Y-\tau_jY$ is at most $D_0$, where
+$D_0$ can be chosen uniformly in $j$ with $D_0^q<G$.
+\end{lemma}
+\begin{proof}
+Subtract a base vector in the family. Each difference corresponds to $r$
+integers $z$ of $E$ with $\norm{z}^2\le40Mq d_j$. Their coordinates in
+the basis are recovered by inverting $sQ$ on the trace tests. The inverse
+is fixed by $\tau_j$. It suffices to count the moved coefficients of each
+$y=\tr_{E/K}(w_a z)$. This is an integer of $K$ satisfying
+\[
+              T(|y|)\le s e^{\eta t/2}\sqrt{40Mq d_j}.
+\]
+
+\newpage
+By Lemma~\ref{coeff} all radicals in $y$ belong to $V(3u_j)$, since
+$\log79+4\log s+2\eta t+2\log(40Mq)+2u_j\le3u_j$.
+A moved radical has $d\ge d_j$. Its coefficient thus has absolute value
+at most $s e^{\eta t/2}\sqrt{40Mq}$ and denominator dividing a common
+power of two at most $2N(3u_j)$. Put $L=N(3u_q)$. The number of
+possibilities for the moved parts of all tests together is bounded by
+\[
+  D_0=\left(1+4Ls e^{\eta t/2}\sqrt{40Mq}\right)^{Llr}.
+\]
+Differences of these moved parts determine $Y-\tau_jY$ relative to the
+base vector. The common translation need not be integral.
+
+Here $L\le e^{O(sn)}N(t)$ by \eqref{ratio} and Lemma~\ref{growth}.
+Consequently
+\[
+ \frac{q\log D_0}{\log G}
+ \le e^{C sn}\left(\eta+\frac{t_*+n\log t}{t}\right).
+\]
+Indeed $\log D_0\ll Llr(1+\log L+\log(sMq)+\eta t)$ and
+$\log L\ll sn+t_*+n\log t$. The constant on the right is independent
+of $A,B$. First choose
+$A$ so that the first contribution is below $1/3$, then $B$ so
+that the second is below $1/3$ for all $t>T_0$. This proves the lemma.
+\end{proof}
+
+\section{Dimension loss along chords}
+Start with all $G^q$ tuples and peel off the indices in descending order.
+At stage $j$ the later indices are fixed. We have a subset of the
+$j$-tuples with vectors $Y$ differing from their original vectors by
+a common translation. For a common $E_j\in K$ we maintain
+\begin{equation}\label{offset}
+ Q_r(Y)=MS_j+E_j,\qquad
+ \sigma(E_j)\le(q-j)M(1+e^{t/3})^2\quad\text{for every }\sigma .
+\end{equation}
+Initially $E_q=0$. No invariance assumption on $E_j$ is made. In
+particular the bound of Lemma~\ref{groups} applies, since
+$(1+e^{t/3})^2\le d_j$.
+
+Assume there are at least $G^j/D_0^{q-j}$ surviving tuples. Group
+them by $Y-\tau_jY$ and retain a largest group. Its size is at least
+$G^j/D_0^{q-j+1}>G^{j-1}$, so it contains two different values of
+$k_j$. Within this group every chord $B=Y-Y'$ is fixed by $\tau_j$, and
+\[
+                         V_0=\frac{Y-\tau_jY}{2\sqrt{d_j}}
+\]
+is common to the entire group.
+
+\newpage
+Subtract \eqref{offset} for the endpoints and apply $1-\tau_j$. The
+offset cancels, the earlier summands are fixed, and we have
+\[
+ (1-\tau_j)\langle Y+Y',B\rangle=4\sqrt{d_j}\langle V_0,B\rangle .
+\]
+On the right only the difference of the last two translated squares
+survives. Thus
+\begin{equation}\label{chord}
+                     \langle V_0,B\rangle=M(k_j-k'_j).
+\end{equation}
+Choose a most frequent value of $k_j$ within the retained group and keep
+its fiber. At least $G^{j-1}/D_0^{q-j+1}$ tuples remain. Let $D$ be
+the $K$-span of the chords in this fiber. It lies in the kernel of
+$\langle V_0,\cdot\rangle$, whereas the group contained a chord outside
+this kernel. Hence the dimension of the chord span has dropped by at
+least one from the start of the stage.
+
+Let $\Pi$ be orthogonal projection onto $D$. This exists over $K$ by
+positive definiteness. A basis of $D$ can be chosen from fixed chords,
+so the projection commutes with $\tau_j$. Set $Z=\Pi Y$. Then
+\[
+           \tau_j Z=\Pi(Y-2\sqrt{d_j}V_0)=Z .
+\]
+All differences in the fiber are preserved. Thus $Y-Z$ is a single
+common vector and $Q_r(Z)=MS_{j-1}+E_{j-1}$ with common offset.
+To bound it at any real embedding, use either that embedding or its
+composition with $\tau_j$ to make the new radical negative. This
+leaves $Z$, $S_{j-1}$ and $k_j$ unchanged. Orthogonal projection does
+not increase squared norm there, so
+\[
+      \sigma(E_{j-1})\le M(1+e^{t/3})^2+(q-j)M(1+e^{t/3})^2 .
+\]
+This proves the invariant for the next stage. Applying the procedure
+$q=sr+1$ times contradicts the initial dimension $lr\le sr$.
+Consequently $b\ll(sn)^2+t_*\ll(sr)^2+r\log M$, proving
+Theorem~\ref{main}.
+
+\section{Fixed inputs and simultaneous consequences}\label{last}
+For finite $b$ the theorem gives
+\[
+                 P_M(E)\gg \frac{b}{s\sqrt b+\log M}\qquad(b\ge1).
+\]
+For fixed $s$, the multiplier $M$ may grow as $\exp(O(\sqrt b))$ while retaining a
+lower bound of order $\sqrt b$. For a finite list of positive integers
+take a common multiple $L$. Since $L/M$ is a sum of four integer
+squares for each listed $M$, one has $\ell_E(LS)\le4\ell_E(MS)$.
+One long witness at $L$ therefore works simultaneously for the list,
+up to the factor four.
+
+\newpage
+\begin{cor}\label{simult}
+Let $K$ be infinite real multiquadratic. For any finite list of totally
+real finite extensions $E_i/K$, nonzero $\delta_i\in\sq(E_i)$ and
+nonzero ideals $I_i\subseteq\OO_{E_i}$, there are positive integers
+$a_i$ such that the following holds. For every $R$ there is one
+$S\in\sq(K)$ for which
+\[
+          \ell_{E_i}(\delta_i a_i^2 S)>R\qquad\text{for every }i .
+\]
+Each target admits a representation with roots in $I_i$. For the unit
+ideal one may take $a_i=1$.
+\end{cor}
+\begin{proof}
+Choose $a_i>0$ in $I_i$ by taking the constant term up to sign of the
+minimal polynomial of any nonzero member. The assertion about existence
+of ideal representations follows by multiplying sums of squares.
+
+Fix one extension $E/K$ and write $\delta$ for the weight including
+$a_i^2$. Choose a $K$-basis of $E$ consisting of algebraic integers
+$e_1,\ldots,e_s$ and let $\beta_j$ be the trace-dual basis. Every
+$y\in\OO_E$ has coordinates $b_j=\tr_{E/K}(ye_j)\in\OO_K$ in this
+dual basis. The matrix
+\[
+       H=\big(\tr_{E/K}(\beta_j\beta_k)/\tr_{E/K}(\delta)\big)_{j,k}
+\]
+is totally positive definite. In a finite subfield of $K$ containing
+its entries it is a sum of squares of linear forms. Indeed diagonalize
+over that field. Any totally positive diagonal entry is a positive
+rational combination of squares: under all real embeddings choose
+field elements whose squared images approximate the coordinate vectors
+closely enough. This is possible by density of the rational span of
+an integral basis. Their squares form a rational basis whose cone contains
+the given entry in its interior. Positive rational numbers are sums of
+rational squares.
+
+Clear denominators once to get $D^2H=A^tA$ with $A$ integral and
+$D$ a positive rational integer. Taking trace of a representation of
+$\delta S$ now gives $\ell_K(D^2S)\le C\ell_E(\delta S)$, where $C$
+is the row count of $A$. Use a common multiple of the $D$'s and apply
+Theorem~\ref{main} over $K$ to obtain the claim.
+\end{proof}
+
+In particular, taking $K$ to be the fixed field of dyadic inertia in an
+infinite real multiquadratic field and $\delta=4$ gives unbounded
+length even with unrestricted output roots. The fixed field has finite
+index because the radicals with odd radicand congruent to one modulo
+four already give a subfield of index at most four unramified at two.
+
+\begin{thebibliography}{9}
+\bibitem{DG} N. Daans, S. Gajovi\'c, S. H. Man and P. Yatsyna,
+\href{https://doi.org/10.1007/s13163-026-00562-y}{\emph{Pythagoras numbers for infinite algebraic fields}},
+Theorem 1.1 and \S4.
+\bibitem{inv} \href{https://github.com/junliang123/sums-of-squares-research/tree/mq-involution-v1/infinite-multiquadratic}{\emph{Rigid sums of squares in infinite real multiquadratic fields}},
+earlier project draft, version mq-involution-v1.
+\end{thebibliography}
+\end{document}

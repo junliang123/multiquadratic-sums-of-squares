@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Four-prime radicals and seven binary lattices}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\operatorname{Gram}}
+\newcommand{\tr}{\mathsf T}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.18}
+\raggedbottom
+\title[Four-prime radicals and seven lattices]{Four-prime radicals and seven binary lattices}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. The arguments and the separate asymptotic matrix input await external peer review and formal verification.}
+\begin{document}
+\begin{abstract}
+We prove a run length bound for seven binary lattices indexed by
+the nonempty products of three odd integers $A\le B\le C$ tending
+to infinity. With fixed input bound and step, a run of integral
+positive semidefinite decompositions has span $o(\sqrt B)$.
+This improves the sufficient growth condition for prescribed
+four-prime radicals $\sqrt{ABCJ}$ to $J\gg ABC\cdot B$.
+The main step estimates the vertical coordinates of the first
+basis vectors that contribute to the bottom right entry.
+\end{abstract}
+\maketitle
+
+\section{Lengths along prescribed radicals}
+
+Let $\Omega=\Q(\sqrt n:n\ge1)$. All lengths are taken in rings
+of integers. Write $\ell_F$ for the minimum number of squares
+and $P(\OO_F)$ for the supremum of finite lengths. Uniqueness
+allows reordering, signs and insertion or deletion of zero terms.
+
+\begin{thm}\label{main}
+Take disjoint blocks of four odd primes $A<B<C$ and $J$. Put
+$a=ABC$ and $w=aJ\equiv1\bmod4$. Suppose $A\to\infty$ and
+\begin{equation}\label{size}
+                         J\ge c a B
+\end{equation}
+for a fixed $c>0$. For each power of two $D=2^d\ge2$ one can choose
+$d$ of the prescribed radicals $\sqrt w$ generating a degree-$D$
+field $F$ with $n=3D/2$ nonzero integers $y_j$ such that every
+$S_I=\sum_{j\in I}y_j^2$ has only the prescribed representation
+in $\OO_\Omega$. In particular
+\[
+             \ell_F(S_I)=\ell_\Omega(S_I)=|I|,
+             \qquad P(\OO_F)\ge 3D/2.
+\]
+The $S_I$ have distinct absolute traces. Every nonempty finite
+product of nonzero differences $S_I-S_{I'}$, with repetitions
+allowed, has its relative conjugates as a basis over each
+intermediate field. Infinitely many such $F$ can be chosen.
+
+With the separate asymptotic matrix input of
+\cite[Section 1]{matrix}, for every sufficiently large power of
+two $D$ one may also take
+\[
+ n=\left\lfloor e^{-10^7}D^2/(2\log^2D)\right\rfloor,
+ \qquad P(\OO_F)\gg D^2/\log^2 D.
+\]
+The two constructions may use different fields.
+\end{thm}
+
+The divisor criterion of \cite{shear} here requires $J\ge ca\,AB$.
+Indeed its parameter $\Delta$ is at most $a/C$ and the pair
+$AB,AC$ attains this value. Condition \eqref{size} saves a factor
+of $A$. Since $B\le\sqrt{a/A}$, a uniform sufficient condition is
+$J\gg a^{3/2}$. For comparable $A,B,C$ it suffices that
+$J\gg a^{4/3}$. The proof refines the lattice argument of
+\cite[Sections 3--6]{shear}. We state explicitly the inputs used
+from that argument.
+
+\section{Runs for seven lattices}
+
+Write $U_t=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$
+and $\A_P X=PXP^\tr$. For $s_0\in\frac12\Z$ and odd $T$ take an
+oriented basis matrix $P_T$ of
+\[
+ \Lambda_T=\frac1{\sqrt T}
+       \{(u,h)^\tr\in\Z^2:u+s_0h\equiv0\bmod T\}.
+\]
+Use the inverse of two modulo $T$. The basis columns have
+determinant one. Fix $N\ge1$ and a positive integer $W$. Given
+a list of moduli, write $P_j$ for their bases. An admissible
+position $k\in W\Z$ has a decomposition
+\begin{equation}\label{dec}
+ X=\A_{U_k}H=\sum_j\A_{P_j}C_j,\qquad
+              H_{11}\le N,\qquad 0<H_{22}\le N.
+\end{equation}
+Here $H,C_j$ are symmetric positive semidefinite matrices of
+totally real algebraic integers. All inequalities, including
+positive semidefiniteness, hold at every embedding. The field
+can vary with the position. A run means consecutive admissible
+positions of step $W$. Its span $K$ is the distance between its
+endpoints.
+
+\begin{thm}\label{runs}
+Let $1<A\le B\le C$ be odd integers with $A\to\infty$.
+Take any nonempty sublist of
+\begin{equation}\label{list}
+                   A,\ B,\ C,\ AB,\ AC,\ BC,\ ABC .
+\end{equation}
+Along any sequence of runs, allowing $s_0$ to vary, one has
+$K^2=o(B)$.
+\end{thm}
+
+Coprimality is unnecessary here. Repeated moduli can be kept at
+separate positions or combined using one basis. Fill absent
+positions with zero matrices. Suppose for a contradiction that
+$K^2\ge c_0B$ for some $c_0>0$. We pass to subsequences freely.
+
+\section{Vertical coordinates}
+
+We recall the setting of \cite[Sections 3--5]{shear}. This step
+applies to any fixed number $m$ of lattices with minimum modulus
+tending to infinity. After taking a subsequence, a first group
+of lattices has nonzero vectors whose lengths after $U_{-t}$
+tend uniformly to zero on the entire real interval of the run.
+Take one such primitive vector per lattice and run, fixed throughout
+that run. We compare their actual directions on each run, even if
+several directions tend to the same limit. Call them short vectors. After a common shift of origin by
+a multiple of $W$, the other lattices have oriented bases
+\[
+ P_{j,i}\longrightarrow B_j=
+       \begin{pmatrix}h_j&g_j\\0&1/h_j\end{pmatrix},
+                 \qquad h_j>0 .
+\]
+Here $i$ indexes runs and $j$ now ranges over this second group.
+The new origin has distance tending to infinity from both ends.
+
+We may require every short slope $r$ (first coordinate divided by
+second) to satisfy $|r|\ge\rho K$ at the final origin for some
+fixed $\rho>0$. Indeed in the initial simultaneous choice in
+\cite[Section 3]{shear}, take the total excluded length below
+$K/8$. In the middle half also exclude a radius $3\rho K$ around
+each short slope with $6m\rho<1/8$. Rounding costs a bounded
+amount. In every subsequent diagonal selection the shift is
+fixed first, so the original run can be taken late enough for
+the shift to be $o(K)$. There are at most $m$ such steps.
+
+For a fixed positive $k\in W\Z$ put
+\[
+   \alpha_j=1/h_j^2,\qquad n_j(k)=\lfloor k\alpha_j\rfloor,\qquad
+   C'_j=\A_{U_{-n_j(k)}}C_j.
+\]
+By \cite[Sections 4 and 5]{shear} there is an infinite set
+$\mathcal K$ of these $k$ with the following properties.
+At each fixed $k\in\mathcal K$, eventually the conjugates of the
+chosen witness array $Y=(H,(C'_j)_j)$ span a common real space
+$V$. These rows are uniformly bounded independently of $k$,
+though the starting index may depend on $k$. Write
+\[
+   G_j=\A_{B_jU_{n_j(k)}}C'_j,\qquad D_j=P_{j,i}B_j^{-1},
+   \qquad F_i(t)=\A_{U_t}X-\sum_j\A_{D_j U_t}G_j.
+\]
+For $Y\in V$ we have $X_{22}=\sum_j(G_j)_{22}$ and
+$X_{12}=\sum_j(G_j)_{12}$. On sufficiently late runs $F_i(t)$
+lies in the linear span of the outer squares of the short
+vectors for all real $t$. At an actual fixed position and on
+every conjugate of its witness, $F_i(0)$ is a nonnegative
+combination of these outer squares. Positivity is used only
+at actual positions.
+
+Call $j$ active if $(C'_j)_{22}$ is nonzero as a functional on
+$V$. At least one is active by $X_{22}>0$. Let $v_j=P_{j,i}e_1$.
+\begin{lemma}\label{vertical}
+For every active index $j$ one has $K|v_{j,2}|\to0$.
+\end{lemma}
+\begin{proof}
+At a fixed actual position $k$ write
+$F_i(0)=\sum_r\lambda_r p_rp_r^\tr$ with $p_r=(r,1)^\tr$ and
+$\lambda_r\ge0$. Since $\A_{U_{-k}}F_i(0)\preceq H$,
+\[
+       \sum_r(r-k)^2\lambda_r\le N,\qquad
+              0\le K^2(F_i(0))_{22}\le4N/\rho^2
+\]
+eventually, using $|r-k|\ge\rho K/2$. This holds on every
+conjugate. A nonzero maximal minor of the conjugate rows has
+some conjugate of absolute value at least one. The uniform
+entry bounds give a uniformly bounded inverse for this choice
+of minor. Thus the last bound holds in absolute value on a fixed
+basis of $V$ up to a factor independent of $k$.
+
+For a fixed such basis vector $Y$ write the scaled entry as
+\[
+ Q_i(k,n)=K^2\left[H_{22}-\sum_j e_2^\tr P_{j,i}U_{n_j}
+                    C'_j U_{n_j}^\tr P_{j,i}^\tr e_2\right].
+\]
+Let $L(k,n)$ list all monomials of degree at most two. Choose
+a finite basis from the evaluation vectors $L(k,n(k))$ for
+$k\in\mathcal K$. On a subsequence the values of $Q_i$ on this
+basis converge and define a limiting functional on the span.
+For every other fixed $k\in\mathcal K$ the values also converge
+and the limits have a common bound. Now $L(k,n(k))/k^2$ tends
+along $\mathcal K$ to the vector with lower degrees zero and
+quadratic part given by $(1,\alpha)$. This vector belongs to
+the span and its limiting functional value is zero. Hence
+\[
+             -K^2\sum_j v_{j,2}^2\alpha_j^2(C'_j)_{22}\to0.
+\]
+The argument applies on a further subsequence of every
+subsequence, hence gives convergence, uniform for bounded
+subsets of $V$ by the finite basis. For each active $j$ take a
+conjugate at a fixed actual position with $(C'_j)_{22}\ge1$.
+This is possible by the spanning property and integrality.
+All other terms have the same weak sign. The lemma follows.
+\end{proof}
+
+\section{Two short directions with just one active index}
+
+Suppose there are exactly two distinct short directions $p_r,p_s$.
+Write $n_l=(1,-l)$ for a row vector in this section. Then
+\begin{equation}\label{plane}
+                     n_rF_i(t)n_s^\tr=0 .
+\end{equation}
+Fix an actual position and consider all conjugates. Inactive terms
+have $(C'_j)_{22}=(C'_j)_{12}=0$ by positivity. Their total
+contribution to the subtracted sum in $F_i(t)$ is constant,
+\[
+                    P=\sum_{j\text{ inactive}}u_j v_jv_j^\tr,
+                 \qquad u_j=(C'_j)_{11}\ge0.
+\]
+For the active indices put $\nu_{l,j}=n_lD_je_1$. The quadratic
+coefficient in \eqref{plane} gives
+\begin{equation}\label{third}
+      f=X_{22}=\sum_{j\text{ active}}\nu_{r,j}\nu_{s,j}(G_j)_{22}>0.
+\end{equation}
+Thus some active first column is parallel to neither short direction,
+since $D_je_1=v_j/h_j$.
+
+Assume now there is just one active index and omit its subscript.
+We have $G_{22}=X_{22}=f$ and $G_{12}=X_{12}$. With
+$(\nu_l,\omega_l)=n_lD$, comparison of the two highest coefficients
+in \eqref{plane} followed by $\det D=1$ gives
+\[
+ \nu_r\nu_s=1,\qquad
+ \nu_r\omega_s+\nu_s\omega_r=-(r+s),\qquad
+ \nu_r\omega_s-\nu_s\omega_r=r-s .
+\]
+Consequently $\omega_l=-l\nu_l$ and $D$ preserves both lines.
+The constant term gives
+\begin{equation}\label{residual}
+ X_{11}-G_{11}=n_rPn_s^\tr
+    =\sum_{j\text{ inactive}}u_j(v_{j,1}-r v_{j,2})(v_{j,1}-s v_{j,2}).
+\end{equation}
+
+\smallskip
+\noindent\textbf{First restriction.}
+The active modulus $T$ must satisfy $K^4=o(T)$. Indeed $r,s$
+are the roots of
+\[
+             D_{21}x^2+(D_{22}-D_{11})x-D_{12}=0.
+\]
+The actual first column has nonzero vertical coordinate since it
+is bounded and every nonzero horizontal vector has length at least
+$\sqrt T$. Thus $D_{21}\ne0$ and $D_{12}=-rsD_{21}$. Since
+$D\to I$ and $|r|,|s|\ge\rho K$, we have $K^2|v_2|\to0$.
+Use $|v_2|\ge1/\sqrt T$.
+
+\smallskip
+\noindent\textbf{Second restriction.}
+Suppose each inactive first column is parallel to a short direction
+or satisfies $K|v_{j,2}|\to\infty$. This is impossible. In
+\eqref{residual} the former have coefficient zero. The latter have
+coefficients $(1+o(1))rs v_{j,2}^2$ of one sign and diverging
+absolute value. The left side is bounded on all conjugates at the
+fixed position. Any nonzero $u_j$ of the latter kind has a conjugate
+at least one, so all of them vanish. Thus $X=G$.
+
+At each fixed actual position $DXD^\tr\preceq X$. If $X$ is
+positive definite we have equality by determinants. Then $D$ is
+conjugate to a rotation and preserves a real line, forcing
+$D=\pm I$, impossible. In rank one the image of $X$ has to be the
+unique contracting eigenline of $D$, since $D$ is nonscalar with
+two real eigenlines and determinant one. Choose two fixed positions
+in $\mathcal K$ more than $2N$ apart on the same sufficiently late
+run. At each take an embedding with $H_{22}\ge1$. The slope
+$k+H_{12}/H_{22}$ is within $N$ of $k$, so the two image lines
+cannot coincide.
+
+\section{The square of four labels}
+
+Use the edges joining a label to its product with one further
+factor $A$ or $B$ in \eqref{list}. We need only these six edges.
+On each, $TT'/\gcd(T,T')^2\le B=O(K^2)$. Nonparallel lattice
+vectors have absolute determinant at least $\gcd(T,T')/\sqrt{TT'}$
+by the common congruence parameter. A short vector has first
+coordinate $o(1)$ and second coordinate $o(1/K)$ by comparing
+the endpoints of the run. Active first columns are bounded and
+have second coordinate $o(1/K)$ by Lemma~\ref{vertical}.
+Thus any two vectors of these kinds at adjacent labels must
+be parallel. If one is short, the other may even be an arbitrary
+bounded first column of vertical coordinate $O(1/K)$, since the
+determinant is still $o(1/K)$.
+
+By \cite[Section 6]{shear} there are at least two nonparallel
+short vectors. The labels $A,B$ are neither short nor active
+by the lower bound $1/\sqrt B$ on nonzero absolute vertical
+coordinates. Of the five remaining labels four form the square
+\[
+ \begin{matrix}
+ C&\longleftrightarrow&AC\\
+ \updownarrow&&\updownarrow\\
+ BC&\longleftrightarrow&ABC
+ \end{matrix}
+\]
+and the last is $AB$. Pass to a subsequence fixing the roles and
+parallelism relations and making $K|v_{j,2}|$ bounded or tending
+to infinity for each inactive column.
+
+\smallskip
+\noindent\textbf{Two different short directions in the square.}
+They occupy opposite corners. Neither other corner can be short
+or active, being adjacent to both. An active index exists, hence
+$AB$ is the only active one. There are exactly two short directions.
+The first restriction gives $K^4=o(AB)$, contrary to
+$AB\le B^2=O(K^4)$.
+
+\smallskip
+\noindent\textbf{At most one short direction in the square.}
+Now $AB$ is short and the square has a short vertex of different
+direction. By \eqref{third} some active first column is parallel
+to neither direction. It has to be opposite the chosen short
+vertex. The other two corners are adjacent to both and cannot be
+short or active. There is just one active index. Every inactive
+vertex has a short neighbor, including $A,B$ which are adjacent
+to $AB$. If $K|v_{j,2}|$ is bounded its column is parallel to
+the neighboring short vector. The second restriction gives a
+contradiction. This completes the proof of Theorem~\ref{runs}.
+
+\section{Transfer to integral lengths}
+
+For Theorem~\ref{main} use the sign change at $J$ as the main
+one. The remaining three primes give exactly the seven nontrivial
+character labels in \eqref{list}. Condition \eqref{size} implies
+$J/a\to\infty$. Apply the local decomposition of
+\cite[Section 7]{shear}. At each stage first fix the input bound
+and number of pairs. To each pair assign an offset progression
+of fixed step $W$ and span $K\asymp\sqrt{J/a}$. A competitor
+with any nonconstant component gives \eqref{dec}. Since $K^2\gg B$,
+Theorem~\ref{runs} guarantees an inadmissible position in each
+progression for all sufficiently late blocks. The recovery of
+cross products, reverse merges, uniqueness and normality now follow
+from \cite[Section 8]{shear}. This proves Theorem~\ref{main}.
+
+In the more general setting of \cite{shear} one can likewise use
+any sublist of \eqref{list} under the same growth conditions.
+Here the basic labels $A,B,C,J$ remain pairwise coprime odd
+squarefree products with the stipulated sign changes. Keep the
+unramified base hypothesis and use input width $D/2$ when copying
+columns with a compensating radical. In particular the boundary
+family in \cite[Section 9]{shear} satisfies \eqref{size} in its
+stated field, keeping the primes of the main label together.
+Two independent short vectors may persist throughout the window
+even though admissibility cannot. Whether $J/a\to\infty$ alone
+suffices for four primes remains open.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{shear} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-three-lattices-v1/infinite-multiquadratic/papers/mq-three-lattices/mq-three-lattices.pdf}{\emph{Simultaneous shears of binary lattices and multiquadratic sums of squares}}.
+\bibitem{matrix} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}.
+\end{thebibliography}
+\endgroup
+\end{document}

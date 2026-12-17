@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "script_sha256": "d2a9ce7ccb7ea8942dc61ac73fcd604ec535bdb9757fc3f321beda25f464fc83",
+  "scope": "Finite arithmetic and path identities. No test of length or uniqueness.",
+  "field": {
+    "degree": 8,
+    "input_rows": 5,
+    "inverse_merges": 15,
+    "inverse_multipliers": 5,
+    "type_checks": 15,
+    "subsets": 32,
+    "ordered_positive_differences": 496,
+    "product_samples": 496,
+    "wrong_multiplier_integral": false
+  },
+  "logarithmic_bounds": 48,
+  "reuse": {
+    "pool_patterns": 4096,
+    "suffix_minima": 1376,
+    "gap_inequalities": 1872,
+    "joint_products": 4096
+  },
+  "halving": {
+    "patterns": 16384,
+    "products": 32768,
+    "equality": 729
+  }
+}

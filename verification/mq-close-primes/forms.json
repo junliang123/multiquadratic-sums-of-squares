@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "script_sha256": "a7f49adca7830243f8b7358b01b85fb1880fcb0bce5bb1bdb8acb76ba69339a9",
+  "scope": "Reduced forms for all divisors of five sample products and finite strip tests. No enumeration of competing representations.",
+  "examples": [
+    {
+      "n": 27,
+      "p_factors": [
+        2917
+      ],
+      "q_factors": [
+        3137
+      ],
+      "w": "9150629",
+      "m": 3025,
+      "pairs": 2,
+      "both_composite": 0,
+      "vector_tests": 96,
+      "sorted_pairs_sha256": "9d0358a74306443544ddb5a3b3b4693a291b286c91a09599648e01aee3543708",
+      "balanced_pair": [
+        2917,
+        3137,
+        [
+          -28,
+          -1
+        ],
+        [
+          -27,
+          -1
+        ]
+      ]
+    },
+    {
+      "n": 4111,
+      "p_factors": [
+        5,
+        73,
+        89,
+        2081
+      ],
+      "q_factors": [
+        13,
+        17,
+        29,
+        61,
+        173
+      ],
+      "w": "4572157275117445",
+      "m": 67617729,
+      "pairs": 256,
+      "both_composite": 246,
+      "vector_tests": 12288,
+      "sorted_pairs_sha256": "bbd00a57f997cc95d0cba55ba7ae6ac1eea0d99b06404f58402e06dbe84e23a8",
+      "balanced_pair": [
+        67601285,
+        67634177,
+        [
+          -4112,
+          -1
+        ],
+        [
+          -4111,
+          -1
+        ]
+      ]
+    },
+    {
+      "n": 19992,
+      "p_factors": [
+        41,
+        1741,
+        22397
+      ],
+      "q_factors": [
+        97,
+        101,
+        293,
+        557
+      ],
+      "w": "2556162159460050629",
+      "m": 1598800225,
+      "pairs": 64,
+      "both_composite": 56,
+      "vector_tests": 3072,
+      "sorted_pairs_sha256": "57dafeef71d57ada12dc2cfab798aa297bfa298b6275ba4e8eb824441825d4c2",
+      "balanced_pair": [
+        1598720257,
+        1598880197,
+        [
+          -19993,
+          -1
+        ],
+        [
+          -19992,
+          -1
+        ]
+      ]
+    },
+    {
+      "n": 31602,
+      "p_factors": [
+        673,
+        1721,
+        3449
+      ],
+      "q_factors": [
+        53,
+        241,
+        257,
+        1217
+      ],
+      "w": "15959002496127600629",
+      "m": 3994872025,
+      "pairs": 64,
+      "both_composite": 56,
+      "vector_tests": 3072,
+      "sorted_pairs_sha256": "e33cf55b8aa86f7eeb919b497a8d09d1116b480c662f588af1d560da116a9b14",
+      "balanced_pair": [
+        3994745617,
+        3994998437,
+        [
+          -31603,
+          -1
+        ],
+        [
+          -31602,
+          -1
+        ]
+      ]
+    },
+    {
+      "n": 43287,
+      "p_factors": [
+        37,
+        569,
+        577,
+        617
+      ],
+      "q_factors": [
+        193,
+        2357,
+        16477
+      ],
+      "w": "56178482121937890629",
+      "m": 7495230625,
+      "pairs": 64,
+      "both_composite": 56,
+      "vector_tests": 3072,
+      "sorted_pairs_sha256": "7b064cd12b6ab6c085d1de1c3dddae97a40099f7bc783acce2c21be1add175e9",
+      "balanced_pair": [
+        7495057477,
+        7495403777,
+        [
+          -43288,
+          -1
+        ],
+        [
+          -43287,
+          -1
+        ]
+      ]
+    }
+  ],
+  "strips": {
+    "primitive_rows": 31300,
+    "directions": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ]
+    ],
+    "dyadic_ranges": 15,
+    "groups": 180,
+    "determinant_checks": 137,
+    "counts": [
+      {
+        "B": 0,
+        "maximum": 2,
+        "bound": 2
+      },
+      {
+        "B": 1,
+        "maximum": 2,
+        "bound": 26
+      },
+      {
+        "B": 2,
+        "maximum": 4,
+        "bound": 50
+      },
+      {
+        "B": 4,
+        "maximum": 8,
+        "bound": 98
+      }
+    ]
+  },
+  "contrasts": {
+    "even_reduction": [
+      2,
+      0,
+      2
+    ],
+    "short_vector_a": [
+      17,
+      4097,
+      16777217,
+      68719476737
+    ],
+    "pell_directions": 18
+  }
+}

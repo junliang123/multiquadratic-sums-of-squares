@@ -1,0 +1,550 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Unique sums of squares in every infinite subfield of a real multiquadratic field}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\operatorname{Gram}}
+\newcommand{\tr}{\mathsf T}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.10}
+\raggedbottom
+\title[All infinite subfields of a multiquadratic field]{Unique sums of squares in every infinite\\ subfield of a real multiquadratic field}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. The arguments and the separate asymptotic matrix input await external review and formal verification.}
+\begin{document}
+\begin{abstract}
+We construct a real multiquadratic field $K$ in which every
+infinite subfield contains infinitely many fields of each degree
+$D=2^d\ge2$ admitting $3D/2$ squares with unique representations
+for all their subsums, even over the maximal real multiquadratic
+field. An independent integral matrix result raises the number
+of squares to order $D^2/\log^2D$ for large $D$. We can prescribe
+the number of prime factors in every generating radicand. In
+particular the largest prime factor of every squarefree $w$
+with $\sqrt w\in K$ can be $w^{o(1)}$ as $w\to\infty$.
+The argument joins partial recovery of a Gram matrix to two
+instances of an earlier recovery identity. The input bound
+survives arbitrarily many joins.
+\end{abstract}
+\maketitle
+
+\section{The order of the quantifiers}
+
+Put $\Omega=\Q(\sqrt n:n\ge1)$. For an algebraic field $E$ write
+$\OO_E$ for its ring of integers, $\ell_E(x)$ for the least number
+of integral squares representing $x$, and $P(\OO_E)$ for the
+supremum of finite lengths. Uniqueness allows permutation,
+individual sign changes and insertion or deletion of zero terms.
+The competing representations have arbitrary finite length.
+Write $J(w)$ for the largest prime factor of $w>1$.
+
+\begin{thm}\label{main}
+Given any sequence of positive integers $t_i$, there exist
+pairwise coprime squarefree $b_i$, each a product of $t_i$ primes
+congruent to one modulo four, with ratio of largest to smallest
+factor tending to one, for which the following holds.
+Set $K=\Q(\sqrt{b_i}:i\ge1)$. For every $E\subseteq K$ with
+$[E:\Q]=\infty$ and every $D=2^d\ge2$, there are infinitely
+many different $F\subseteq E$ of degree $D$ with nonzero
+$y_1,\ldots,y_r\in\OO_F$, $r=3D/2$, such that every
+$S_I=\sum_{j\in I}y_j^2$ has a unique representation over
+$\OO_\Omega$. In particular,
+\[
+       \ell_F(S_I)=\ell_E(S_I)=\ell_\Omega(S_I)=|I|,
+       \qquad P(\OO_F)\ge r,\qquad P(\OO_E)=\infty .
+\]
+The absolute traces of the $S_I$ are distinct. Every nonempty
+product of nonzero differences $S_I-S_{I'}$, with repetitions
+allowed, is completely normal in $F$, meaning that its conjugates
+over each intermediate field form a relative basis.
+
+Using the independent matrix theorem of \cite[Section 1]{matrix},
+for all sufficiently large powers of two one can also take
+\[
+            r=\left\lfloor e^{-10^7} D^2/(2\log^2 D)\right\rfloor ,
+\]
+possibly with different choices of $F$. When $t_i\to\infty$ we
+have $J(w)=w^{o(1)}$ along all positive squarefree $w\to\infty$
+with $\sqrt w\in K$.
+\end{thm}
+
+In \cite[Theorem 4]{density}, simultaneous control of products of
+two radicands sufficed for all finite-index subfields. An infinite
+subfield can force arbitrarily many factors. If one allows a
+single very large prime at each step, \cite[Theorem 1]{cubic}
+already gives an all-subfields example by the linear algebra of
+Section~\ref{fields}, pairing disjoint words if necessary to ensure
+at least two primes per word. Here the entire sequence $(t_i)$ can be
+specified, including sequences along which no single prime takes
+a positive proportion of the logarithm of any large radicand.
+The construction precedes the choice of $E$. Selection of this
+strength in an arbitrary given infinite real multiquadratic field
+remains open in this work.
+
+\section{Joining two recovery statements}
+
+For squarefree $a>1$ congruent to one modulo four, set
+\[
+ L_a=\Q(\sqrt p:p\text{ prime},\ p\nmid a),\qquad
+ m_a=\text{largest odd integer below }\sqrt a .
+\]
+Write $X^2=X\cdot X$ for columns. A pair of integral columns
+$X,Z$ of equal length has bound $Q$ if $X^2,Z^2\le Q$ under
+all real embeddings. Throughout, $Q$ is a positive integer.
+A position $h=m_a-2k$, $k$ a nonnegative integer, is good for
+$(a,Q)$ when the implication
+\begin{equation}\label{good}
+\begin{aligned}
+ (Y')^2&=\left(X+\frac{h+\sqrt a}{2}Z\right)^2\\
+ &\Longrightarrow\quad
+ Y'=X'+\frac{h+\sqrt a}{2}Z',\qquad
+ \G(X',Z')=\G(X,Z)
+\end{aligned}
+\end{equation}
+holds for every such input over $\OO_{L_a}$ and every integral
+column $Y'$ over $\Omega$, with $X',Z'$ integral over $L_a$.
+This is the property of \cite[Section 1]{density} in terms of
+the odd numerator.
+
+Take coprime positive squarefree $A,B\equiv1\bmod4$, $B>1$,
+and put $w=AB$. For a position $n=m_w-2k$ we ask first for
+a relative property. For inputs over $\OO_{L_B}$ of bound $Q$,
+the equality in \eqref{good} with $(a,h)=(w,n)$ should imply
+\begin{equation}\label{relative}
+ 2Y'=V+(n+\sqrt w)W,\qquad V,W\text{ over }L_B,\qquad
+                  \G(V,W)=\G(2X,Z).
+\end{equation}
+These columns may contain old prime roots and denominators.
+
+\begin{lemma}\label{join}
+Suppose $n$ has property \eqref{relative}. If $A=1$ then $n$
+is good for $(w,Q)$. For $A>1$ the same conclusion holds whenever
+there is a good $h$ for $(A,Q)$ with
+\begin{equation}\label{gap}
+                \sqrt A-|h|>4\sqrt Q,\qquad n\equiv h\pmod{2A}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the original inputs over $\OO_{L_w}$. Put $U=V+nW$.
+Adding and subtracting the image of $Y'$ under a sign change
+of one prime root from $B$ gives integral $U$ and $\sqrt B\sqrt A W$.
+Every finite layer of $L_B$ is unramified at all primes of $B$.
+There $\sqrt A W$ has integral valuations bounded below by
+$-1/2$, hence is integral everywhere. As $(\sqrt B\pm1)/2$
+are integral, so are $(U\pm\sqrt A W)/2$. For $A=1$ this gives
+integral $W,V/2$ by oddness of $n$.
+
+For $A>1$, the congruence gives integral columns
+$Y_\pm=(V+(h\pm\sqrt A)W)/2$. By \eqref{relative} their
+squares are $(X+(h\pm\sqrt A)Z/2)^2$. Use \eqref{good} at $h$,
+conjugating the negative instance by a sign change in $A$ and
+back. We get
+\[
+     2Y_+=2X_1+(h+\sqrt A)Z_1,\qquad
+     2Y_-=2X_2+(h-\sqrt A)Z_2
+\]
+over $\OO_{L_A}$ with both Gram matrices equal to $\G(X,Z)$.
+Write $\Delta X=X_1-X_2,\ \Delta Z=Z_1-Z_2$. From
+$(Y_+-Y_-)^2=AZ^2$ compare the constant terms over $L_A$,
+using $(Z_1+Z_2)^2=4Z^2-(\Delta Z)^2$. This yields
+\[
+           (2\Delta X+h\Delta Z)^2=A(\Delta Z)^2 .
+\]
+Thus $(\sqrt A-|h|)\|\Delta Z\|\le4\sqrt Q$ at every embedding.
+A nonzero algebraic integer has some absolute conjugate at
+least one. So $\Delta Z=0$, and then $\Delta X=0$. It follows
+that $W=Z_1$ and $V=2X_1$. Independent prime signs give
+$L_A\cap L_B=L_w$, as required.
+\end{proof}
+
+\subsection*{The gap cannot simply be omitted}
+For $Q=1,A=29,h=5$ the old position is good. Indeed the same
+integrality argument with the prime 29 gives integral coordinates
+in $1,\theta$, where $\theta=(5+\sqrt{29})/2$ and $\theta^2=1+5\theta$.
+The constant term gives $(X')^2+(Z')^2\le2$. The other coefficient
+then gives $|(Z')^2-Z^2|\le4/5$ everywhere, forcing equality of
+the two Gram matrices. But take $X=(1,0)$, $Z=(0,1)$ and
+\[
+ W=(2X+5Z)/\sqrt{29},\qquad V=\sqrt{29}Z-5W .
+\]
+These have the Gram matrix in \eqref{relative}. For $n=5+58j$
+they give the integral competitor
+\[
+ Y'=\left(\sqrt B,\frac{\sqrt{29}+5\sqrt B}{2}\right)
+                         + j\sqrt{29}(2,5).
+\]
+Uniqueness of the expansion over $L_B$ and $W\notin L_w^2$
+preclude \eqref{good}. For a sufficiently large prime $B\equiv
+1\bmod4$, one may choose such an $n$ in the relative interval
+below. This is a failure of the proposed join even at a
+relatively good position.
+
+In fact $2\sqrt{2Q}$ in place of $4\sqrt Q$ suffices in
+\eqref{gap}. If two coordinates of $\Delta Z$ are nonzero,
+the average of its squared norm over the conjugates is at least
+two by the norm inequality for each coordinate. If just one
+differs, equality of the two squared norms forces the difference
+to be twice a nonzero algebraic integer. See \cite{joincheck}
+for an example with gap greater than $2.82\sqrt Q$. Again, fix
+the old data, take a sufficiently large new prime and select the
+required congruence inside the relative interval.
+
+\section{One new block for every small old radicand}
+
+\begin{thm}\label{pool}
+For sufficiently large absolute $c_0$ and a fixed $L>1$ as in
+\cite[Section 5]{density}, put
+\[
+ t\ge1,\quad s_t=\lceil\exp(c_0t2^t)\rceil,\quad
+       x\ge\exp(s_t^2),\quad R=x^{1/(40s_t)} .
+\]
+Choose $t$ distinct primes congruent to one modulo four uniformly
+without replacement from $[x,Lx]$, with product $B$. With probability
+at least $1-R^{-2}$, the following holds simultaneously for every
+squarefree $1\le A\le R$ congruent to one modulo four. There are
+$\lceil R\rceil$ consecutive integers $k$ in $[R,R^{s_t}]$ for
+which $n=m_{AB}-2k$ satisfies \eqref{relative} at bound
+$\lfloor R\rfloor$. The interval may depend on $A,B$. All such
+$n$ are positive and $\sqrt{AB}-n>4\sqrt{\lfloor R\rfloor}$.
+\end{thm}
+
+\begin{proof}
+We adapt the geometric count and the rational span argument
+of \cite[Sections 2 and 3]{density}. We give the details of the
+dependence on $A$ since an extra dimension for every old sign
+would change the conclusion.
+
+\subsection*{The complementary pairs}
+Write $w=AB$, $m=m_w$, $\theta=(m+\sqrt w)/2$ and $Q=\lfloor R\rfloor$.
+Use only the $t$ signs from $B$. For each $1<d<e$ with $de=B$
+use the pair $(a_j,b_j)=(d,Ae)$, ordered by increasing $d$.
+There are $h=2^{t-1}-1$ such pairs, each with $x\le a_j<b_j$.
+Write the competitor uniquely as
+\[
+ Y'=R_1+\theta W+\sum_{j=1}^h(c_j\sqrt{a_j}+d_j\sqrt{b_j}).
+\]
+The columns are over $L_B$ and become integral after multiplication
+by $2^t\sqrt A$. Indeed signed sums give $2^t$ times each radical
+component. Removing a radical supported on $B$ preserves
+integrality of the scaled coefficient by unramifiedness at the
+odd primes involved. Replacing $\sqrt e$ by $\sqrt{Ae}$ and
+$\sqrt B$ by $\sqrt w$ costs a factor $\sqrt A$.
+
+Use $\rho=R^{-2}$. For a pair $(a,b)$ consider the lattice of
+$(u/\sqrt b,\sqrt a\,u-\sqrt b\,v)$ for integral $u,v$.
+First discard $w$ with any such lattice having a nonzero vector
+shorter than $\rho$. For each remaining pair fix a unimodular
+basis change $P_j$ with rows $r_j,s_j$, as in \cite[Section 2]{density}.
+The matrix with rows $r_j/\sqrt{b_j}$ and
+$\sqrt{a_j}r_j-\sqrt{b_j}s_j$ and its inverse have norm $O(1/\rho)$.
+Let $C_j$ be the Gram matrix of the two columns obtained by applying
+$P_j^{-1}$ to the pair of coefficients at each entry. Set
+\[
+ S=X-kZ,\qquad f=Z^2-W^2,\quad g=S\cdot Z-R_1\cdot W,\quad
+ l=S^2-R_1^2 .
+\]
+Averaging over the subgroup fixing $\sqrt B$ and comparing
+coefficients over $L_B$ gives
+\begin{equation}\label{equations}
+\begin{aligned}
+ mf+2g&=4\sum_j r_j C_j s_j^{\tr},\\
+ \sum_j(a_j r_j C_j r_j^{\tr}+b_j s_j C_j s_j^{\tr})
+     &=l+mg+(w+m^2)f/4,\\
+ l+2kg+k^2f&=X^2-(R_1+kW)^2\le Q .
+\end{aligned}
+\end{equation}
+In any embedding $\sigma$ of $L_B$ use the coset whose sign on
+$\sqrt B$ is $\varepsilon\,\sigma(\sqrt A)/\sqrt A$ for the
+branch $\varepsilon=\pm1$. This keeps the mixed term in each
+squared norm paired with the actual sign of $\sqrt w$.
+With $H_0=Q(k+2)^2$, the two averages bound
+\[
+ \|R_1+\theta_\pm W\|^2+
+ \sum_j\|\sqrt{a_j}c_j\pm\sqrt{b_j}d_j\|^2
+ \le\begin{cases}wH_0 &(+),\\ H_0 &(-).\end{cases}
+\]
+Subtract the main columns and use the small branch. Add the
+mixed columns, divide by $2\sqrt w$ and use the inverse matrices
+on these and the small branch. As in \cite[Section 3]{density},
+every coordinate of $u=(f,g,l,(C_j)_j)$ is bounded at every
+embedding by $9\rho^{-2}H_0$ and $4^t A u$ is integral.
+
+If all $C_j$ vanish, $mf+2g=0$ forces $f=0$ since
+$m\ge R^{4s_t}$ dominates the coordinate bound times $2\cdot4^t A$.
+Now $g=l=0$, which gives \eqref{relative} with $V=2(R_1+kW)$.
+This handles $t=1$ throughout the window. Every failure for
+$t>1$ has some conjugate with $\sum_j\operatorname{tr}C_j\ge
+(4^t A)^{-1}$ by the denominator bound on the transformed columns.
+
+\subsection*{Uniformity in the old factor}
+Set $M=3\cdot2^{t-1}$, $D_0=(100M)^6$, $b_0=20D_0$ and
+$T_i=R^{b_0^i}$ for $0\le i\le M$. Enlarge $c_0$ so
+$s_t\ge10D_0 b_0^{M+1}$ and $R\ge\max(8,2^t)$.
+Use $\lceil R\rceil$ consecutive shifts starting at $\lceil T_i\rceil$
+in each interval. If all intervals contain a failure, collect
+one witness and all its conjugates per interval. At some $i\ge1$
+the new rows lie in the span $U$ of the earlier rows, by dimension.
+
+Write $T=T_{i-1}$. Earlier shifts are at most $3T$, and
+$4^t A\le T^3$. The scaled rows have absolute conjugates at most
+$T^{13}$ and the maximal minors of a row basis at most $T^{15M}$.
+Ratios of nonzero maximal minors are rational by Galois stability
+of the span. For a reduced ratio $a/b$, the respective integral
+minors are divisible by $a,b$, so taking norms bounds both by
+$T^{15M}$ in absolute value. Normalizing an invertible set of
+columns thus gives at most $2^M(4T^{30M})^{M^2}\le T^{D_0}$
+possible spaces, across all choices of $A,B$ at this step.
+
+Clearing denominators gives defining equations with coefficients
+at most $T^{100M^2}$. Projection onto the matrices is injective.
+Otherwise minors of order at most three give a nonzero pure
+scalar integer solution of height at most $T^{D_0}$. The first
+two lines of \eqref{equations} hold on $U$ and $m>2T^{D_0}$,
+which precludes this solution. On the compact section with all
+$C_j$ positive semidefinite and total trace one, solving three
+independent equations bounds $|f|+|g|+|l|$ by $T^{D_0}$.
+The normalized later witness has
+$l+2kg+k^2 f\le4^t A Q\le T^4$ and $k\ge T^{b_0}$.
+Choose once per space a point minimizing $f$. It satisfies
+$f\le T^{2D_0-b_0}$. Some $C_j$ has eigenvalue at least
+$1/(2h)$ with unit eigenvector $z$. The second equation gives
+\[
+ \frac{b_j}{2h}|s_jz|^2
+     \le(1+m)T^{D_0}+wT^{2D_0-b_0}\le3wT^{2D_0-b_0},
+ \qquad |s_jz|\le T^{-8D_0}\sqrt{a_j}.
+\]
+In particular the direction is independent of the individual
+factorization yielding that space.
+
+\subsection*{Counting the products}
+For $Y\le w<2Y$ the short vectors cost $O(\rho^2Y\log(2Y))$.
+A fixed direction with $|s_jz|\le\delta\sqrt{a_j}$ costs
+$O(\rho^{-7}(Y/x+\delta Y\log(2Y)))$ by the two geometric counts
+in \cite[Section 2]{density}, since $a_j\ge x$. Summing over
+the spaces and steps, the width coefficient is
+$O(MR^{14-7D_0})$ and the other coefficient is $O(R^{s_t})$.
+Thus the total number of exceptions in this interval is
+\[
+                  O\bigl(Y(R^{-4}\log(2Y)+R^{s_t}/x)\bigr).
+\]
+The primes of $w$ below $x$ recover $A$ uniquely. The count
+already covers all $A$ at once. Sum over dyadic intervals from
+$x^t$ to $R(Lx)^t$ and divide by the number of prime subsets,
+at least $(c x/(t\log x))^t$ for an absolute $c>0$.
+With $v=\log x$, the failure proportion is at most
+\[
+      (Ctv)^{t+1} R^{-3}\le R^{-2}.
+\]
+Here $R^{s_t}=x^{1/40}$ and we can ensure
+$(t+1)\log(Ct s_t^2)\le s_t/40$ for all $t$, then use
+$v\ge s_t^2$ and monotonicity of $\log(Ctv)/v$.
+Finally $R\le k\le x^{1/40}$ gives the asserted gap and sign.
+\end{proof}
+
+\section{All finite products and all infinite subfields}\label{fields}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $x_i\ge\exp(s_{t_i}^2)$ successively, with $x_{i+1}>Lx_i$,
+so that $R_i=x_i^{1/(40s_{t_i})}$ increases to infinity and
+\begin{equation}\label{prefix}
+         \prod_{j<i}(Lx_j)^{t_j}\le R_i,\qquad
+                     H_i=\lfloor R_i^{1/(2t_i)}\rfloor\to\infty .
+\end{equation}
+Divide each interval $[x_i,Lx_i]$ into $H_i$ equal parts and use
+one containing the most candidate primes, at least $N_i/H_i$
+if $N_i$ denotes the total. This is at least $2t_i$ for our
+choices. Restricting the choice of subsets to this part increases
+the failure proportion by at most $(2H_i)^{t_i}$ by the ratio
+of binomial coefficients. Since $2^{t_i}\le\sqrt{R_i}$, at least $1-R_i^{-1}$ of these
+subsets still work in Theorem~\ref{pool}. Their prime ratios
+are at most $1+(L-1)/H_i$. Choose any one such product $b_i$
+at each level. The lists can be prepared independently.
+
+For every nonempty finite $I$ set $w=\prod_{i\in I}b_i$ and
+$Q=\lfloor R_{\min I}\rfloor$. We claim there is a positive good
+position $n$ for $(w,Q)$ with $\sqrt w-n>4\sqrt Q$.
+Take $i=\max I$, $B=b_i$, $A=w/B\le R_i$. When $A=1$ use
+Theorem~\ref{pool} and Lemma~\ref{join}. Otherwise the earlier
+product has a good position $h$ with the same bound and gap by
+induction. The new interval has at least $A$ consecutive shifts.
+As $k$ increases by one, $n$ decreases by two. We can therefore
+impose $n\equiv h\bmod 2A$. Lemma~\ref{join} completes the induction.
+The input bound depends only on the first level used.
+
+The square classes of $E$ form a subspace of
+$\bigoplus_{i\ge1}\mathbb F_2$, a word $u$ corresponding to
+$b(u)=\prod_{u_i=1}b_i$ with $\sqrt{b(u)}\in E$. These radicals
+span $E$ over $\Q$. Indeed, intersect $E$ with each finite layer
+and take the characters trivial on the corresponding subgroup,
+then take the union. For infinite $E$ the subspace is infinite
+dimensional even after setting any finite prefix equal to zero.
+Choose nonzero words successively beyond all previous supports.
+The preceding good positions then have bounds tending to infinity.
+
+Apply \cite[Theorem 3 and Section 6]{density}. That transfer takes
+one good position per radicand, separates the cross terms by
+integer shears, and preserves the uniqueness of the initial Gram
+representations for every subset. It also gives distinct traces
+and complete normality of the products of differences. Its
+$3D/2$ rows use direct sums of the three rows $(1,0),(0,1),(1,1)$.
+The larger choice alone needs \cite{matrix}. Repeating beyond
+any previous finite supports gives infinitely many different
+fields of the prescribed degree.
+
+Finally each positive squarefree $w>1$ with $\sqrt w\in K$
+is a product of generating blocks. If $i$ is the last index
+used, then $J(w)\le Lx_i$ and $w\ge x_i^{t_i}$. This proves
+the last assertion.
+\end{proof}
+
+\section{Bounds for the chosen fields}
+
+Take $t_i=t$ fixed and choose $\log x_i=c\lambda^i$ with
+$\lambda>1+80t s_t$ and $c$ sufficiently large. This satisfies
+\eqref{prefix}. Let $r_E(n)$ be the dimension of the subspace
+of words in $E$ supported in $[1,n]$. Let $M_E(n)$ be the largest
+number of disjoint intervals in $[1,n]$ each supporting a nonzero
+word.
+
+\begin{thm}\label{size}
+If $M_E(n)\ge\eta n$ eventually for $0<\eta\le1$, then for all
+sufficiently large $D=2^d$ each row count in Theorem~\ref{main}
+admits at least one choice with
+\[
+     \log|\operatorname{disc}F|+
+       \log(2+\max_{j,\sigma}|\sigma y_j|)
+                   \le D^{O_{t,\lambda,c}(1/\eta)} .
+\]
+Without requiring the representations, the existence in $E$,
+at every sufficiently large such degree, of a field with
+$\log|\operatorname{disc}F|\le D^{O_E(1)}$ is equivalent to
+$\liminf r_E(n)/n>0$.
+\end{thm}
+\begin{proof}
+For any degree $D$ subfield $F$ write $U$ for the union of
+the supports of its words. Then
+\begin{equation}\label{disc}
+               \operatorname{disc}F=\left(\prod_{i\in U}b_i\right)^{D/2}.
+\end{equation}
+The trace determinant of the radical basis gives the right side
+times $D^D$, since each active coordinate occurs in half the words.
+The index is a power of two. Indeed $D$ times each character
+projection of an integer is integral, and a rational multiple of
+the square root of a squarefree integer is integral only for an
+integer multiplier. For independent generators $u_1,\ldots,u_d$
+use all subset products of $(1+\sqrt{b(u_j)})/2$. These are
+integral and their triangular change of basis has diagonal entries
+odd integers divided by $2^{|S|}$ for subsets $S$. As
+$2\sum_S |S|=dD$, this lattice has odd discriminant, proving
+\eqref{disc}. Consequently a polynomial bound for the logarithm
+is equivalent to being able to choose $d$ independent words on
+the first $O_E(d)$ indices, which gives the asserted rank criterion
+by monotonicity.
+
+For the representation bound use the transfer in
+\cite[Section 6]{density}. After the initial change of columns
+the squared norm bound satisfies $\log(2+N_0)=O(D^2)$.
+At a step with $a$ pairs and bound $N$, it suffices to have
+$Q\ge N(1+a(2N+1))^2$. With a positive numerator below $\sqrt w$,
+the new bound is at most $C w N$, since the extra shear has
+size at most $a(2N+1)\le\sqrt Q$ and $Q\le w$.
+After using indices up to $j$, disjointness therefore gives
+$\log(2+N)\ll D^2+\log x_j$. Omitting an initial $O_{t,\lambda,c}(d+1)$
+indices suffices for the first step. Subsequently leaving a fixed
+number of indices after each chosen interval suffices, since
+$\log x_{j+g}=\lambda^g\log x_j$ and the available input at
+$j+g$ is $\lfloor x_{j+g}^{1/(40s_t)}\rfloor$.
+Each omitted coordinate costs at most one disjoint interval.
+Thus $O_{t,\lambda,c}(d/\eta)$ indices suffice for $d$ steps
+once the assumed inequality applies. Use \eqref{disc} and the
+last norm bound.
+\end{proof}
+
+\subsection*{Why the conditions differ}
+For $r_E(n)\ge\delta n$ eventually and an integer $a>1/\delta$,
+each sufficiently late interval $(a^j,a^{j+1}]$ supports a
+nonzero word by dimension. This still gives an upper bound
+$\exp(D^{O_E(1)})$ for the sum of logarithms with witnesses.
+
+There need not be linearly many disjoint words. In every interval
+$[2^j,2^{j+1})$ of length $m=2^j\ge8$ take a binary linear code
+of dimension $m/4$ with every nonzero weight greater than $m/8$.
+For a random linear map from dimension $m/4$ to dimension $m$,
+the expected number of nonzero inputs with image of weight at
+most $m/8$ is bounded by
+\[
+        2^{m/4-m}4^{m/8}(1+1/4)^m=(5/(4\sqrt2))^m<1 .
+\]
+Take the direct sum of the codes and the corresponding subfield.
+Completed intervals give lower rank density at least $1/8$.
+Assign each disjoint word to the first interval it meets. At
+most seven can be assigned to a given interval. Hence $d$ disjoint
+words need an index at least $2^{d/7}$. By \eqref{disc} the log
+discriminant of a field generated this way is at least
+$\exp(c' D^{1/7})$ for large $D$ and some $c'>0$. Whether overlapping
+supports suffice for the polynomial bound with witnesses under
+the rank condition remains open here.
+
+\section{A finite example with independently selectable primes}
+
+Here is a small number of levels for which all positions are
+certified directly, without waiting for the asymptotic thresholds
+of Theorem~\ref{pool}. Restrict this example to one prime per
+level. Each row gives two choices $B=k'2^e+1$ and a bound $q$.
+\[
+\begin{array}{c|r|r|r}
+ \text{level}&q&e&\text{choices of }k'\\ \hline
+ 1&2&26&7,\ 37\\
+ 2&3&169&425,\ 491\\
+ 3&4&1059&935,\ 2129
+\end{array}
+\]
+For each entry $3^{(B-1)/2}\equiv-1\bmod B$. The order of
+$3$ modulo each prime divisor is divisible by $2^e$, so each
+divisor is larger than $\sqrt B$ and $B$ is prime.
+
+For one new prime, the expansion has no mixed terms and
+$\sqrt A W$ is integral by sign subtraction. Hence $Af$ is
+integral. From the two branch estimates
+$\|W\|\le2\sqrt{H_0}$ and $\|R_1\|\le3\sqrt{H_0}$ one gets
+$|g|\le7H_0$ under all embeddings. Thus
+$m_{AB}>18Aq(k+2)^2$ suffices for \eqref{relative} at bound $q$
+by $mf+2g=0$. No choice of $\rho$ is needed.
+
+For each earlier product $A$ (including one), the shifts
+$4q\le k\le4q+A-1$ all meet this strict inequality and give
+positive positions. The least integer part of
+$m_{AB}/(18Aq(A+4q+1)^2)$ across the example is six.
+Use the first shift for $A=1$, otherwise the unique shift
+satisfying the congruence of Lemma~\ref{join}. Each step
+retains the bound at the first level used. This verifies the
+numerical hypotheses for $3^3-1=26$ different nonempty choices
+of a product, or 56 occurrences across the eight full selections.
+
+The independent records in \cite{checks} test finite identities,
+examples and inequalities. They do not establish the infinite
+statements.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{cubic} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-cubic-screen-v1/infinite-multiquadratic/research/open-directions/mq-cubic-screen.md}{\emph{Two congruences and short intervals}}, Theorem 1.
+\bibitem{density} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-density-blocks-v1/infinite-multiquadratic/papers/mq-density-blocks/mq-density-blocks.pdf}{\emph{Density and length of sums of squares along multiquadratic radicals}}.
+\bibitem{matrix} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}}, Section 1.
+\bibitem{joincheck} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-hereditary-v1/infinite-multiquadratic/audits/mq-hereditary/glue.md}{joining lemma and counterexamples}, Sections 3 and 4.
+\bibitem{checks} Accompanying
+\href{https://github.com/junliang123/sums-of-squares-research/tree/mq-hereditary-v1/infinite-multiquadratic/verification/mq-hereditary}{verification programs and exact records}.
+\end{thebibliography}
+\endgroup
+\end{document}

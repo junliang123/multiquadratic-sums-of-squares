@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "script_sha256": "bd036dfe6cbf2538416c7890a667558c9110089f3914f8ef148554230ad2edbc",
+  "scope": "Finite exact checks on integral traces, a unit-cost example, and unordered triples with repetition. No enumeration in an infinite field.",
+  "primes": [
+    3,
+    5,
+    7,
+    13
+  ],
+  "basis": {
+    "zeta_trace_gram": [
+      [
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -4
+      ],
+      [
+        0,
+        0,
+        -4,
+        0
+      ],
+      [
+        0,
+        -4,
+        0,
+        0
+      ]
+    ],
+    "zeta_discriminant": 256,
+    "xi_squares": [
+      -3,
+      5,
+      -7,
+      13
+    ],
+    "basis_size": 64,
+    "all_negative_vertex": {
+      "w5": 0,
+      "w5_squared_after_reduction": 1
+    }
+  },
+  "vertices_per_row": 16,
+  "tests": [
+    {
+      "p": 3,
+      "distinct_differences": 27,
+      "triples_tested": 3654,
+      "triples_satisfying_premise": 211,
+      "vertex_tests_on_valid_triples": 3376,
+      "odd_energy_one": 81,
+      "nonzero_even_spectrum": 129,
+      "fractional_odd_spectrum": 57,
+      "both_features": 15
+    },
+    {
+      "p": 5,
+      "distinct_differences": 30,
+      "triples_tested": 4960,
+      "triples_satisfying_premise": 211,
+      "vertex_tests_on_valid_triples": 3376,
+      "odd_energy_one": 123,
+      "nonzero_even_spectrum": 147,
+      "fractional_odd_spectrum": 39,
+      "both_features": 3
+    }
+  ],
+  "four_embeddings": [
+    {
+      "d": 30021,
+      "H_square_classes": [
+        1,
+        15,
+        21,
+        35
+      ],
+      "h_coefficients": [
+        87,
+        22,
+        18,
+        -14
+      ],
+      "small_branch_signs": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "error_scale": 100000000,
+      "upper_bounds_on_scaled_abs_h_minus_rho_sqrt_d": [
+        139881437,
+        615984749,
+        72130537,
+        974858053
+      ]
+    },
+    {
+      "d": 30027,
+      "H_square_classes": [
+        1,
+        15,
+        21,
+        35
+      ],
+      "h_coefficients": [
+        86,
+        23,
+        18,
+        -14
+      ],
+      "small_branch_signs": [
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "error_scale": 100000000,
+      "upper_bounds_on_scaled_abs_h_minus_rho_sqrt_d": [
+        145685823,
+        1105014441,
+        213436723,
+        489291077
+      ]
+    }
+  ]
+}

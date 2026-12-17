@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "script_sha256": "3aee5aaa783ca9d091494ad12c3c141c74fea4080a432db5c7df564db72d6860",
+  "scope": "Finite lift tests and exact counterexamples, not a search over all fields.",
+  "enumeration": [
+    {
+      "A": 173,
+      "h": 9,
+      "Q": 1,
+      "d": 23,
+      "B": 10009,
+      "K": 134,
+      "n": 1047,
+      "m": 1315,
+      "signed_vectors": 7,
+      "ordered_same_gram_pairs": 721,
+      "symmetric_only_test": 481,
+      "norm_only_test": 49,
+      "compatible": 49,
+      "distinct": 0,
+      "lifted_checks": 10
+    },
+    {
+      "A": 1237,
+      "h": 29,
+      "Q": 2,
+      "d": 99,
+      "B": 10009,
+      "K": 507,
+      "n": 2503,
+      "m": 3517,
+      "signed_vectors": 19,
+      "ordered_same_gram_pairs": 9937,
+      "symmetric_only_test": 5425,
+      "norm_only_test": 361,
+      "compatible": 361,
+      "distinct": 0,
+      "lifted_checks": 10
+    },
+    {
+      "A": 29,
+      "h": 5,
+      "Q": 1,
+      "d": 1,
+      "B": 10009,
+      "K": 5,
+      "n": 527,
+      "m": 537,
+      "signed_vectors": 7,
+      "ordered_same_gram_pairs": 721,
+      "symmetric_only_test": 481,
+      "norm_only_test": 121,
+      "compatible": 73,
+      "distinct": 24,
+      "lifted_checks": 32
+    }
+  ],
+  "empty_prefix_checks": 810,
+  "counterexamples": [
+    {
+      "A": 29,
+      "h": 5,
+      "Q": 1,
+      "d": 1,
+      "old_offset": 0,
+      "new_primes": [
+        10009
+      ],
+      "B": 10009,
+      "m": 537,
+      "offset_lower_bound": 64,
+      "K": 92,
+      "n": 353,
+      "j": 6,
+      "first": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "second": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "competitor_in_radical_basis": [
+        [
+          "0",
+          "12",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "61/2",
+          "5/2",
+          "0"
+        ]
+      ]
+    },
+    {
+      "A": 1000094002217,
+      "h": 1000007,
+      "Q": 201,
+      "d": 20000542,
+      "old_offset": 20,
+      "new_primes": [
+        10009,
+        10037,
+        10061,
+        10093
+      ],
+      "B": 10201312124289109,
+      "m": 101006292230955,
+      "offset_lower_bound": 1000000,
+      "K": 498445504624,
+      "n": 100009401221707,
+      "j": 50,
+      "first": [
+        [
+          10,
+          -10,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "second": [
+        [
+          -10,
+          10,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "competitor_in_radical_basis": [
+        [
+          "100009401221707/4",
+          "100004701/4",
+          "1000047/4",
+          "1/4"
+        ],
+        [
+          "100009401221707/4",
+          "-100004701/4",
+          "-1000047/4",
+          "1/4"
+        ],
+        [
+          "0",
+          "100",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  ]
+}

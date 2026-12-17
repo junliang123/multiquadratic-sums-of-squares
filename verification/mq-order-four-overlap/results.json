@@ -1,0 +1,661 @@
+{
+  "status": "PASS",
+  "script_sha256": "9e7e91fce9d926c9e9e6f4b0998ff18fdc6a4984088cc21f417bdcede1fba591",
+  "arithmetic": "Each object maps a positive squarefree radicand to a rational coefficient.",
+  "scope": "Finite coefficient identities and two exact lengths in Q(sqrt(13)). Towers, integrality at all primes, and unbounded lengths require the proof.",
+  "cases": [
+    {
+      "case": "d39_e1",
+      "d": 39,
+      "e": 1,
+      "m": {
+        "21": "1"
+      },
+      "base_generators": [
+        {
+          "21": "1"
+        }
+      ],
+      "coordinate_basis": [
+        {
+          "1": "1"
+        },
+        {
+          "21": "-1",
+          "39": "1"
+        },
+        {
+          "2": "1"
+        },
+        {
+          "42": "-1/2",
+          "78": "1/2"
+        }
+      ],
+      "linear_square_roots": [
+        "A",
+        "3B",
+        "3B",
+        "C",
+        "C",
+        "3F"
+      ],
+      "gram_matrix": [
+        [
+          {
+            "1": "1"
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "1": "18"
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "1": "2"
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {
+            "1": "9"
+          }
+        ]
+      ],
+      "ordered_relative_basis_pairs": 16,
+      "ordered_rational_basis_pairs": 64
+    },
+    {
+      "case": "d7_e3",
+      "d": 7,
+      "e": 3,
+      "m": {
+        "1": "1"
+      },
+      "base_generators": [
+        {
+          "33": "1"
+        }
+      ],
+      "coordinate_basis": [
+        {
+          "1": "1"
+        },
+        {
+          "1": "-1",
+          "7": "1"
+        },
+        {
+          "6": "1"
+        },
+        {
+          "6": "-1/2",
+          "42": "1/2"
+        }
+      ],
+      "linear_square_roots": [
+        "A",
+        "B",
+        "B",
+        "2B",
+        "sqrt(6) C",
+        "3F"
+      ],
+      "gram_matrix": [
+        [
+          {
+            "1": "1"
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "1": "6"
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "1": "6"
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {
+            "1": "9"
+          }
+        ]
+      ],
+      "ordered_relative_basis_pairs": 16,
+      "ordered_rational_basis_pairs": 64
+    },
+    {
+      "case": "d3_e5_normalized_trace",
+      "d": 3,
+      "e": 5,
+      "m": {},
+      "base_generators": [
+        {
+          "21": "1"
+        }
+      ],
+      "coordinate_basis": [
+        {
+          "1": "1"
+        },
+        {
+          "3": "1"
+        },
+        {
+          "10": "1/2"
+        },
+        {
+          "30": "1/2"
+        }
+      ],
+      "linear_square_roots": [
+        "A",
+        "sqrt(3) B",
+        "(C+3W)/2",
+        "(C-3W)/2",
+        "C",
+        "C",
+        "sqrt(3) W"
+      ],
+      "gram_matrix": [
+        [
+          {
+            "1": "1"
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "1": "3"
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "1": "5/2"
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {
+            "1": "15/2"
+          }
+        ]
+      ],
+      "ordered_relative_basis_pairs": 16,
+      "ordered_rational_basis_pairs": 64
+    },
+    {
+      "case": "d219_e5_simultaneous_overlap",
+      "d": 219,
+      "e": 5,
+      "m": {
+        "1": "3"
+      },
+      "base_generators": [
+        {
+          "21": "1"
+        },
+        {
+          "65": "1"
+        }
+      ],
+      "coordinate_basis": [
+        {
+          "1": "1"
+        },
+        {
+          "1": "-3",
+          "219": "1"
+        },
+        {
+          "10": "1"
+        },
+        {
+          "10": "-3/2",
+          "2190": "1/2"
+        }
+      ],
+      "linear_square_roots": [
+        "A",
+        "sqrt(21) B",
+        "3sqrt(21) B",
+        "sqrt(10) C",
+        "5sqrt(21) F"
+      ],
+      "gram_matrix": [
+        [
+          {
+            "1": "1"
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "1": "210"
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "1": "10"
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {
+            "1": "525"
+          }
+        ]
+      ],
+      "ordered_relative_basis_pairs": 16,
+      "ordered_rational_basis_pairs": 256
+    },
+    {
+      "case": "d3_e205_simultaneous_overlap",
+      "d": 3,
+      "e": 205,
+      "m": {},
+      "base_generators": [
+        {
+          "21": "1"
+        },
+        {
+          "65": "1"
+        }
+      ],
+      "coordinate_basis": [
+        {
+          "1": "1"
+        },
+        {
+          "3": "1"
+        },
+        {
+          "410": "1/2"
+        },
+        {
+          "1230": "1/2"
+        }
+      ],
+      "linear_square_roots": [
+        "A",
+        "sqrt(3) B",
+        "5(C+3W)/2",
+        "5(C-3W)/2",
+        "5C",
+        "sqrt(65) C",
+        "sqrt(195) W"
+      ],
+      "gram_matrix": [
+        [
+          {
+            "1": "1"
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "1": "3"
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "1": "205/2"
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {
+            "1": "615/2"
+          }
+        ]
+      ],
+      "ordered_relative_basis_pairs": 16,
+      "ordered_rational_basis_pairs": 256
+    }
+  ],
+  "obstruction_identities": [
+    {
+      "identity": "sqrt(14)=sqrt(21)sqrt(6)/3",
+      "value": {
+        "14": "1"
+      }
+    },
+    {
+      "identity": "u=sqrt(3)(sqrt(21)-3)/6",
+      "value": {
+        "3": "-1/2",
+        "7": "1/2"
+      }
+    },
+    {
+      "identity": "u^2=(5-sqrt(21))/2",
+      "value": {
+        "1": "5/2",
+        "21": "-1/2"
+      }
+    },
+    {
+      "identity": "u times inverse = 1",
+      "value": {
+        "1": "1"
+      }
+    },
+    {
+      "identity": "inverse^2=(5+sqrt(21))/2",
+      "value": {
+        "1": "5/2",
+        "21": "1/2"
+      }
+    },
+    {
+      "identity": "sqrt(3)=u(3+sqrt(21))/2",
+      "value": {
+        "3": "1"
+      }
+    },
+    {
+      "identity": "h=sqrt(2)(1+sqrt(3))/2",
+      "value": {
+        "2": "1/2",
+        "6": "1/2"
+      }
+    },
+    {
+      "identity": "h^2=2+sqrt(3)",
+      "value": {
+        "1": "2",
+        "3": "1"
+      }
+    },
+    {
+      "identity": "h^4-4h^2+1=0",
+      "value": {}
+    },
+    {
+      "identity": "(sqrt(2)/2)^2=1/2",
+      "value": {
+        "1": "1/2"
+      }
+    }
+  ],
+  "lengths_in_Qsqrt13": [
+    {
+      "scale": 1,
+      "target_in_basis_1_omega": [
+        7,
+        -1
+      ],
+      "four_times_normalized_trace": 26,
+      "admissible_nonzero_roots_up_to_sign": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "search": [
+        {
+          "length": 0,
+          "tested": 1,
+          "representations_up_to_sign_and_order": 0
+        },
+        {
+          "length": 1,
+          "tested": 6,
+          "representations_up_to_sign_and_order": 0
+        },
+        {
+          "length": 2,
+          "tested": 21,
+          "representations_up_to_sign_and_order": 0
+        },
+        {
+          "length": 3,
+          "tested": 56,
+          "representations_up_to_sign_and_order": 0
+        },
+        {
+          "length": 4,
+          "tested": 126,
+          "representations_up_to_sign_and_order": 1
+        }
+      ],
+      "minimum_length": 4,
+      "witness_in_basis_1_omega": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "scale": 4,
+      "target_in_basis_1_omega": [
+        28,
+        -4
+      ],
+      "four_times_normalized_trace": 104,
+      "admissible_nonzero_roots_up_to_sign": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          -5,
+          1
+        ],
+        [
+          -4,
+          1
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          -4,
+          2
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "search": [
+        {
+          "length": 0,
+          "tested": 1,
+          "representations_up_to_sign_and_order": 0
+        },
+        {
+          "length": 1,
+          "tested": 22,
+          "representations_up_to_sign_and_order": 0
+        },
+        {
+          "length": 2,
+          "tested": 253,
+          "representations_up_to_sign_and_order": 0
+        },
+        {
+          "length": 3,
+          "tested": 2024,
+          "representations_up_to_sign_and_order": 2
+        }
+      ],
+      "minimum_length": 3,
+      "witness_in_basis_1_omega": [
+        [
+          -3,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          2
+        ]
+      ]
+    }
+  ],
+  "totals": {
+    "transfer_cases": 5,
+    "ordered_relative_basis_pairs": 80,
+    "ordered_rational_basis_pairs": 704,
+    "obstruction_identities": 10,
+    "exhaustive_length_targets": 2
+  }
+}

@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=26mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Two heights for long sums of squares in multiquadratic towers}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\F}{\mathbb F}
+\newcommand{\geo}{H_{\rm geo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.135}
+\raggedbottom
+\title[Two heights for long sums of squares]{Two heights for long sums of squares\\in multiquadratic towers}
+\date{17 December 2026}
+\thanks{AI-assisted research draft. The project contributor supplied the geometric-mean descent proposal and the two branch estimates. The quantitative matrix input and the transfer proof await independent review.}
+\begin{document}
+\begin{abstract}
+Let $Q$ be the product of primes used so far in a real multiquadratic
+tower. We obtain sums of squares of length $\gg D^2/(\log D)^2$ in
+selected degree-$D$ subfields if each sufficiently late generator
+introduces primes of product at least $\kappa Q^{(\sqrt{13}-1)/2}$.
+The given representations remain unique over the full tower.
+A geometric mean removes the first-step obstruction while the
+largest conjugate controls recovery. We keep track of four possible
+denominators and translate an entire interval of choices at the end.
+\end{abstract}
+\maketitle
+
+\section{The growth hypothesis}
+For a totally real algebraic field $E$ write $\ell_E(g)$ for
+the minimum number of squares in a representation of $g$ by
+integers of $E$, when one exists, and $P(\OO_E)$ for its supremum.
+Let $K=\Q(\sqrt{w_i}:i\ge1)$ be infinite, with $w_i$ positive
+squarefree integers. Put
+\[
+ Q_0=1,\quad P_i=w_i/\gcd(w_i,Q_{i-1}),\quad Q_i=Q_{i-1}P_i,
+ \qquad \alpha=\frac{\sqrt{13}-1}{2}.
+\]
+Fix $K_*\subset K$ of finite index, allowing $K_*=K$.
+Let $B$ be totally real algebraic and unramified at all odd primes
+in the $w_i$, in the sense of all its finite subfields.
+One may take $B=\Q$.
+
+\begin{thm}\label{main}
+Suppose that for some fixed $\kappa>0$ and all sufficiently large $i$,
+\begin{equation}\label{hyp}
+ P_i\ge\kappa Q_{i-1}^{\alpha}.
+\end{equation}
+For every sufficiently large power of two $D$ there are infinitely many
+different degree-$D$ fields $F\subseteq K_*$ with $n\gg D^2/(\log D)^2$
+nonzero integers $y_j$ such that each $S_I=\sum_{j\in I}y_j^2$,
+$I\subseteq\{1,\ldots,n\}$, has only its displayed representation
+over $\OO_{BK}$ up to permutation, signs and zero terms.
+In particular $\ell_F(S_I)=\ell_{BK}(S_I)=|I|$ and
+$P(\OO_F)\ge n$. The traces in $F$ of the $S_I$ are distinct.
+Every nonempty product of differences $S_I-S_J$, $I\ne J$,
+is completely normal in $F/\Q$. The implied constant is absolute.
+\end{thm}
+
+We use the local algebra and last character argument of
+\cite[\S\S2--3, 7]{prev}. The quantitative matrix input
+\cite[\S1]{gram} is a separate project manuscript.
+With $D=2^b$, $m=D/8$, it supplies
+$n=\lfloor e^{-10^7}m^2/(2\log^2 m)\rfloor$ nonzero integer rows
+of width $m$ with distinct subset Gram matrices, each uniquely
+represented up to the same equivalences over all totally real
+rings of algebraic integers. The transfer below can also be read
+with these rows as hypotheses. The previous growth exponent
+in \cite{below} was $100/69$. We have $\alpha<4/3$ and
+$\alpha(1+\alpha)=3$. All terminating decimals below are exact.
+
+\section{Which height to use}
+Write $E_i=B(\sqrt{w_1},\ldots,\sqrt{w_i})$.
+Identify squarefree words with prime sets and denote symmetric
+difference by $\oplus$. For an odd squarefree $S$ set
+$M_i(S)=\gcd(S,Q_i)$. A column at level $i$ has type $S$ if
+each entry $x$ satisfies $M_i(S)x^2\in\OO_{E_i}$.
+At a new odd prime the previous field is unramified, so a type
+restricts to the corresponding earlier type on an earlier field.
+We always work beyond an initial segment containing the prime two
+if it occurs. Write
+\[
+ H(g)=\max_\sigma|\sigma g|,\qquad
+ \geo(g)=\left|\mathrm N_{L/\Q}(g)\right|^{1/[L:\Q]}
+\]
+in any finite field of definition $L$. These quantities are
+independent of $L$.
+
+\begin{lemma}\label{desc}
+Let $X$ have type $S$ at a sufficiently late level $v$,
+$g=X\cdot X\in E_{v-1}$ and $M'g$ integral with $M'=M_{v-1}(S)$.
+If $X$ is not defined over $E_{v-1}$, then
+\[
+ P_v/\gcd(P_v,S)\le 4M'\geo(g).
+\]
+\end{lemma}
+\begin{proof}
+For the involution $\tau$ write $Z=X-\tau X$ and $W=X+\tau X$.
+The old column $W$ has the earlier type. Thus
+$d=M'Z\cdot Z=4M'g-M'W\cdot W$ is a nonzero integer of the field.
+At every new prime outside $S$ each nonzero coordinate of $Z$
+is integral and has nonintegral half-integer valuation, since
+it is the radical times an old element. Thus $d$ is divisible
+by the entire product on the left. Multiply
+$0<\sigma d\le4M'\sigma g$ over the embeddings and take the
+appropriate root. All calculations descend to a finite field.
+\end{proof}
+
+For the merge of \cite[\S3]{prev} take levels $l<i$ and set
+$q=Q_l$, $Q=Q_{i-1}$, $P=P_i$, $w_i=PW$.
+For input columns $U_0,V_0$ of types $S,S\oplus w_i$ at $l$ put
+\[
+ a=\gcd(S,Q),\quad d=\gcd(a,W),\quad C=aW/d^2,\quad
+ h=\gcd(S,P),\quad t=\sqrt{w_i}/(hd).
+\]
+The two input type products through $i-1$ are $a,C$.
+The output $Y=U_0+(s+t/2)V_0$ has type product $ah$.
+Use squared norm bound $N=q^3$ at each embedding,
+$T=q^6$ as the bound on $1+s-t/2$ at the positive radical,
+and the same separated shifts as in that paper.
+For $g=Y\cdot Y$ the two extensions of each old embedding give
+column norm bounds $\sqrt N\,T$ and $\sqrt N(t+T)$.
+Since $t^2=PC/(ah^2)$, we obtain
+\begin{align}
+ ah\geo(g)&\le N(ahT^2+T\sqrt{PaC}),\label{gm}\\
+ ahH(g)&\le 2N(ahT^2+PC/h).\label{max}
+\end{align}
+The first estimate excludes intervening levels. We retain the
+second for the Euclidean bounds in subsequent merges.
+
+\section{Selection and types}
+After changing the input columns unimodularly so that each
+nonzero subset Gram difference has entries of one strict sign,
+write $N_0\ge1$ for an upper bound on the squared column norms.
+As in \cite[\S2]{prev}, successive additions of earlier words
+make each word after a fixed $r_0$ odd, congruent to one modulo
+four and with radical in $K_*$. The operations preserve all prefix
+fields and new prime blocks. Assume $0<\kappa\le1$ and write
+\[
+ K_0=\log(1/\kappa),\quad A_0=K_0+1,\quad D_0=3A_0,\qquad
+ c=\alpha/3=1/(1+\alpha).
+\]
+Take $r_0$ so late that \eqref{hyp} and
+$\beta_v=\log P_v/\log Q_{v-1}\ge1.3027$ hold above it.
+Choose a starting level $r>r_0$ sufficiently large with
+$Q_r\ge100D$ and $4N_0Q_{r_0}^{1/2}\le Q_r^{.08}$.
+We may assume $A_0/\log Q_r<10^{-5}$.
+
+Give each prime in a block $P_v$ weight $\log p/\log P_v$.
+For every later word, process its earlier blocks from highest to
+lowest, taking a complement by adding the earlier word when needed.
+On $r_0<v\le r$ take a side of weight at most $1/2$.
+On every block $v>r$ avoid a designated prime of maximum weight.
+In particular the product of omitted primes in any such block
+is at least two.
+
+Select $b-2$ main indices followed by two auxiliary indices.
+After each selection $l$ including $r$ put
+$k=\lceil\log_2 Q_l\rceil$. Thin the remaining candidates to an
+infinite set agreeing through $l+k+1$, and select $i$ from it with
+\begin{equation}\label{spacing}
+ i>l+k+2,\qquad Q\ge q^{1000},\qquad 2^{i-l-1}>64q.
+\end{equation}
+There are only finitely many restrictions to the specified prefix.
+
+Recall the allocation of \cite[\S5]{prev}. Add all main words
+to the second auxiliary word. At a main block the auxiliary words
+together cover the entire block. At a block in a gap before
+a main index $i$, write $A$ for the projection of $w_i$ and
+$B_0$ for the common projection of all later selected words
+before the change. The auxiliary words together cover $A\cup B_0$:
+outside $B_0$ the second auxiliary word supplies exactly $A$ there.
+The first $k+1$ blocks of the gap have $A=B_0$.
+Choose a set $R$ on each main block, or inside $A\cup B_0$ in a
+gap. Allocate its intersection with the first auxiliary word to
+$a_1$, and the rest to $a_2$, using no primes through $r$ or
+above the last main index. Thus $a_1,a_2$ divide the respective
+old parts of the auxiliary words and $a_2$ avoids the first word.
+
+A column indexed by a subset $J$ of the remaining main indices
+has type $S(J)=a_1a_2\oplus\bigoplus_{i\in J}w_i$.
+In the gap before $i$, label it by $j=(j_1,j_2)\in\F_2^2$
+recording membership of $i$ and the parity of membership above $i$.
+The weight of its type in block $v$ is
+\[
+ x_{v,j}=|R\oplus j_1 A\oplus j_2 B_0|.
+\]
+Here $|\cdot|$ is weight. Adding $t_1 A\oplus t_2 B_0$ to $R$
+translates the labels by $t$. Retain all four labels even if
+some are absent or coincide. On a main block take $R$ to be one
+side of a greedy split of the common projection of higher words.
+Assigning each prime to the lighter side gives discrepancy at
+most the maximum prime weight $p_*$, and the total is at most
+$1-p_*$. Thus both sides weigh at most $1/2$, giving $h\le\sqrt P$.
+
+\section{A recurrence at the endpoint}
+We shall have $4M_l(S)\geo(g)\le q^{.58}$ for every prescribed
+squared norm at the beginning of each gap. At the start this
+follows from the common restriction and the choice of $r$.
+Use the bounds
+\[
+ u_{v,j}=\frac{.58\log q+\sum_{l<w\le v}x_{w,j}\log P_w}{\log Q_v}.
+\]
+Just before an update at $v$ write $u_j=u_{v-1,j}$, $L=\log Q_{v-1}$,
+$\beta=\beta_v$, $x_j=x_{v,j}$. Thus
+\[
+ u'_j=\frac{u_j+\beta x_j}{1+\beta},\qquad
+ \beta\ge1.3027,\qquad \beta\ge\alpha-K_0/L.
+\]
+We need $u_j<\beta(1-x_j)$. Indeed $Q_{v-1}^{u_j}$ bounds
+$4M_{v-1}(S)\geo(g)$, so Lemma~\ref{desc} then gives descent.
+The old integrality required there comes from the prescribed
+column at $l$.
+
+Write $U=\max u_j$ and $u=\min u_j$.
+After the first $k+1$ steps we maintain
+\begin{align}
+ U&\le2/3,\qquad u\le c-A_0/L,\qquad
+ u_j+u_{j'}\le1.132\quad(j\ne j'),\label{one}\\
+ U+u&\le1-D_0/L,\qquad \sum_j u_j\le2-2D_0/L.\label{two}
+\end{align}
+On the right after an update use $L'=(1+\beta)L$.
+At each step $\sum_j x_j=2|A\cup B_0|\le2$.
+
+\subsection*{Initialization}
+For $k$ steps split the common projection greedily, so that
+$x_j\le1/2$ and every comparison holds since $.58<1.3027/2$.
+There are two parity weights, each repeated twice.
+The sum of the two updated weights minus one, multiplied by the
+current log product, starts at $.16\log q$ and decreases by
+at least $\log 2$ per step, from the omitted prime. After $k$
+steps it is at most $-.84\log q<-D_0$. Thus \eqref{two} holds,
+and $U\le.5+.08/(2.3027)^k<.501$.
+
+At step $k+1$ start with the same greedy split. Put
+\[
+ \theta=\frac{c(1+\beta)-A_0/L-u}{\beta}.
+\]
+Move primes from the light side to the heavy side until the
+lighter weight is at most $\theta$, pairing it with $u$.
+Here $\theta>.38$ by $u\le.501$ and $A_0/L<10^{-5}$.
+If a move occurs, the final heavier side is at most $1-\theta$
+since the total is at most $1-p_*$. Then
+\begin{equation}\label{protect}
+ U+\beta(1-\theta)=\beta+U+u-c(1+\beta)+A_0/L<\beta ,
+\end{equation}
+because $c(1+\beta)\ge1-cK_0/L$ and $D_0>A_0+cK_0$.
+Also the updated maximum is at most
+$1-c+(U+u-1+A_0/L)/(1+\beta)\le1-c<.566$.
+Without a move the maximum is at most $.501$.
+The minimum bound follows from $\theta$ and the sum bounds from
+the two repeated parities. This gives \eqref{one}--\eqref{two}.
+
+\subsection*{All remaining steps}
+Split $A\setminus B_0,B_0\setminus A,A\cap B_0$ separately
+by the greedy rule, and take $R$ to be the union of the three
+lighter parts. Put $M=|A\cup B_0|$, $H_x=\max x_j$, $L_x=\min x_j$.
+Each label switches zero or two parts and two different labels
+agree on one decision. Since each discrepancy is at most $p_*$,
+\begin{align}
+ H_x&\le\min(1-p_*,(1+p_*)/2)\le2/3,\qquad
+ x_j+x_{j'}\le M+p_*\le1\quad(j\ne j'),\label{greedy}\\
+ H_x+L_x&\le M,\qquad \sum_j x_j=2M .\label{sum}
+\end{align}
+For the first inequality use $H_x\le M/2+p_*$.
+For the second line, the lightest label takes all three lighter
+parts, and its complement has weight at least $H_x$.
+
+We may lower $L_x$ by toggling in $R$ a prime of a lightest label.
+For weight $\delta$ the minimum decreases by at least $\delta$
+and the maximum increases by at most $\delta$. Thus \eqref{sum}
+persists. If a last toggle is made from a minimum at least $d$,
+then the resulting maximum is at most $M-d+p_*\le1-d$.
+Each such process terminates because the minimum decreases strictly
+and the set of choices is finite.
+
+In any step with no toggles, \eqref{greedy} preserves the upper
+and pair bounds in \eqref{one} under any translation. It also
+preserves the first bound in \eqref{two}: take the position of
+the updated maximum and the position of the old minimum, using any
+other position as the second one if they coincide. Their old sum
+is at most $U+u$, their new block sum at most one. The updated
+minimum can only reduce the resulting bound. In all cases, even
+with toggles, $\sum_jx_j=2M$ preserves the total bound.
+
+\medskip
+\noindent\emph{Case 1.} Suppose $U<\beta/2$ and $H_x<1-U/\beta$.
+If $L_x>\theta$, with $\theta$ as above, toggle until
+$L_x\le\theta$. Now $\theta\ge c$ by \eqref{one}.
+In the event of a toggle, $H_x\le1-\theta\le1-c<.566$,
+so the pair bound holds and \eqref{protect} gives strict descent.
+Without toggles descent is already strict. Match a minimum $x$
+to a minimum $u$. This ensures the required small updated value
+and also preserves the extremal sum by \eqref{sum}.
+
+\medskip
+\noindent\emph{Case 2.} Suppose $U\ge\beta/2$ and $H_x\le U/\beta$.
+If $L_x\ge1-U/\beta$, toggle until $L_x<1-U/\beta$.
+The threshold is positive. Even after toggles $H_x\le U/\beta<.512$,
+so the pair bound persists. Match a minimum $x$ to a maximum $u$.
+There is just one old maximum, since $U\ge.65135$ and all other
+old values are at most $1.132-U<.481$. The maximum position passes
+the strict descent test by construction and all others do so since
+$.481<1.3027(1-.512)$.
+At the old minimum the numerator is at most $u+U$,
+less than $c(1+\beta)-A_0/L$ by \eqref{two}.
+If the new maximum is at the old maximum, use the old minimum and
+\eqref{sum} for the extremal sum. Otherwise use the new maximum
+and another position different from the old maximum and from it.
+The sum of their numerators is at most
+\[
+ 2(.481)+2\beta H_x\le.962+4/3<1+\beta-D_0/L .
+\]
+This proves all bounds.
+
+\medskip
+\noindent\emph{Case 3.} In the remaining cases take $t_0=1-H_x$.
+Then $H_x>1/2$, $\beta t_0\le U$, and $U+\beta t_0<\beta$.
+Indeed if $U<\beta/2$ then $H_x\ge1-U/\beta$.
+Otherwise $H_x>U/\beta$.
+There is only one maximum $x$ and all other $x$ are at most
+$t_0$ by \eqref{greedy}. No toggles are used.
+Order the old values $U,u_2,u_3,u$.
+If $u_3<\beta t_0$ place $H_x$ at $u_3$. This gives strict
+descent and the numerator at $u$ is at most $u+\beta t_0\le u+U$.
+Otherwise place $H_x$ at $u$. This works since
+\[
+ u\le c-A_0/L<\beta/3\le\beta t_0 .
+\]
+At the positions of $H_x$ and $L_x$ the sum of the updated
+numerators is at most
+\[
+ U+u+\beta M\le 2-2D_0/L-2\beta t_0+\beta M\le2-2D_0/L,
+\]
+where $M\le1-p_*\le2t_0$. In both subcases some numerator is at
+most $1-D_0/L<c(1+\beta)-A_0/L$ as required.
+This completes the induction.
+
+\section{One translation for a whole gap}
+The initial values $.58$ of all four labels are identical.
+Consequently we may apply one common translation to all the
+blocks strictly between $l$ and $i$. Every comparison in the gap
+is merely reindexed. This does not change the main blocks or
+the subset labels of the columns. Put a largest terminal value
+$u_{i-1,j}$ at a position with $j_1=1$. By \eqref{one}, the
+other values are at most $.566$. This works also with ties.
+For $J$ a subset of the main indices higher than $i$, the first
+input for the merge has $j_1=0$, and the second has $j_1=1$ with
+the same $j_2$. Hence their type products satisfy
+\begin{equation}\label{child}
+ a\le q Q^{.566},\qquad aC\le q^2 Q^{1.132},\qquad
+ C\le q Q^{2/3}.
+\end{equation}
+The factors $q$ allow for the full prefix when estimating a
+denominator alone, since the definition of $u$ started at $.58$.
+All choices can be made before the actual columns are constructed.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the duplicated input of \cite[\S7]{prev}. The $m$ even
+positions are integral by the common projection through $r$.
+Equality of the copies for any competing representation follows
+from the zero squared norm of their difference.
+At a merge use the above choices with $h\le\sqrt P$.
+The recovery error of \cite[\S3]{prev} is at most
+\[
+ 4q^9(\sqrt{aC/P}+q^6ah/P)
+ \le 4q^{10}(1+q^6)Q^{.566-1.3027/2}<1 .
+\]
+Thus the second input norm is recovered. Apply Lemma~\ref{desc}
+at the least field of definition of a competing second input if
+it lies above $l$. Section 4 excludes this. Now the odd part of
+$2s$ clears its odd denominators, and we recover the first input
+and descend it by the same lemma. The separated shifts recover
+the mixed products using the original maximum norm bounds.
+
+For the next gap, \eqref{gm} and \eqref{child} give
+\[
+ 4ah\geo(g)\le 8q^{16}Q^{.566}\sqrt P\le (QP)^{.58}.
+\]
+The last comparison follows from \eqref{spacing} and
+$P\ge Q^{1.3027}$. Also \eqref{max} gives
+$ahH(g)\le4q^{16}Q^{2/3}P\le Q_i/16$.
+This supplies the next uniform squared norm bound $N$ and
+closes the induction, including the hypotheses used for descent.
+
+Finally use the short multiplier of \cite[\S3]{prev} twice
+with $(a,\lambda)=(a_2,a_1),(1,a_2)$ in succession.
+Redefine $q,Q,P,W$ for each application. The allocation gives
+$a\lambda\mid q$, $\lambda\mid W$ and $(a,W)=1$.
+Above the last main level the auxiliary words were unaltered.
+Each intervening block omits at least one marked prime. Thus
+$aW\le Q/2^{i-l-1}<Q/(64q)$.
+With $R_0=\max(1,a\lambda H(g))\le q$ the odd shift $c_0$
+of that paper, with $(c_0,W)=\lambda$ and
+$|c_0-\sqrt{PW}|\le\lambda Q^{.1}$, satisfies
+\[
+ \frac{R_0|c_0^2-PW|}{\lambda P}\le3qQ^{.6-1.3027/2}<1,
+ \qquad aH(Y\cdot Y)\le 4P(aW)q<PQ/16 .
+\]
+These two estimates replace the uses of $P\ge Q^{1.49}$ and
+$aW\le q^{1/3}Q^{2/3}$ in the short multiplier argument.
+The shift existence proof by inclusion-exclusion is unchanged.
+Every intervening new product exceeds $4q$. Both multipliers
+therefore preserve the representation bijections and the second
+leaves an integral output. Lemma~\ref{desc} excludes every higher
+level as well.
+
+The selected radicals are independent by their new primes, so
+give degree $D$ inside $K_*$. The maps commute with signs,
+permutations and zero rows. They work for all subsets at once.
+The path taking the radical-bearing multiplier at every step
+has strictly positive coordinates in the product basis. Every
+other path has nonnegative coordinates. Hence the same-sign
+Gram differences give sum differences of one strict sign in every
+basis coordinate, also after taking nonempty products.
+Constant coordinates separate traces, and each sign character of
+any subgroup retains a nonempty set of basis terms linearly
+independent over $\Q$ under projection. The distinct character components are independent
+over the fixed field, giving complete normality.
+Successively later starting points give different fields by
+ramification. This proves the theorem.
+\end{proof}
+
+The examples of \cite{examples} with exponent $\alpha$ cannot
+achieve any higher eventual power in a different presentation.
+Thus the theorem covers fields outside the earlier growth condition.
+Optimality and the same quantitative conclusion in an arbitrary
+prescribed tower remain open here.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{prev} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-square-boundary-v1/infinite-multiquadratic/papers/mq-square-boundary/mq-square-boundary.pdf}{\emph{Long sums of squares under a three-halves growth condition on multiquadratic towers}},
+version \texttt{mq-square-boundary-v1}, 2026.
+\bibitem{gram} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-exact-length-v1/infinite-multiquadratic/research/open-directions/mq-exact-length.md}{\emph{Unique integral Gram representations}},
+version \texttt{mq-exact-length-v1}, 2026.
+\bibitem{below} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-below-three-halves-v1/infinite-multiquadratic/papers/mq-below-three-halves/mq-below-three-halves.pdf}{\emph{Long sums of squares below three-halves growth in multiquadratic towers}},
+version \texttt{mq-below-three-halves-v1}, 2026.
+\bibitem{examples} Project manuscript,
+\href{https://github.com/junliang123/sums-of-squares-research/blob/mq-square-boundary-v1/infinite-multiquadratic/research/open-directions/mq-critical-examples.md}{\emph{Multiquadratic fields with prescribed growth exponent}},
+version \texttt{mq-square-boundary-v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

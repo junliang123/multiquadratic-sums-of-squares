@@ -1,0 +1,304 @@
+{
+  "status": "PASS",
+  "script_sha256": "bad51dfaf88b8572de248d34d5db6f0daf0c82f41dcfa1fb792c2d75c569a22b",
+  "scope": "Even quartic examples. The elimination lemma and field theorem require proofs.",
+  "variables": "u=x^2, v=y^2, q=1/(3 eta), t=unperturbed polynomial value",
+  "orders_per_case": 2,
+  "matrix_size": 9,
+  "cases": [
+    {
+      "h": 1,
+      "e": 0,
+      "minimum": "0",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "0",
+        "-212992",
+        "319488",
+        "-106496",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 74,
+      "determinant_sha256": "a18ad5b0079eaa8cad87873a34f369d8dbc3144dae5571cdd424cd881c5fcb47"
+    },
+    {
+      "h": 1,
+      "e": 1,
+      "minimum": "1/2",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "53248",
+        "-212992",
+        "266240",
+        "-106496",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 78,
+      "determinant_sha256": "360ef0db053d3d712b6896f36a7c2fd272a119fd8300ac646ce65b5977ecdb5a"
+    },
+    {
+      "h": 2,
+      "e": 0,
+      "minimum": "0",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "0",
+        "-78080000",
+        "93696000",
+        "-15616000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 74,
+      "determinant_sha256": "a83c4d59eb7f78a96ab8e7bfe126ae394f8c5fb56a323029397a0f3c48d62c96"
+    },
+    {
+      "h": 2,
+      "e": 1,
+      "minimum": "1/5",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "6246400",
+        "-40601600",
+        "49971200",
+        "-15616000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 78,
+      "determinant_sha256": "32ce5663b00727b5d4e6b5ccb177a24b17bfb7fcb4d9d97c232ba949b94689ce"
+    },
+    {
+      "h": 3,
+      "e": 0,
+      "minimum": "0",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "0",
+        "-9881600000",
+        "10869760000",
+        "-988160000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 74,
+      "determinant_sha256": "70c3248866be0795ef74f122eebaccf8730d55209a906552ae3ed5b93cf342cf"
+    },
+    {
+      "h": 3,
+      "e": 1,
+      "minimum": "1/10",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "494080000",
+        "-5533696000",
+        "6027776000",
+        "-988160000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 78,
+      "determinant_sha256": "deaff9352214fc57e775200b1c264f04147debc3655d391ea3d93ea517826c0c"
+    },
+    {
+      "h": 8,
+      "e": 0,
+      "minimum": "0",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "0",
+        "-5002059296000000",
+        "5079014054400000",
+        "-76954758400000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 74,
+      "determinant_sha256": "01aa6dbc1e555bc928f3de0d44aae3f1dc9e45dce1054cffa69b53ac2a234d9c"
+    },
+    {
+      "h": 8,
+      "e": 1,
+      "minimum": "1/65",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "59195968000000",
+        "-3908117807360000",
+        "3925876597760000",
+        "-76954758400000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 78,
+      "determinant_sha256": "47d989f73c3e56959142bb691eae51800df1eac53b0ef2d4ebaeb6d0801e9227"
+    },
+    {
+      "h": 31,
+      "e": 0,
+      "minimum": "0",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "0",
+        "-780722122893285593792512",
+        "781533684351594622476288",
+        "-811561458309028683776",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 74,
+      "determinant_sha256": "ebed2f9e7dd2a30935e9d656904df01ca0efcf9749ba429db7d978418b858260"
+    },
+    {
+      "h": 31,
+      "e": 1,
+      "minimum": "1/962",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "760100700557624578048",
+        "-731977818255971999875072",
+        "732029279013723403980800",
+        "-811561458309028683776",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 78,
+      "determinant_sha256": "6e5e06d802ebe8a1d16631da37b6e6434f245a1b3f1a7702ea96f2299a71a0a3"
+    },
+    {
+      "h": 1024,
+      "e": 0,
+      "minimum": "0",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "0",
+        "-1427257217981034743551933186216370270709483520",
+        "1427258579118288355861514220258873793455329280",
+        "-1361137253612309581034042503522745845760",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 74,
+      "determinant_sha256": "c599afd8f04217ff3f6b3defe53eef9dcae76b67a1dec6c96d1d5ed2f4595e88"
+    },
+    {
+      "h": 1024,
+      "e": 1,
+      "minimum": "1/1048577",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "1358480083029563251758866064401240166400",
+        "-1424472328504271455804736120006974436372654080",
+        "1424472331161442038551065395183413557878333440",
+        "-1361137253612309581034042503522745845760",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 78,
+      "determinant_sha256": "1f121ac6678b5ed8e80c6d332a1162ee394ee22c1231ae98a8112575134b78fa"
+    },
+    {
+      "h": 65537,
+      "e": 0,
+      "minimum": "0",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "0",
+        "-27612883505459153442516459411146688369725604828597027057384159610880000",
+        "27612883511888082683887746896354264514517531531250313396108231035904000",
+        "-6428929241371287485207576144791926702653286338724071425024000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 74,
+      "determinant_sha256": "8903f6cfbc4613bc14e48d3e79b95c9dd304c3a5b5feb84c879026def12b586e"
+    },
+    {
+      "h": 65537,
+      "e": 1,
+      "minimum": "1/4295098370",
+      "q_degree": 10,
+      "leading_coefficients_low_to_high": [
+        "0",
+        "6428733050511413358793901337006784796297205168410788104294400",
+        "-27612040852845432235760130210993538222862158988148705953838059757977600",
+        "27612040852845628426620004337407213030647300894504787124151343078707200",
+        "-6428929241371287485207576144791926702653286338724071425024000",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "stationary_evaluations": 12,
+      "determinant_terms": 78,
+      "determinant_sha256": "1d5143b2116caf279f9a9fa9bf8d88c588431f0a28980c58bcf61a4866ffa54f"
+    }
+  ]
+}

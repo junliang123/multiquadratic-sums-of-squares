@@ -1,0 +1,408 @@
+{
+  "status": "PASS",
+  "script_sha256": "7bdf82accf5bfbdab753a178fcaf73f3383a5dd034e27a15d278c2a943fdab88",
+  "scope": "有限样本核对单位约化、平方根公式、额外展开与二元整 Gram 分解。不证明素数对无穷性或无限族结论。",
+  "samples": [
+    {
+      "s": 1,
+      "p": 1009,
+      "q": 1013,
+      "p_factors": [
+        1009
+      ],
+      "q_factors": [
+        1013
+      ]
+    },
+    {
+      "s": 1,
+      "p": 1003,
+      "q": 1007,
+      "p_factors": [
+        17,
+        59
+      ],
+      "q_factors": [
+        19,
+        53
+      ]
+    },
+    {
+      "s": 2,
+      "p": 1031,
+      "q": 1039,
+      "p_factors": [
+        1031
+      ],
+      "q_factors": [
+        1039
+      ]
+    },
+    {
+      "s": 2,
+      "p": 1047,
+      "q": 1055,
+      "p_factors": [
+        3,
+        349
+      ],
+      "q_factors": [
+        5,
+        211
+      ]
+    },
+    {
+      "s": 3,
+      "p": 1021,
+      "q": 1033,
+      "p_factors": [
+        1021
+      ],
+      "q_factors": [
+        1033
+      ]
+    },
+    {
+      "s": 3,
+      "p": 1067,
+      "q": 1079,
+      "p_factors": [
+        11,
+        97
+      ],
+      "q_factors": [
+        13,
+        83
+      ]
+    },
+    {
+      "s": 4,
+      "p": 1087,
+      "q": 1103,
+      "p_factors": [
+        1087
+      ],
+      "q_factors": [
+        1103
+      ]
+    },
+    {
+      "s": 4,
+      "p": 1057,
+      "q": 1073,
+      "p_factors": [
+        7,
+        151
+      ],
+      "q_factors": [
+        29,
+        37
+      ]
+    },
+    {
+      "s": 5,
+      "p": 1049,
+      "q": 1069,
+      "p_factors": [
+        1049
+      ],
+      "q_factors": [
+        1069
+      ]
+    },
+    {
+      "s": 5,
+      "p": 2993,
+      "q": 3013,
+      "p_factors": [
+        41,
+        73
+      ],
+      "q_factors": [
+        23,
+        131
+      ]
+    },
+    {
+      "s": 6,
+      "p": 1093,
+      "q": 1117,
+      "p_factors": [
+        1093
+      ],
+      "q_factors": [
+        1117
+      ]
+    },
+    {
+      "s": 6,
+      "p": 5029,
+      "q": 5053,
+      "p_factors": [
+        47,
+        107
+      ],
+      "q_factors": [
+        31,
+        163
+      ]
+    }
+  ],
+  "units": [
+    {
+      "p": 3,
+      "q": 7,
+      "positive": 397,
+      "square_norm": 79,
+      "nonsquare_norm": 318,
+      "unit_powers": 19,
+      "max_abs_shift": 9,
+      "example_alpha": [
+        -3,
+        20
+      ],
+      "example_norm": 109
+    },
+    {
+      "p": 7,
+      "q": 11,
+      "positive": 371,
+      "square_norm": 83,
+      "nonsquare_norm": 288,
+      "unit_powers": 19,
+      "max_abs_shift": 9,
+      "example_alpha": [
+        -3,
+        36
+      ],
+      "example_norm": 333
+    },
+    {
+      "p": 13,
+      "q": 17,
+      "positive": 359,
+      "square_norm": 55,
+      "nonsquare_norm": 304,
+      "unit_powers": 19,
+      "max_abs_shift": 9,
+      "example_alpha": [
+        -3,
+        60
+      ],
+      "example_norm": 909
+    },
+    {
+      "p": 15,
+      "q": 19,
+      "positive": 359,
+      "square_norm": 69,
+      "nonsquare_norm": 290,
+      "unit_powers": 19,
+      "max_abs_shift": 9,
+      "example_alpha": [
+        -3,
+        68
+      ],
+      "example_norm": 1165
+    },
+    {
+      "p": 37,
+      "q": 41,
+      "positive": 359,
+      "square_norm": 49,
+      "nonsquare_norm": 310,
+      "unit_powers": 19,
+      "max_abs_shift": 9,
+      "example_alpha": [
+        -3,
+        156
+      ],
+      "example_norm": 6093
+    },
+    {
+      "p": 1009,
+      "q": 1013,
+      "positive": 359,
+      "square_norm": 49,
+      "nonsquare_norm": 310,
+      "unit_powers": 19,
+      "max_abs_shift": 9,
+      "example_alpha": [
+        -3,
+        4044
+      ],
+      "example_norm": 4088493
+    },
+    {
+      "p": 1003,
+      "q": 1007,
+      "positive": 359,
+      "square_norm": 59,
+      "nonsquare_norm": 300,
+      "unit_powers": 19,
+      "max_abs_shift": 9,
+      "example_alpha": [
+        -3,
+        4020
+      ],
+      "example_norm": 4040109
+    }
+  ],
+  "fixed": [
+    {
+      "p": 1009,
+      "q": 1013,
+      "s": 1,
+      "subset_checks": 56,
+      "min_excess": 1009,
+      "sqrt2_input": {
+        "k": -6,
+        "constant_remainder": 19,
+        "theta_remainder": 996
+      }
+    },
+    {
+      "p": 1003,
+      "q": 1007,
+      "s": 1,
+      "subset_checks": 56,
+      "min_excess": 1003,
+      "sqrt2_input": {
+        "k": -6,
+        "constant_remainder": 19,
+        "theta_remainder": 990
+      }
+    },
+    {
+      "p": 1031,
+      "q": 1039,
+      "s": 2,
+      "subset_checks": 56,
+      "min_excess": 1033,
+      "sqrt2_input": {
+        "k": -7,
+        "constant_remainder": 26,
+        "theta_remainder": 1018
+      }
+    },
+    {
+      "p": 1047,
+      "q": 1055,
+      "s": 2,
+      "subset_checks": 56,
+      "min_excess": 1049,
+      "sqrt2_input": {
+        "k": -7,
+        "constant_remainder": 26,
+        "theta_remainder": 1034
+      }
+    },
+    {
+      "p": 1021,
+      "q": 1033,
+      "s": 3,
+      "subset_checks": 56,
+      "min_excess": 1025,
+      "sqrt2_input": {
+        "k": -8,
+        "constant_remainder": 33,
+        "theta_remainder": 1008
+      }
+    },
+    {
+      "p": 1067,
+      "q": 1079,
+      "s": 3,
+      "subset_checks": 56,
+      "min_excess": 1071,
+      "sqrt2_input": {
+        "k": -8,
+        "constant_remainder": 33,
+        "theta_remainder": 1054
+      }
+    },
+    {
+      "p": 1087,
+      "q": 1103,
+      "s": 4,
+      "subset_checks": 56,
+      "min_excess": 1093,
+      "sqrt2_input": {
+        "k": -9,
+        "constant_remainder": 40,
+        "theta_remainder": 1074
+      }
+    },
+    {
+      "p": 1057,
+      "q": 1073,
+      "s": 4,
+      "subset_checks": 56,
+      "min_excess": 1063,
+      "sqrt2_input": {
+        "k": -9,
+        "constant_remainder": 40,
+        "theta_remainder": 1044
+      }
+    },
+    {
+      "p": 1049,
+      "q": 1069,
+      "s": 5,
+      "subset_checks": 56,
+      "min_excess": 1057,
+      "sqrt2_input": {
+        "k": -10,
+        "constant_remainder": 47,
+        "theta_remainder": 1036
+      }
+    },
+    {
+      "p": 2993,
+      "q": 3013,
+      "s": 5,
+      "subset_checks": 56,
+      "min_excess": 3001,
+      "sqrt2_input": {
+        "k": -10,
+        "constant_remainder": 47,
+        "theta_remainder": 2980
+      }
+    },
+    {
+      "p": 1093,
+      "q": 1117,
+      "s": 6,
+      "subset_checks": 56,
+      "min_excess": 1103,
+      "sqrt2_input": {
+        "k": -11,
+        "constant_remainder": 54,
+        "theta_remainder": 1080
+      }
+    },
+    {
+      "p": 5029,
+      "q": 5053,
+      "s": 6,
+      "subset_checks": 56,
+      "min_excess": 5039,
+      "sqrt2_input": {
+        "k": -11,
+        "constant_remainder": 54,
+        "theta_remainder": 5016
+      }
+    }
+  ],
+  "binary": {
+    "diagonal_cap": 18,
+    "forms": 5635,
+    "by_nonzero_terms": [
+      1,
+      112,
+      1296,
+      4226
+    ],
+    "max_shear_steps": 2
+  }
+}

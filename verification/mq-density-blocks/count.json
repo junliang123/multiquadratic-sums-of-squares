@@ -1,0 +1,212 @@
+{
+  "status": "PASS",
+  "script_sha256": "407d55c8d51a9d83531bbf01e9b037af5ddef8637e9b05380baaf4084f849690",
+  "scope": "Finite checks on individual complementary pairs, not a test of all pairs of a block or of square-sum transfer.",
+  "short_boxes": [
+    {
+      "A": 16,
+      "B": 32,
+      "rho_denominator": 4,
+      "pairs": 71,
+      "direct_tests": 71,
+      "progressions": 20,
+      "matches": 1,
+      "max_v": 1
+    },
+    {
+      "A": 64,
+      "B": 64,
+      "rho_denominator": 4,
+      "pairs": 291,
+      "direct_tests": 582,
+      "progressions": 182,
+      "matches": 36,
+      "max_v": 1
+    },
+    {
+      "A": 64,
+      "B": 256,
+      "rho_denominator": 4,
+      "pairs": 2352,
+      "direct_tests": 18388,
+      "progressions": 810,
+      "matches": 176,
+      "max_v": 2
+    },
+    {
+      "A": 128,
+      "B": 256,
+      "rho_denominator": 5,
+      "pairs": 4807,
+      "direct_tests": 23584,
+      "progressions": 962,
+      "matches": 89,
+      "max_v": 3
+    },
+    {
+      "A": 256,
+      "B": 512,
+      "rho_denominator": 8,
+      "pairs": 18752,
+      "direct_tests": 70626,
+      "progressions": 396,
+      "matches": 106,
+      "max_v": 2
+    },
+    {
+      "A": 512,
+      "B": 1024,
+      "rho_denominator": 4,
+      "pairs": 74671,
+      "direct_tests": 2183754,
+      "progressions": 44684,
+      "matches": 4044,
+      "max_v": 7
+    }
+  ],
+  "strip_boxes": [
+    {
+      "A": 16,
+      "B": 16,
+      "R": 4,
+      "direction_before_normalizing": [
+        1,
+        0
+      ],
+      "H": 1,
+      "delta": "0",
+      "strip_rows": 2,
+      "largest_determinant_fiber": 2,
+      "r_tests": 744,
+      "max_r_per_a_s": 0,
+      "max_b_per_a_r_s": 0,
+      "witnesses": 0,
+      "different_pairs": 0,
+      "different_products": 0
+    },
+    {
+      "A": 16,
+      "B": 64,
+      "R": 4,
+      "direction_before_normalizing": [
+        1,
+        -4
+      ],
+      "H": 2,
+      "delta": "0",
+      "strip_rows": 18,
+      "largest_determinant_fiber": 2,
+      "r_tests": 3384,
+      "max_r_per_a_s": 3,
+      "max_b_per_a_r_s": 15,
+      "witnesses": 294,
+      "different_pairs": 109,
+      "different_products": 104
+    },
+    {
+      "A": 32,
+      "B": 64,
+      "R": 4,
+      "direction_before_normalizing": [
+        4,
+        -3
+      ],
+      "H": 1,
+      "delta": "1/16",
+      "strip_rows": 40,
+      "largest_determinant_fiber": 2,
+      "r_tests": 9984,
+      "max_r_per_a_s": 2,
+      "max_b_per_a_r_s": 20,
+      "witnesses": 2848,
+      "different_pairs": 276,
+      "different_products": 267
+    },
+    {
+      "A": 64,
+      "B": 128,
+      "R": 4,
+      "direction_before_normalizing": [
+        2,
+        -5
+      ],
+      "H": 1,
+      "delta": "1/32",
+      "strip_rows": 36,
+      "largest_determinant_fiber": 2,
+      "r_tests": 17888,
+      "max_r_per_a_s": 2,
+      "max_b_per_a_r_s": 23,
+      "witnesses": 6278,
+      "different_pairs": 976,
+      "different_products": 941
+    },
+    {
+      "A": 16,
+      "B": 32,
+      "R": 4,
+      "direction_before_normalizing": [
+        1,
+        -1
+      ],
+      "H": 1,
+      "delta": "1",
+      "strip_rows": 228,
+      "largest_determinant_fiber": 2,
+      "r_tests": 21120,
+      "max_r_per_a_s": 2,
+      "max_b_per_a_r_s": 13,
+      "witnesses": 7136,
+      "different_pairs": 71,
+      "different_products": 70
+    }
+  ],
+  "lower_examples": [
+    {
+      "k": 64,
+      "A": 4096,
+      "W": 16777216,
+      "short_products": 439,
+      "second_family_raw": 64,
+      "exact_strip_products": 33
+    },
+    {
+      "k": 128,
+      "A": 16384,
+      "W": 268435456,
+      "short_products": 1766,
+      "second_family_raw": 256,
+      "exact_strip_products": 149
+    },
+    {
+      "k": 256,
+      "A": 65536,
+      "W": 4294967296,
+      "short_products": 7014,
+      "second_family_raw": 1024,
+      "exact_strip_products": 584
+    },
+    {
+      "k": 512,
+      "A": 262144,
+      "W": 68719476736,
+      "short_products": 28226,
+      "second_family_raw": 4096,
+      "exact_strip_products": 2359
+    },
+    {
+      "k": 1024,
+      "A": 1048576,
+      "W": 1099511627776,
+      "short_products": 112761,
+      "second_family_raw": 16384,
+      "exact_strip_products": 9398
+    }
+  ],
+  "excluded_zero_gap": {
+    "a": 25,
+    "b": 225,
+    "u": 3,
+    "v": 1
+  }
+}

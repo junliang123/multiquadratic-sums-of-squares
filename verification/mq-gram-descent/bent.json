@@ -1,0 +1,360 @@
+{
+  "status": "PASS",
+  "script_sha256": "17258c5fde9f613a402b825ec7d624292177c1f662f924c3287700d4849d5103",
+  "scope": "Exact grouped Gram quotients, pivot projections, affine signs, dyadic coordinates and height bounds on finite blocks. No verification of infinite limits or Gram uniqueness.",
+  "total_distinct_primes": 6579,
+  "cases": [
+    {
+      "k": 2,
+      "m": 4,
+      "L": "4",
+      "labels": 7,
+      "J_prime_count": 1,
+      "J_proth": {
+        "odd": 95,
+        "shift": 533,
+        "base": 3
+      },
+      "S_bits": 531,
+      "J_bits": 540,
+      "prime_count": 97,
+      "prime_lists_sha256": "41d116e609495d80e377254f1f6f113b83509156c0bea54d21df0cb73fa03277",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 283,
+          "remaining_bits": 249
+        },
+        {
+          "class_size": 2,
+          "G_bits": 151,
+          "remaining_bits": 99
+        },
+        {
+          "class_size": 4,
+          "G_bits": 101,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 8,
+      "affine_terms": 4,
+      "smallest_pivot_is_designated": true,
+      "height_over_sqrt_w": {
+        "lower": 5070617434575782549476078348882,
+        "upper": 5070617434575782549476078348890,
+        "denominator": 5070602400912917605986812821504
+      }
+    },
+    {
+      "k": 2,
+      "m": 4,
+      "L": "2",
+      "labels": 7,
+      "J_prime_count": 1,
+      "J_proth": {
+        "odd": 455,
+        "shift": 561,
+        "base": 3
+      },
+      "S_bits": 559,
+      "J_bits": 570,
+      "prime_count": 89,
+      "prime_lists_sha256": "9a0df2159a45145658735465a8e70a7d33ff376b8528055a3362637e4da856cb",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 296,
+          "remaining_bits": 263
+        },
+        {
+          "class_size": 2,
+          "G_bits": 161,
+          "remaining_bits": 103
+        },
+        {
+          "class_size": 4,
+          "G_bits": 104,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 8,
+      "affine_terms": 4,
+      "smallest_pivot_is_designated": true,
+      "height_over_sqrt_w": {
+        "lower": 3585494136104620848134110165857,
+        "upper": 3585494136104620848134110165865,
+        "denominator": 5070602400912917605986812821504
+      }
+    },
+    {
+      "k": 2,
+      "m": 4,
+      "L": "1/64",
+      "labels": 7,
+      "J_prime_count": 1,
+      "J_proth": {
+        "odd": 65,
+        "shift": 553,
+        "base": 3
+      },
+      "S_bits": 551,
+      "J_bits": 560,
+      "prime_count": 83,
+      "prime_lists_sha256": "1702687aa3e2e56071269840c37b0a08e1d1117dccf91bd36dd7987e9307f03c",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 288,
+          "remaining_bits": 263
+        },
+        {
+          "class_size": 2,
+          "G_bits": 156,
+          "remaining_bits": 104
+        },
+        {
+          "class_size": 4,
+          "G_bits": 98,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 8,
+      "affine_terms": 4,
+      "smallest_pivot_is_designated": false,
+      "height_over_sqrt_w": {
+        "lower": 316919885268048069666450144103,
+        "upper": 316919885268048069666450144111,
+        "denominator": 5070602400912917605986812821504
+      }
+    },
+    {
+      "k": 2,
+      "m": 4,
+      "L": "1/256",
+      "labels": 7,
+      "J_prime_count": 1,
+      "J_proth": {
+        "odd": 487,
+        "shift": 546,
+        "base": 3
+      },
+      "S_bits": 544,
+      "J_bits": 555,
+      "prime_count": 79,
+      "prime_lists_sha256": "9c42842d4e8d4b7862b151d174ea89e9d5a42e6a5d5a7ae6cd7902157f783e7a",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 286,
+          "remaining_bits": 257
+        },
+        {
+          "class_size": 2,
+          "G_bits": 149,
+          "remaining_bits": 104
+        },
+        {
+          "class_size": 4,
+          "G_bits": 96,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 8,
+      "affine_terms": 4,
+      "smallest_pivot_is_designated": false,
+      "height_over_sqrt_w": {
+        "lower": 158462470963584656797724248847,
+        "upper": 158462470963584656797724248855,
+        "denominator": 5070602400912917605986812821504
+      }
+    },
+    {
+      "k": 4,
+      "m": 16,
+      "L": "16",
+      "labels": 31,
+      "J_prime_count": 552,
+      "J_proth": null,
+      "S_bits": 8220,
+      "J_bits": 8236,
+      "prime_count": 1710,
+      "prime_lists_sha256": "d4e14cdef0dd7b46395577bc802268b974bd668e2dab2da500fcd616d0c6f8c0",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 4127,
+          "remaining_bits": 4095
+        },
+        {
+          "class_size": 2,
+          "G_bits": 2075,
+          "remaining_bits": 2021
+        },
+        {
+          "class_size": 4,
+          "G_bits": 1063,
+          "remaining_bits": 959
+        },
+        {
+          "class_size": 8,
+          "G_bits": 580,
+          "remaining_bits": 381
+        },
+        {
+          "class_size": 16,
+          "G_bits": 385,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 32,
+      "affine_terms": 16,
+      "smallest_pivot_is_designated": true,
+      "height_over_sqrt_w": {
+        "lower": 20283201035428177934276767764435,
+        "upper": 20283201035428177934276767764467,
+        "denominator": 20282409603651670423947251286016
+      }
+    },
+    {
+      "k": 4,
+      "m": 16,
+      "L": "2",
+      "labels": 31,
+      "J_prime_count": 520,
+      "J_proth": null,
+      "S_bits": 8289,
+      "J_bits": 8299,
+      "prime_count": 1558,
+      "prime_lists_sha256": "6f3f59cb16c169f0c521622b0a8013544e7b801cbd131c5059e3d8f995a5aa84",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 4161,
+          "remaining_bits": 4129
+        },
+        {
+          "class_size": 2,
+          "G_bits": 2097,
+          "remaining_bits": 2032
+        },
+        {
+          "class_size": 4,
+          "G_bits": 1070,
+          "remaining_bits": 963
+        },
+        {
+          "class_size": 8,
+          "G_bits": 580,
+          "remaining_bits": 384
+        },
+        {
+          "class_size": 16,
+          "G_bits": 385,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 32,
+      "affine_terms": 16,
+      "smallest_pivot_is_designated": true,
+      "height_over_sqrt_w": {
+        "lower": 7171172668633044821364256553537,
+        "upper": 7171172668633044821364256553569,
+        "denominator": 20282409603651670423947251286016
+      }
+    },
+    {
+      "k": 4,
+      "m": 16,
+      "L": "1/64",
+      "labels": 31,
+      "J_prime_count": 504,
+      "J_proth": null,
+      "S_bits": 8336,
+      "J_bits": 8346,
+      "prime_count": 1502,
+      "prime_lists_sha256": "978d3dc908fbc586706c8a2f7d05e2a7744712a75b839d549cf28051e466d40e",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 4182,
+          "remaining_bits": 4154
+        },
+        {
+          "class_size": 2,
+          "G_bits": 2106,
+          "remaining_bits": 2048
+        },
+        {
+          "class_size": 4,
+          "G_bits": 1075,
+          "remaining_bits": 971
+        },
+        {
+          "class_size": 8,
+          "G_bits": 584,
+          "remaining_bits": 385
+        },
+        {
+          "class_size": 16,
+          "G_bits": 379,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 32,
+      "affine_terms": 16,
+      "smallest_pivot_is_designated": false,
+      "height_over_sqrt_w": {
+        "lower": 633913565688435343867772874519,
+        "upper": 633913565688435343867772874551,
+        "denominator": 20282409603651670423947251286016
+      }
+    },
+    {
+      "k": 4,
+      "m": 16,
+      "L": "1/18446744073709551616",
+      "labels": 31,
+      "J_prime_count": 491,
+      "J_proth": null,
+      "S_bits": 8334,
+      "J_bits": 8340,
+      "prime_count": 1461,
+      "prime_lists_sha256": "ba27483a843c9e8c72c8d6fe5a0a9ac88dbecaf3a6051606c50bad6a95e9c915",
+      "steps": [
+        {
+          "class_size": 1,
+          "G_bits": 4181,
+          "remaining_bits": 4150
+        },
+        {
+          "class_size": 2,
+          "G_bits": 2097,
+          "remaining_bits": 2045
+        },
+        {
+          "class_size": 4,
+          "G_bits": 1061,
+          "remaining_bits": 969
+        },
+        {
+          "class_size": 8,
+          "G_bits": 552,
+          "remaining_bits": 385
+        },
+        {
+          "class_size": 16,
+          "G_bits": 321,
+          "remaining_bits": 1
+        }
+      ],
+      "pivotal_words": 32,
+      "affine_terms": 16,
+      "smallest_pivot_is_designated": false,
+      "height_over_sqrt_w": {
+        "lower": 1182644073785956564649,
+        "upper": 1182644073785956564681,
+        "denominator": 20282409603651670423947251286016
+      }
+    }
+  ]
+}
