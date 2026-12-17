@@ -15,6 +15,7 @@
 - [线性码分组给出的稀疏整数 Gram 长度上界](../../research/open-directions/gram-coded-sparse.md)
 - [对数阶整列独立下的整数 Gram 长度上界](../../research/open-directions/gram-limited-independence.md)
 - [模 Gram 表示的能量与四阶提升](../../research/open-directions/gram-modular-energy.md)
+- [对偶最短基消元中的归一化误差下界](../../research/open-directions/gram-normalized-obstruction.md)
 - [整系数线性型平方和的一个近二次上界](../../research/open-directions/gram-polynomial-upper.md)
 - [任意预定支撑上独立随机符号的整数 Gram 长度上界](../../research/open-directions/gram-sign-upper.md)
 - [稀疏整数 Gram 表示的确定性压缩](../../research/open-directions/gram-sparse-obstruction.md)
@@ -30,6 +31,7 @@
 - [mq-gram-compression/codes.md](../../audits/mq-gram-compression/codes.md)
 - [mq-gram-compression/examples.md](../../audits/mq-gram-compression/examples.md)
 - [mq-gram-compression/independent.md](../../audits/mq-gram-compression/independent.md)
+- [mq-gram-compression/normalized.md](../../audits/mq-gram-compression/normalized.md)
 - [mq-gram-compression/obstruction.md](../../audits/mq-gram-compression/obstruction.md)
 - [mq-gram-compression/review.md](../../audits/mq-gram-compression/review.md)
 
@@ -44,3 +46,4 @@
 - [mq-gram-compression/elimination.py](../../verification/mq-gram-compression/elimination.py) · [JSON](../../verification/mq-gram-compression/elimination.json)
 - [mq-gram-compression/potential.py](../../verification/mq-gram-compression/potential.py) · [JSON](../../verification/mq-gram-compression/potential.json)
 - [mq-gram-compression/projection.py](../../verification/mq-gram-compression/projection.py) · [JSON](../../verification/mq-gram-compression/projection.json)
+- [mq-gram-compression/schur.py](../../verification/mq-gram-compression/schur.py) · [JSON](../../verification/mq-gram-compression/schur.json)
