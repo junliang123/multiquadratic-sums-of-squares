@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={A near-quadratic upper bound for sums of squares of integral linear forms}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathsf T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.055}
+\raggedbottom
+\title[An upper bound for integral sums of squares]{A near-quadratic upper bound for sums of squares\\ of integral linear forms}
+\date{17 December 2026}
+\thanks{AI-assisted research draft in the third project of the series. The proof and priority await independent assessment.}
+\begin{document}
+\begin{abstract}
+We give an argument for $g_{\Z}(m)=O(m^2\log(2m))$ in the
+quadratic Waring problem. When the successive projected minima of the dual are
+small, we construct a representation with $O(m\log(2m))$
+integral rows. Otherwise a projection of an existing representation
+bounds the cost per dimension removed. We eliminate one column at a time. A short list
+of powers in the pivot vector permits exact correction of rounded
+inner products. In a fixed coordinate system coming from the dual
+lattice, all excess costs add as positive semidefinite matrices.
+A determinant estimate controls the total number of digits over all
+pivots. A trace potential selects the roundings one row at a time.
+\end{abstract}
+\maketitle
+
+\section{Statements and reduction}
+
+Write $\ell(G)$ for the least row count of an integral matrix $A$
+such that $G=A^\T A$, and set $\ell(G)=\infty$ if no such matrix
+exists. This counts the squares of integral linear forms needed
+for $X^\T G X$. We call a symmetric matrix integral if \emph{all}
+its entries are integers. In particular, the coefficient of a mixed
+monomial in the polynomial is even. Write $g_{\Z}(m)$ for the
+supremum of the finite lengths in dimension $m$. Singular inputs
+will be allowed throughout the reduction.
+
+For a positive definite matrix put
+$\lambda(G)=\min_{0\ne v\in\Z^n}v^\T Gv$. Fix an integer $m\ge1$
+and set
+\[
+  L=\lceil\log_2(2m)\rceil,\quad D_0=65536mL,\quad N=64mL,\quad
+  T=m^2 D_0,\quad\tau=1/D_0.
+\]
+\begin{theorem}\label{large}
+If $G$ is a positive definite integral symmetric matrix of order
+$n\le m$ with $\lambda(G)\ge T$, then $\ell(G)\le24nL$.
+\end{theorem}
+\begin{theorem}\label{all}
+Every representable matrix of order $n\le m$ has length at most
+$n/\tau$. In particular,
+\[
+ g_{\Z}(m)\le 65536m^2\lceil\log_2(2m)\rceil.
+\]
+\end{theorem}
+
+Beli, Chan, Icaza and Liu \cite[Theorem 1.1 and Propositions 5.3--5.4]{BCIL}
+give a bound of order $\exp(O(\sqrt m))$ using a large-minimum
+theorem and induction on dimension. We shall use a common sufficient
+condition for short representations in both theorems above. In
+Theorem~\ref{large} it follows from the primal minimum. In
+Theorem~\ref{all} its failure supplies a projection whose rank
+pays for keeping a subset of the given rows. Neither argument
+uses a probabilistic lower bound. The length estimate does not
+bound the time to find a representation.
+
+\section{Coordinates from the dual lattice}
+
+\begin{lemma}\label{basis}
+Let $G$ be a positive definite matrix of order $1\le n\le m$,
+viewed as the Gram matrix of a basis of a Euclidean lattice
+$\Lambda$. Let $a_i$ be the successive orthogonal lengths of a
+Korkine--Zolotarev basis of $\Lambda^*$. After integral unimodular
+congruence one has
+\[
+  G=R^\T R,\qquad R=D U,\qquad D=\diag(h_1,\dots,h_n)
+\]
+where $U$ is unit upper triangular, $h_i=1/a_{n+1-i}$.
+If either $\lambda(G)\ge T$ or $a_j^2\le\tau$ for every $j$, then
+$h_i^2\ge D_0$ for all $i$. In all cases, putting
+$\beta_i=h_i/\min_{j\ge i} h_j$, we have
+\begin{equation}\label{eq:ratios}
+ \sum_{i=1}^n\log_2\beta_i^2\le n\log_2 m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write the chosen basis of the dual as $w_1,\ldots,w_n$. At each
+stage take a shortest nonzero vector of the lattice projected
+orthogonally off the previous basis vectors and lift it. Such a
+shortest vector is primitive, so the chosen vectors can be extended
+to a basis at every stage. Let the successive orthogonal lengths be
+$a_1,\dots,a_n$. In an orthonormal frame the dual basis matrix is
+upper triangular with these diagonal entries. The reversed dual
+of this basis is a basis of $\Lambda$. Inverse transposition and
+reversal of both coordinate orders give $h_i=1/a_{n+1-i}$.
+
+The lower bound on the $h_i$ is immediate under the hypothesis on all $a_j$.
+Now assume $\lambda(G)\ge T$. Recall that a lattice of rank $u$ and covolume $V$ has shortest
+length at most $\sqrt{u}\, V^{1/u}$. Indeed a cube of volume
+slightly larger than $V$ contains two distinct points equal modulo
+the lattice, and we can take a limit. At step $p$ the projected
+dual lattice $M$ has rank $u=n+1-p$ and shortest length $a_p$.
+Its dual in its span is $\Lambda\cap\operatorname{span}_{\R} M$,
+since pairing a vector of this span with a projected vector gives
+the original pairing. Hence its shortest length is at least
+$\sqrt{T}$. Applying the cube bound to both lattices gives
+$a_p\sqrt T\le u$.
+
+Put $M_v=\max_{p\le v} a_p$. Partition the indices into intervals
+starting at $1$ and at each strict new maximum. On an interval
+$[p,q]$ we have $M_v=a_p$. The projections at step $p$ of the
+basis vectors from $p$ through $q$ span a sublattice of rank
+$u=q-p+1$, shortest length $a_p$ and covolume $\prod_{v=p}^q a_v$.
+The cube bound gives
+\[
+ \sum_{v=p}^q \log_2(M_v^2/a_v^2)\le u\log_2 u .
+\]
+Summing and reversing indices gives \eqref{eq:ratios}, since
+$\beta_i=M_v/a_v$ for $v=n+1-i$.
+\end{proof}
+
+For each pivot reserve
+\begin{equation}\label{eq:digits}
+ s_i=\left\lceil\log_2(D_0\beta_i^2)\right\rceil
+ \quad\text{digits}. \qquad
+ \sum_i s_i\le n(17+2\log_2m+\log_2L)\le20nL .
+\end{equation}
+Thus $\sum_i(s_i+4)\le24nL$ and $\sum_i(2s_i+4)\le N$.
+We use these bounds for the output rows and the rounding operations,
+respectively. We now assume $h_i^2\ge D_0$ throughout the construction.
+
+\section{A common space for all errors}
+
+Let $\Sch_i(M)$ denote the real Schur complement after eliminating
+the first $i-1$ coordinates of a positive definite matrix $M$.
+For fixed final coordinates $z$, its quadratic form equals
+$\min_y (y,z)^\T M(y,z)$ with the evident column convention.
+In particular this operation preserves the positive semidefinite
+order. Put $S_i=\Sch_i(G)$. The upper triangular factorization shows
+that $S_i$ is the Gram matrix of the trailing submatrix of $R$
+starting at $i$.
+
+At step $i$ the remaining integral matrix has the form
+\[
+ A_i=\begin{pmatrix}d&g^\T\\g&C\end{pmatrix},\qquad A_1=G .
+\]
+We will ensure $A_i$ is positive definite. We output an integral
+block $[x,Y]$ with $x^\T x=d$ and $x^\T Y=g^\T$, padded on the
+left by $i-1$ zero columns. Put
+\[
+  Z=Y-xg^\T/d,\qquad \widehat Z_i=[0_{a\times i}, Z],
+\]
+where $a$ is the number of rows of $x$. Since $x^\T Z=0$, the
+remaining matrix after subtraction is
+\begin{equation}\label{eq:excess}
+ A_{i+1}=C-Y^\T Y=C-gg^\T/d-Z^\T Z .
+\end{equation}
+We shall use the identity
+\begin{equation}\label{eq:sum}
+ A_i=\Sch_i\left(G-\sum_{j<i}\widehat Z_j^\T\widehat Z_j\right).
+\end{equation}
+It holds initially. The next subtracted term has its first $i$ rows
+and columns zero, so subtracting it commutes with eliminating the
+first $i$ coordinates. Equation~\eqref{eq:excess} gives the induction
+step whenever the matrix inside the Schur complement stays positive
+definite.
+
+We shall maintain
+\[
+ F_i=\sum_{j<i}(\widehat Z_jR^{-1})^\T(\widehat Z_jR^{-1})
+ \preceq \tfrac12 I_n .
+\]
+The argument of $\Sch_i$ in \eqref{eq:sum} is then between $G/2$
+and $G$. Thus $S_i/2\preceq A_i\preceq S_i$, in particular
+\begin{equation}\label{eq:pivot}
+  2\le h_i^2/2 \le d\le h_i^2 .
+\end{equation}
+Write $U_*,D_*$ for the trailing blocks starting at $i+1$.
+The trailing block of $\widehat Z_i R^{-1}$ is precisely
+$Z U_*^{-1}D_*^{-1}$. All these coordinates are fixed by the
+original $G$.
+
+\section{Integral pivots and a bound for each rounded row}
+
+Assume \eqref{eq:pivot}. We realize the integral data $d,g$ with at
+most $s_i+4$ rows. For the last column four squares suffice, with
+zero error. Suppose $i<n$.
+
+\smallskip
+\noindent\textit{Digits.}
+Take $B=\lceil d^{1/(2s_i)}\rceil\ge2$. Let $r$ be maximal with
+$\sum_{j=0}^{r-1}B^{2j}\le d$. Then $1\le r\le s_i$ since
+$B^{2s_i}\ge d$. Put $u=r-1$ and $p=B^u$. Maximality gives
+\begin{equation}\label{eq:radix}
+  d<\sum_{j=0}^r B^{2j}\le\tfrac43 B^2p^2.
+\end{equation}
+Begin $x$ with $1,B,\dots,p$, then use four integer squares for
+the remainder. Set $a=r+4$ and number the entries from zero.
+
+\smallskip
+\noindent\textit{Rounding a row.}
+For any real target row $w$ on the tail, we form an integral row
+$y$ with $y-w=\epsilon U_*$. Moving from left to right in the
+original column numbering, put
+\[
+  \theta_j=w_j+\sum_{i<l<j}\epsilon_l U_{lj}.
+\]
+Choose $y_j$ to be the floor or ceiling of $\theta_j$ and set
+$\epsilon_j=y_j-\theta_j$. At each choice a convex combination
+of the possible errors has mean zero and second moment at most
+$1/4$. The choices will be made with a weight fixed for this row.
+
+\smallskip
+\noindent\textit{Exact correction.}
+Round the rows of $xg^\T/d$ as just described to obtain
+$Y_0=xg^\T/d+E$. The discrepancy
+$z=g^\T-x^\T Y_0=-x^\T E$ is integral.
+For $j=u,u-1,\ldots,1$, round $z/B^j$ to a row $q_j$ with
+error $e'_j$. Add $q_j$ to row $j$ of the output, and replace
+$z$ by $z-B^j q_j=-B^j e'_j$. Finally add the remaining integral
+row $z$ to row zero. This yields $Y$ with $x^\T Y=g^\T$.
+With $f_j$ the coordinate columns in $\R^a$, the calculation gives
+\begin{equation}\label{eq:map}
+ Z=(I_a-f_u x^\T/p)E+\sum_{j=1}^u(f_j-B f_{j-1})e'_j.
+\end{equation}
+Indeed the first quotient uses $-x^\T E/p$ and each subsequent
+quotient uses the preceding error multiplied by $-B$. For $u=0$
+the correction is made directly in row zero and the sum is empty.
+
+Let $P$ be the matrix obtained by concatenating the coefficient
+blocks in \eqref{eq:map}. It is fixed before the first rounding
+choice. Its first block has operator norm at most
+$1+\sqrt{d}/p\le 2B$ by \eqref{eq:radix}. The second is a
+difference of two isometric inclusions with coefficients $1$ and $B$,
+so its norm is at most $1+B$. In particular $\norm{P}_{\rm op}^2\le16B^2$.
+
+\smallskip
+\noindent\textit{A sum of rank-one bounds.}
+For each rounding error $\epsilon U_*$ put
+$\eta=(0,\ldots,0,\epsilon D_*^{-1})$ with $i$ initial zeros.
+Let $Q$ stack these rows in the order of the columns of $P$.
+There are $a+u=2r+3$ such rows. Equation~\eqref{eq:map} gives
+$\widehat Z_iR^{-1}=P Q$, whence
+\begin{equation}\label{eq:dom}
+ H_i=(\widehat Z_iR^{-1})^\T(\widehat Z_iR^{-1})
+ \preceq\sum_{\eta\text{ at pivot }i}J_\eta,\qquad
+ J_\eta=16B^2\eta^\T\eta.
+\end{equation}
+This bound permits a fresh choice of weight before each row, in
+the actual order of rounding.
+
+\begin{lemma}\label{local}
+For any given target row and any positive definite symmetric weight
+$W$ of order $n$, one can choose its rounding so that
+\begin{equation}\label{eq:cost}
+ \tr(WJ_\eta)\le (32/D_0)\tr W .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With as yet undetermined entries of $\eta$ set to zero, select at
+each coordinate the choice giving the smaller $\eta W\eta^\T$.
+Averaging the two possibilities as above cancels the linear term,
+so the increase is at most $W_{jj}/(4h_j^2)$. This works even if
+earlier roundings determine the target. For $j>i$, using
+\eqref{eq:pivot} and $h_j^2\ge D_0$, we have
+\[
+ \frac{B^2}{h_j^2}
+ \le4\frac{(\beta_i^2 h_j^2)^{1/s_i}}{h_j^2}
+ \le\frac4{D_0}(\beta_i^2D_0)^{1/s_i}
+ \le\frac8{D_0}.
+\]
+Thus $\tr(WJ_\eta)\le4B^2\sum_{j>i}W_{jj}/h_j^2$ gives the claim.
+\end{proof}
+
+\section{Choosing weights for the whole elimination}
+
+We prove the assertion of Theorem~\ref{large} whenever all
+$h_i^2\ge D_0$, assuming throughout that $G$ is integral.
+This includes both hypotheses of Lemma~\ref{basis}. We use an
+upper trace potential in the spirit of \cite{BSS}.
+
+\begin{proof}[Proof of the common sufficient condition]
+Let $F$ denote the sum of all $J_\eta$ processed so far. Start with
+$F=0$, $b=1/4$ and put $\delta=1/(4N)$. Before each rounding
+of a row maintain
+\[
+ F\prec bI,\qquad \Phi_b(F)=\tr\big((bI-F)^{-1}\big)\le4m.
+\]
+Initially $n\le m$ suffices. Increase $b$ by $\delta$ per rounded row.
+There are at most $N$ such rows by \eqref{eq:digits}, so $b\le1/2$.
+At the start of each pivot, \eqref{eq:dom} gives $F_i\preceq F$,
+and hence \eqref{eq:pivot} holds. Before choosing the next row put
+\[
+ C=(b+\delta)I-F,\qquad
+ \Delta=\Phi_b(F)-\tr(C^{-1}),\qquad
+ W=C^{-1}+C^{-2}/\Delta.
+\]
+Taking differences of reciprocals in an eigenbasis of $F$ gives
+$\Delta\ge\delta\tr(C^{-2})>0$. Consequently $\tr W\le4m+4N\le8N$.
+Lemma~\ref{local} supplies $J=J_\eta$ with
+\[
+ q+\frac{\tr(C^{-2}J)}{\Delta}=\tr(WJ)\le256N/D_0=1/4,
+ \qquad q=\tr(C^{-1}J).
+\]
+The matrix $C^{-1/2}JC^{-1/2}$ has rank at most one and trace
+$q<1$. Hence $F+J\prec(b+\delta)I$. The rank-one inverse formula gives
+\[
+ \Phi_{b+\delta}(F+J)
+ =\tr(C^{-1})+\frac{\tr(C^{-2}J)}{1-q}\le\Phi_b(F).
+\]
+This closes the induction on rows. After each pivot,
+\eqref{eq:dom} gives $F_{i+1}\preceq F\prec I/2$, ensuring positive
+definiteness in \eqref{eq:sum}. Stacking the blocks and undoing
+the unimodular change gives at most $24nL$ rows by \eqref{eq:digits}.
+\end{proof}
+
+\section{Paying for the dimension drop}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Keep $m$ and $\tau$ fixed throughout the induction on $n$. The
+zero-dimensional case is immediate. We first record a rank reduction.
+Given any collection of integral rows of rank $l$, choose a row
+basis $B_0$ of the lattice they generate and write their matrix as
+$C B_0$. The coefficient matrix $C$ is integral of full column rank
+$l$. If $D^\T D=C^\T C$, then $D B_0$ represents the original Gram
+matrix of this collection. Rank zero costs no rows. This argument
+already handles a singular input by induction.
+
+Assume now that $G$ is positive definite. Apply the change of
+basis in Lemma~\ref{basis} also to the columns of an existing
+representation, with rows denoted by $b_l$. In the same Euclidean
+frame as the basis matrix $R$, put $v_l=R^{-\T}b_l^\T$. Then
+$v_l\in\Lambda^*$, since $R^\T v_l$ is integral. Moreover
+\begin{equation}\label{eq:frame}
+ \sum_l v_l v_l^\T=R^{-\T}G R^{-1}=I_n .
+\end{equation}
+If every $a_i^2\le\tau$, the common sufficient condition gives
+at most $24nL\le n/\tau$ rows.
+
+Otherwise choose an $i$ with $a_i^2>\tau$. Let $\Pi$ be the orthogonal
+projection off the first $i-1$ vectors $w_1,\ldots,w_{i-1}$ of
+the dual basis. The shortest nonzero length of $\Pi\Lambda^*$ is
+$a_i$. Equation~\eqref{eq:frame} gives
+\[
+  \sum_l\norm{\Pi v_l}^2=\tr\Pi=n-i+1.
+\]
+Keep every original row $b_l$ with $\Pi v_l\ne0$, at a cost of at
+most $(n-i+1)/\tau$ rows. The remaining $v_l$ lie in the span of
+$w_1,\ldots,w_{i-1}$. The corresponding integral rows have rank
+$l_0\le i-1$ because the map from $b_l^\T$ to $v_l$ is invertible.
+The rank reduction and induction represent this part by at most
+$l_0/\tau$ rows. Stacking both representations and undoing the
+basis change gives at most $(n-i+1+l_0)/\tau\le n/\tau$ rows.
+\end{proof}
+
+\section{Checks and consequences}
+\subsection*{The role of the projection}
+Without projection counting one can use Theorem~\ref{large} and
+keep fewer than $T$ rows per dimension removed. For a small minimum,
+complete a primitive column with value below $T$ to a unimodular
+matrix. After this column change, the squared norm of the first
+column is below $T$. Keep all rows nonzero there and apply induction
+to the other rows with that column deleted. This gives $nT$ rows.
+
+\subsection*{An example close to the dual threshold}
+Take $m=n=4$, $D_0=786432$, $c=1572865$ and
+$G=c(I-\mathbf1\mathbf1^\T/5)$, with $\mathbf1$ the all-ones column.
+Then $G^{-1}=(I+\mathbf1\mathbf1^\T)/c$. After projecting off $k$
+dual basis vectors the remaining Gram matrix is
+$(I+\mathbf1\mathbf1^\T/(k+1))/c$. A coordinate vector is shortest,
+since any integral vector supported on two or more coordinates has
+squared length at least $2/c$. Thus a reversed dual ordering gives
+\[
+ (h_i^2)_i=c(4/5,3/4,2/3,1/2),\qquad (s_i)_i=(21,21,20,20).
+\]
+The smallest $h_i^2$ exceeds $D_0$ by $1/2$. Here the sufficient
+condition holds even though the primal minimum is below $T$.
+
+
+\subsection*{Multiplicities}
+One consequence concerns rows repeated with very large multiplicity.
+Suppose $G=\sum_v n_v v^\T v$ with integral rows and all $n_v\ge T$.
+Choose a row basis $B_0$ of the lattice they generate and write
+$v=c_v B_0$ with integral $c_v$. If the rank is positive then
+$\sum_v n_v c_v^\T c_v$ has minimum at least $T$, since any nonzero
+integral column pairs nontrivially with some $c_v$. Factoring this
+matrix by Theorem~\ref{large} and right multiplying by $B_0$ gives
+at most $24mL$ rows, uniformly in the multiplicities. The zero
+rank case is immediate. A separate note combines this observation
+with sparse compression.
+
+\begin{thebibliography}{9}
+\bibitem{BCIL} C. N. Beli, W. K. Chan, M. I. Icaza and J. Liu,
+\emph{On a Waring's problem for integral quadratic and hermitian forms},
+\href{https://arxiv.org/abs/1702.08854}{arXiv:1702.08854}.
+\bibitem{BSS} J. Batson, D. A. Spielman and N. Srivastava,
+\emph{Twice-Ramanujan sparsifiers},
+\href{https://arxiv.org/abs/0808.0163}{arXiv:0808.0163}.
+\end{thebibliography}
+\end{document}

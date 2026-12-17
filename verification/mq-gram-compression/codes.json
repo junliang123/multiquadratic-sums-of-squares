@@ -1,0 +1,92 @@
+{
+  "code_tests": [
+    {
+      "equality_checks": 320,
+      "exact_union": "7525053/67108864",
+      "h": 10,
+      "mass": "1/32",
+      "patterns": 12,
+      "q": 2,
+      "t": 4,
+      "union_bound": "1/8"
+    },
+    {
+      "equality_checks": 5346,
+      "exact_union": "323238427/8589934592",
+      "h": 11,
+      "mass": "7/256",
+      "patterns": 12,
+      "q": 3,
+      "t": 9,
+      "union_bound": "7/128"
+    }
+  ],
+  "moments": {
+    "assignments": 8192,
+    "centered_second_moment": "251/64",
+    "mean_groups": "319/128",
+    "mean_support": "33/16"
+  },
+  "one_dimensional_average": [
+    {
+      "h": 5,
+      "matrices": 32,
+      "mean": "243/1024",
+      "q": 2,
+      "valid": 31
+    },
+    {
+      "h": 6,
+      "matrices": 729,
+      "mean": "128/729",
+      "q": 3,
+      "valid": 656
+    }
+  ],
+  "parameter_cases": 528,
+  "script_sha256": "55bc59af1c6410f1ac8ec217f9b8765363184f01f684dc8f55710fc33cb37f46",
+  "status": "PASS",
+  "trees": [
+    {
+      "groups": 4,
+      "q": 2,
+      "row_counts": [
+        16,
+        8,
+        4
+      ],
+      "slots": 8
+    },
+    {
+      "groups": 16,
+      "q": 3,
+      "row_counts": [
+        144,
+        80,
+        48,
+        32,
+        16
+      ],
+      "slots": 27
+    }
+  ],
+  "weight_split": {
+    "coefficient_gram": [
+      [
+        99614722,
+        19922946
+      ],
+      [
+        19922946,
+        199229451
+      ]
+    ],
+    "final_row_count": 17,
+    "high_rows": 12,
+    "low_rows": 5,
+    "m": 4,
+    "original_row_count": 79691779,
+    "rank": 2,
+    "threshold": 19922944
+  }
+}
