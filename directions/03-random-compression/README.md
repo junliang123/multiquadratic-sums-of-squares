@@ -28,7 +28,26 @@ $$
 | [归一化损失](../../research/open-directions/gram-normalized-obstruction.md)与[审读](../../audits/mq-gram-compression/normalized.md) | 对所有逆序对偶逐投影最短基，连续多个主元的平均归一化误差迹有时至少为对数阶。例子本身有线性行数表示。 |
 | [线性码分组](../../research/open-directions/gram-coded-sparse.md)与[审读](../../audits/mq-gram-compression/codes.md) | 分块稀疏且系数多项式有界时，在固定块数和次线性块长条件下取得幂次节省。 |
 
-最新补注把主列之间允许的整幺模变换纳入证明。它解释了只用常数乘维数作正交化平方长门槛时，逐列常数迹预算的限制。单对数一般上界的证明不依赖补注。[Schur 补复算](../../verification/mq-gram-compression/schur.py) · [计算记录](../../verification/mq-gram-compression/schur.json)
+归一化损失补注把主列之间允许的整幺模变换纳入证明。它解释了只用常数乘维数作正交化平方长门槛时，逐列常数迹预算的限制。单对数一般上界的证明不依赖补注。[Schur 补复算](../../verification/mq-gram-compression/schur.py) · [计算记录](../../verification/mq-gram-compression/schur.json)
+
+## 能否去掉最后一个对数因子
+
+[四页英文补稿](../../papers/mq-gram-graded/mq-gram-graded.pdf) · [TeX](../../papers/mq-gram-graded/main.tex) · [中文归约证明](../../research/open-directions/gram-polynomial-reduction.md) · [复核与五套核验](../../audits/mq-gram-graded/review.md)
+
+Let $B(n,H)$ be the maximum finite integral Gram length in dimensions at most $n$ over positive definite inputs with entries bounded by $H$ in absolute value. Using both theorems from the first draft, the companion note reduces the general quadratic bound problem to polynomially bounded entries.
+
+$$
+ g_{\mathbb Z}(m)\le B(21m,(21m)^{11})+O(m\log(2m)).
+$$
+
+因此，如果两篇上界稿的推导都成立，要证一般二次界，只需对条目绝对值至多为阶数十一次幂的可表示正定整矩阵证明二次界。阶数依然可以任意大，**一般二次界仍待证明**。
+
+| 进一步的问题 | 本轮得到的条件或限制 |
+| --- | --- |
+| [何时无需先给表示](../../research/open-directions/gram-graded-barrier.md) | 从第 2 列起，只要求第 $j$ 列的正交化平方长达到 $65536j\lceil\log_2(2m)\rceil$。 |
+| [如何使用列高与商格](../../research/open-directions/gram-height-entropy.md) | 若某个整基的每个正交化平方长均为 $O(m\log m)$，可把行数上界改进到 $O(m^2\log\log m)$。 |
+| [少数方向能否任意大](../../research/open-directions/gram-kernel-extension.md) | 若除 $O(m/\log m)$ 个方向以外的独立整列满足文稿中的对数和条件 $E=O(m)$，可得二次上界。 |
+| [预定配对的限制](../../research/open-directions/gram-entropy-obstruction.md) | 同一份输入可能使多套事先指定的配对都失败，但用其他方法可大幅压缩。 |
 
 ## 随机赋号及其他特殊输入
 
