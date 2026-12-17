@@ -1,0 +1,50 @@
+{
+  "complete": {
+    "anchors": 16,
+    "columns": 32,
+    "labels": 20,
+    "max_column_square": 80,
+    "normalized_cost": {
+      "average": "13/4",
+      "best_shift": 6,
+      "budget": "33/10",
+      "minimum": "6559/2048",
+      "shifts": 20
+    },
+    "original_rows": 320,
+    "prescribed_pairs": 160,
+    "rank": 32,
+    "switched_rows": 160,
+    "sylvester_rows": 59
+  },
+  "script_sha256": "1ec5d2b6dc647305753d290b2606744d402cd9a546aa0ea43cda923d7924bbb4",
+  "small_rectangle": {
+    "fixed_pair_sums": 256,
+    "initial_rows": 16,
+    "merged_rows": 8,
+    "outer_sums": 65536,
+    "switched_pair_sums": 255
+  },
+  "status": "PASS",
+  "template": {
+    "affine_dimension": 4,
+    "dimension": 4,
+    "subset_sums": 32,
+    "words": 5
+  },
+  "two_prescribed_matchings": {
+    "final_rows": 62,
+    "max_conflict_degree": 13,
+    "original_rows": 96,
+    "pairs_per_matching": [
+      48,
+      47
+    ],
+    "rank": 32,
+    "rectangles_by_side": {
+      "2": 7,
+      "4": 3
+    },
+    "single_edges": 20
+  }
+}

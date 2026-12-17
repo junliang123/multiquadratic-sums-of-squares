@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,left=28mm,right=28mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={A polynomial height reduction for integral Gram length}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathsf T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.055}
+\raggedbottom
+\title[A polynomial height reduction for integral Gram length]{A polynomial height reduction\\ for integral Gram length}
+\date{17 December 2026}
+\thanks{AI-assisted research draft for the third paper project. This argument and its two inputs await independent review.}
+\begin{document}
+\begin{abstract}
+Using two inputs from a companion draft, we reduce the quadratic
+bound problem for integral Gram length to polynomially bounded
+entries. The dimension increases by a constant factor. Reserving
+a few rows and rounding twice lets us extend an arbitrary shorter
+representation with $O(m\log m)$ extra rows.
+\end{abstract}
+\maketitle
+
+\section{The reduction}
+
+For an integral symmetric matrix $G$, let $\ell(G)$ be the smallest
+number of rows in an integral matrix $A$ with $G=A^\T A$, or
+infinity if there is no such matrix. Write $g_{\Z}(m)$ for the
+supremum of the finite lengths in dimension $m$, restricting to
+positive definite matrices. Let $B(n,H)$ be the maximum finite
+length in dimensions at most $n$, with the same restriction and
+with all entries of absolute value at most $H$. Throughout, logarithms
+are to base two and $L_0=\lceil\log(2m)\rceil$.
+
+We state the two inputs from the companion draft \cite{main} explicitly.
+For some absolute $C$ we assume the following for every $m$.
+\begin{enumerate}
+\item A positive definite integral matrix of order at most $m$
+with minimum over nonzero integral columns at least $Cm^3L_0$
+has length at most $CmL_0$.
+\item Every representable positive definite matrix of order $m$
+has length at most $Cm^2L_0$.
+\end{enumerate}
+
+\begin{theorem}\label{thm}
+Under these two inputs, for sufficiently large $m$,
+\[
+ \boxed{g_{\Z}(m)\le B(21m,(21m)^{11})+O(mL_0).}
+\]
+More generally, fix $\alpha>1/2$, set
+$\nu=(\alpha+4)/(\alpha-1/2)$ and take $c>1+\nu$. Put
+$R=m^{\alpha+4}L_0^4$ and $n=\lceil cm\rceil$. Then
+\[
+ g_{\Z}(m)\le B(n,nR^2)+O_{\alpha,c}(mL_0).
+\]
+\end{theorem}
+
+The first bound takes $\alpha=3/4$ and $c=21$. For any fixed
+$\varepsilon>0$ we can take $\alpha=1/2+\varepsilon/4$ to obtain
+height at most $m^{10+\varepsilon}$, with a dimension factor depending
+on $\varepsilon$. In particular a quadratic bound for $B(n,n^{11})$
+would give a quadratic bound for $g_{\Z}(n)$. The converse follows by
+padding with an identity block and restricting a representation.
+The same equivalence holds for $o(n^2)$ and for $O(n^2\log\log n)$.
+We do not establish any of these three bounds here.
+
+\section{Selecting a primitive lattice}
+
+Fix $G=A^\T A$ positive definite of order $m$. By the second input
+we may take the number of rows $N$ of $A$ to be $O(m^2L_0)$. All
+ambient subspaces in this section lie in $\R^N$ and are rational.
+Write $\mathcal L(V)=V\cap\Z^N$ and denote its covolume by $\Delta(V)$,
+setting $\Delta(0)=1$. Let $\Pi_V$ denote orthogonal projection onto $V$.
+We use
+\[
+ \Delta(V)=\Delta(V^\perp)\ge1 .
+\]
+Indeed a basis of the primitive lattice $\mathcal L(V)$ extends to
+an integral unimodular basis. Projecting the remaining vectors onto
+$V^\perp$ gives a lattice of covolume $1/\Delta(V)$ whose dual is
+$\mathcal L(V^\perp)$. The lower bound follows since the squared
+covolume is a positive integer.
+
+We use one further consequence. For $L\subset L'$ write $K=L^\perp$,
+$K'=(L')^\perp$ and $W=K\cap L'$. Then
+$\Pi_W\mathcal L(K)$ and $\Pi_W\mathcal L(L')$ are dual lattices
+in $W$. Their pairing is integral by orthogonality. Their covolumes
+are $\Delta(K)/\Delta(K')$ and $\Delta(L')/\Delta(L)$, respectively,
+by extending bases, and have product one.
+
+\begin{lemma}\label{cut}
+Put $P=m^\alpha$. For sufficiently large $m$ there exists $L$ with
+$r=\dim L\le n$ and the following properties.
+\begin{enumerate}
+\item $\mathcal L(L)$ has a basis $X$ of orthogonalized lengths
+at most $R$, and $\Delta(L)\le R^m$.
+\item $\mathcal L(K)$, where $K=L^\perp$, has a basis of
+orthogonalized lengths at most $P$.
+\item $\Pi_K A\Z^m$ is zero or has shortest nonzero length at least $R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We recall that a rank $a$ lattice of covolume $V$ has a nonzero
+vector of length at most $\sqrt a\, V^{1/a}$. Subtract two distinct
+points in a cube of volume slightly larger than $V$ equal modulo
+the lattice and pass to the limit. Successively choosing a shortest
+vector in each orthogonally projected lattice and lifting it produces
+a basis, since each such vector is primitive. If the dual minimum
+length is at least $D$, then all the orthogonalized lengths of this
+basis are at most $a/D$. Indeed the dual of a projected lattice is
+the intersection of the original dual with the projection space.
+Apply the cube bound to both lattices at each stage.
+
+Start at $L=0$. Use the following two operations in order and repeat.
+
+\smallskip
+\noindent\emph{Cut.}
+In $\mathcal L(K)$ choose successive shortest projections until the
+next one would exceed $P$ or the basis is complete. Write $K'$ for
+the span chosen so far and $L'=(K')^\perp$. Put $a=\dim W$ with
+$W=K\cap L'$. When $a>0$, the remaining projected lattice has
+shortest length greater than $P$. Thus
+\begin{equation}\label{volume}
+ \Delta(L)/\Delta(L')\ge(P/\sqrt a)^a .
+\end{equation}
+By duality in $W$ and the preceding cube argument, a basis of
+$\Pi_W\mathcal L(L')$ can be chosen with orthogonalized lengths
+at most $a/P$. Lift this basis to extend the previous basis of
+$\mathcal L(L)$. Replace $L,K$ by $L',K'$.
+
+\smallskip
+\noindent\emph{Adjoin.}
+Stop if the third condition holds. Otherwise take $y\in A\Z^m$
+with $0<\norm{\Pi_K y}<R$, and enlarge $L$ by its span.
+The image is discrete since the projection is rational. Extend
+the previous basis to a basis of the new primitive lattice.
+The added orthogonalized length is less than $R$, since the chosen
+projection is an integral multiple of a generator in the rank-one
+quotient. Thus the covolume increases by a factor at most $R$.
+There are at most $m$ such adjunctions as each increases
+$\dim(L\cap A\R^m)$.
+
+\smallskip
+\noindent\emph{Dimension count.}
+Fix $C_1>1+2\nu$. Suppose a cut with $a>C_1m$ occurs for the
+first time. If $v$ is the sum of the earlier cut dimensions, then
+\eqref{volume} gives, immediately before that cut,
+\[
+ 1\le\Delta(L)\le R^m(\sqrt{C_1m}/P)^v.
+\]
+Consequently $v\le(\nu+o(1))m$ and $r\le(1+\nu+o(1))m$.
+Select $t=\lfloor C_1m\rfloor$ coordinate indices $I$ whose
+standard vectors project independently onto $W$. The lattice
+$\mathcal L(K\cap\R^I)$ has rank $s\ge t-r$. Every nonzero
+vector in it projects nontrivially onto $W$, so its length exceeds $P$.
+
+On the other hand, for coordinate projection $\pi_I$,
+\[
+ \Delta(K\cap\R^I)=\Delta(\pi_I L)\le\Delta(L).
+\]
+The equality uses orthogonal complements in $\R^I$. To see the
+inequality, extend a basis of the kernel of $\pi_I$ on $\mathcal L(L)$
+to a full basis of that lattice. Project the added vectors off the
+kernel, obtaining volume at most $\Delta(L)$ since the kernel
+covolume is at least one. Coordinate projection can only decrease
+this volume, and passage to the saturation can only decrease it
+further. The cube bound now supplies a nonzero vector of length at most
+\[
+ \sqrt{s}\,R^{m/s}
+ \le m^{1/2+(\alpha+4)/(C_1-1-\nu)+o(1)}<P,
+\]
+a contradiction. Thus the dimension estimate holds throughout,
+and each $a/P\le C_1m/P<R$. The last cut gives the second condition.
+\end{proof}
+
+\section{Keeping a few rows}
+
+Write $X$ for the basis matrix from Lemma~\ref{cut}. We reserve
+$p=O_{\alpha,c}(mL_0)$ of its rows, forming $X_0$, so that
+\begin{equation}\label{coeff}
+ X=D X_0,\qquad D\in\Z^{N\times p},\qquad
+ \norm D_F^2\le Np(1+p)^2=O_{\alpha,c}(m^5L_0^4).
+\end{equation}
+Here the norm is Frobenius. For $r=0$ take the empty set.
+Otherwise select $r$ rows giving a square matrix $B_0$ of maximal
+absolute determinant. Each row has real coefficients of absolute
+value at most one on these rows, by row replacement. In the quotient
+of $\Z^r$ by their row lattice, add a maximal collection of further
+rows with distinct subset sums. Its size is at most
+$\log|\det B_0|\le\log\Delta(L)$ by the index and Cauchy--Binet.
+Every remaining row modulo the first $r$ is a signed sum of the
+added rows, since adjoining it creates a collision. Subtracting
+that sum leaves integral coefficients of absolute value at most
+$1+p$ on the first rows. This proves \eqref{coeff}.
+
+Remove the reserved rows from $X$ to get $X_1$. In the lattice
+generated by the columns of $X_1$, follow the flag spanned by
+successive columns, extending a basis of the intersection with
+each subspace whenever the rank increases. The resulting basis
+matrix $Z$ has at most $r$ columns. Its orthogonalized lengths
+are at most $R$. Indeed, deleting rows contracts distances to the
+previous real span, and the next projected column is a multiple
+of the projected basis vector. Subtract multiples of earlier
+vectors, working backwards for each column, to put its earlier
+orthogonalization coefficients in $[-1/2,1/2]$. Then each column
+has squared length at most $rR^2$.
+
+If $Z$ has positive rank, $Z^\T Z$ is a positive definite integral
+matrix with entries bounded by $nR^2$. Replace $Z$ by any shortest
+integral representation of this matrix and right multiply by the
+integral coordinate matrix expressing $X_1$ in $Z$. Omit this part
+if its rank is zero. Append the reserved rows. The resulting
+matrix $X'$ of $N'$ rows satisfies
+\[
+ (X')^\T X'=X^\T X,\qquad N'\le\min\{N,p+B(n,nR^2)\}.
+\]
+
+\section{An integral lift for an arbitrary replacement}
+
+Let $L'=\operatorname{im}X'$ and let $T:L\to L'$ be the real isometry
+defined by $TX=X'$. The following argument only uses the Gram equality,
+the reserved rows and the bound $N'\le N$.
+
+\begin{lemma}\label{lift}
+Given $y\in\Z^N$ and $u\perp L'$ in $\R^{N'}$, write
+$a=T\Pi_L y+u$. There is an integral $y'=a+\epsilon$ with
+$\epsilon\perp L'$ and $\norm\epsilon=O_{\alpha,c}(m^{\alpha+5/2}L_0^2)$.
+\end{lemma}
+\begin{proof}
+Round $a$ independently in each coordinate to a neighboring integer,
+with mean equal to the target. The resulting $y_0$ has
+$\mathbb E[(a-y_0)(a-y_0)^\T]\preceq I/4$. Put
+\[
+ z=X^\T y-(X')^\T y_0=(X')^\T(a-y_0).
+\]
+Since $X$ is a primitive lattice basis, it can be extended to a
+unimodular matrix. Thus $X^\T w_0=z$ has an integral solution.
+Choose one for each $y_0$. Pairing with the columns of $X$ gives
+$\Pi_L w_0=T^{-1}\Pi_{L'}(a-y_0)$. Hence its second moment matrix
+is bounded by $\Pi_L/4$.
+
+Conditionally on this choice, round $\Pi_Kw_0$ in the basis from
+Lemma~\ref{cut}, working from the last orthogonalized direction to
+the first. At each step subtract an integral multiple of the basis
+vector by unbiased rounding of the current coefficient. Write $v$
+for the total subtracted vector. The residual component in each
+orthogonal direction is fixed at the corresponding step. Its
+conditional mean is zero and its conditional second moment at most
+$P^2/4$. Distinct components therefore have zero mixed moments.
+For $w=w_0-v$ we still have $X^\T w=z$, and
+\[
+ \mathbb E[ww^\T]\preceq(\Pi_L+P^2\Pi_K)/4\preceq P^2I/4 .
+\]
+\newpage
+Insert $D^\T w$ into the reserved row positions of a zero column
+$c_0$ of length $N'$. By \eqref{coeff},
+$(X')^\T c_0=X_0^\T D^\T w=z$. Thus $y'=y_0+c_0$ has the required
+projection, and
+\[
+ \mathbb E\norm{y'-a}^2\le (N'+P^2\norm D_F^2)/2.
+\]
+Some choice attains the stated bound.
+\end{proof}
+
+\section{Completing the representation}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Use an integral unimodular column change to write the original
+matrix as $[Y_0,Y_1]$, where the first columns correspond to a
+basis of the kernel of $\Pi_K A$ on $\Z^m$, and the remaining
+columns lift a basis $F=\Pi_KY_1$ of the image lattice.
+Use $TY_0$ for the first columns. These are integral since $X$
+is a basis of $\mathcal L(L)$. If the image has rank zero we are done.
+
+Let the image rank be $q>0$. Choose a successive shortest projection
+basis of its dual, then take the dual basis in reverse order for $F$.
+By the cube argument in Lemma~\ref{cut}, the orthogonalized lengths
+of the dual are at most $q/R$. Hence in the factorization
+$F=Q D_F U$, where $Q$ has orthonormal columns, $D_F$ is positive
+diagonal and $U$ is unit upper triangular, each diagonal entry of
+$D_F$ is at least $R/q$. This reciprocal relation follows by
+inverse transposition and reversal of the two coordinate orders.
+
+Apply Lemma~\ref{lift} to each column of $Y_1$ in turn, taking
+$u_j=\sum_{i<j}\epsilon_i U_{ij}$. These are perpendicular to $L'$.
+With $E$ the matrix of the successive errors the new block is
+$T\Pi_LY_1+EU$. We have
+\[
+ \norm{E D_F^{-1}}_{\rm op}
+ \le \sqrt q\, O_{\alpha,c}(m^{\alpha+5/2}L_0^2)\,q/R
+ =O_{\alpha,c}(L_0^{-2}).
+\]
+The first block and its mixed products are exact. The missing tail
+Gram matrix is integral, being a difference of integral Gram blocks.
+For sufficiently large $m$ it satisfies
+\[
+ F^\T F-U^\T E^\T EU\succeq F^\T F/2 .
+\]
+Its minimum is at least $R^2/2$, so the first input provides at
+most $CmL_0$ more rows. Pad these on the left with zeros and
+undo the unimodular change. Together with the bound on $N'$ this
+gives the result.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{main} \emph{A near-quadratic upper bound for sums of squares
+of integral linear forms}, companion project draft, Theorems 1 and 2,
+\href{https://github.com/junliang123/multiquadratic-sums-of-squares/blob/gram-compression-v1/papers/mq-gram-compression/mq-gram-compression.pdf}{version of 17 December 2026}.
+\end{thebibliography}
+\end{document}

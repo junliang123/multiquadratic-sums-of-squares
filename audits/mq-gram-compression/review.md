@@ -6,10 +6,10 @@
 
 [单对数主稿](../../research/open-directions/gram-adaptive-upper.md)与英文稿是本次最终版本。记 $L=\lceil\log_2(2m)\rceil$，$D_0=65536mL$。定理 A+ 对应英文定理 1，在最小值至少 $m^2D_0$ 时可用 $24nL$ 行表示，不预设已有表示。定理 B+ 对应英文定理 2，给出所有已可表示 $n$ 阶整矩阵的 $nD_0$ 行上界，$1\le n\le m$。若[第二篇下界](../../research/open-directions/mq-near-quadratic.md)也成立，则
 
-$
+$$
  \frac{m^2}{\log^2(2m)}\ll g_{\mathbb Z}(m)\ll m^2\log(2m),\qquad
  g_{\mathbb Z}(m)=m^{2+o(1)}.
-$
+$$
 
 相差至多三个对数因子。第二篇不参与上界推导。增强版用对偶投影长度的前缀最大值分段，在每段上对整个子格使用一次体积估计。进位映射以算子范数控制，取整每完成一行就更新支配实际误差的矩阵。三项风险分别是长度逆序、校正次序及支配关系只在主元完成后使用。逐式检查见[复审第 8 节](independent.md)。
 
